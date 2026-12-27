@@ -73,7 +73,7 @@ window.CV = {
     [2026, 'Impact of virtual reality and haptic simulators in dental education and training among dental students: an umbrella review', 'European Journal of Dental Education', '10.1111/eje.70150', 'WoS SCIE Q2', 1, [1]],
     [2026, 'Immersive technologies in geriatric oral health: opportunities or prejudices?', 'Gerodontology', '10.1111/ger.70073', 'WoS SCIE Q3', 1, [1, 3]],
     [2026, "A netnographic analysis of media framing on Malaysia's Tobacco Generation End Game", 'Asia-Pacific Journal of Public Health', '10.1177/10105395261430804', 'WoS SCIE Q4', 0, [3]],
-    [2026, 'Effectiveness of mHealth vs. conventional oral health education among adolescents in periodontal disease: a systematic review and meta-analysis', 'Malaysian Journal of Medicine and Health Sciences', '10.47836/mjmhs.v22.i1.1502', 'Scopus', 1, [2]],
+    [2026, 'Effectiveness of mHealth vs. conventional oral health education among adolescents in periodontal disease: a systematic review and meta-analysis', 'Malaysian Journal of Medicine and Health Sciences', '10.47836/mjmhs.v22i1.1502', 'Scopus', 1, [2]],
     [2025, 'AI, digital dentistry and patient equity', 'British Dental Journal', '10.1038/s41415-025-9424-6', 'WoS SCIE Q2', 0, [0, 3]],
     [2025, 'Advancing social accountability through community engagement', 'British Dental Journal', '10.1038/s41415-025-9446-0', 'WoS SCIE Q2', 1, [4, 3]],
     [2025, 'The missing piece in oral health equity', 'British Dental Journal', '10.1038/s41415-025-9310-2', 'WoS SCIE Q2', 0, [3]],
@@ -87,7 +87,7 @@ window.CV = {
     [2024, 'Effectiveness of immersive technologies in oral health promotion and education: a systematic review', 'Journal of Dentistry', '10.1016/j.jdent.2024.105324', 'WoS SCIE Q1', 1, [1]],
     [2024, 'Relationship between dental anxiety, dental utilization, and oral health-related quality of life: a systematic review', 'Journal of International Oral Health', '10.4103/jioh.jioh_123_24', 'WoS ESCI Q4', 0, [4]],
     [2024, 'Perceived barriers in digitalizing oral health promotion: phenomenological study among Malaysian dental public health specialists', 'Journal of International Oral Health', '10.4103/jioh.jioh_281_23', 'WoS ESCI Q4', 1, [2]],
-    [2024, 'Levels and predictors of digital literacy skills among dental students: a multi-institutional study in Malaysia', 'Malaysian Journal of Medicine and Health Sciences', '10.47836/mjmhs20.6.25', 'Scopus', 1, [2]]
+    [2024, 'Levels and predictors of digital literacy skills among dental students: a multi-institutional study in Malaysia', 'Malaysian Journal of Medicine and Health Sciences', '10.47836/mjmhs.20.6.25', 'Scopus', 1, [2]]
   ],
 
   /* name, year, kind, description, recognition, url, link text */

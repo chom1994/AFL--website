@@ -33,6 +33,16 @@ const kickShield = stage($('p-shield'), (c, W, H, t) => {
 });
 post();
 
+/* ---- policy evaluation: findings are from the two published papers linked on the page ---- */
+const TRI = [['Context', .5, .1, 'A dual system, with tax-funded public care beside private care paid out of pocket. For three decades, Malaysia had tried and struggled to move to one insurance-based system.'], ['Content', .13, .88, 'It aimed for universal health coverage with better efficiency and equity. But parts of the policy were ambiguous, and money was a constraint.'], ['Process', .87, .88, 'Political priorities shifted and management was unstable, so the reform lost its momentum.'], ['Actors', .5, .6, 'Stakeholders opposed it, the public was sceptical, and political will was not strong enough. The lesson: commitment that lasts, open communication, and people involved early.']];
+let corner = 3;
+$('e-nodes').innerHTML = TRI.map((t, i) => `<button type="button" data-i="${i}" style="left:${t[1] * 100}%;top:${t[2] * 100}%">${t[0]}</button>`).join('');
+const choose = i => { corner = i; [...$('e-nodes').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('e-say').textContent = TRI[i][3]; };
+$('e-nodes').onclick = e => { const b = e.target.closest('button'); if (b) { choose(+b.dataset.i); kickTri(); } };
+const kickTri = stage($('e-tri'), (c, W, H, t) => { [[0, 1], [1, 2], [2, 0], [0, 3], [1, 3], [2, 3]].forEach(([a, b], n) => { const A = TRI[a], B = TRI[b], on = a === corner || b === corner, L = Math.hypot((A[1] - B[1]) * W, (A[2] - B[2]) * H), k = Math.round(L / 9); for (let i = 0; i <= k; i++) { let u = i / k; const w = still ? 0 : Math.sin(u * 9 + n - t * .0026 * (b === corner ? 1 : -1)) * .5 + .5; c.fillStyle = on ? `rgba(${HUE[(corner * 2) % 5]},${.35 + w * .65})` : 'rgba(255,255,255,.16)'; const s = on ? 2 + w * 1.6 : 1.7; c.fillRect((A[1] + (B[1] - A[1]) * u) * W - s / 2, (A[2] + (B[2] - A[2]) * u) * H - s / 2, s, s); } }); });
+choose(3);
+$('e-news').innerHTML = [['First announcement', 52.2, 32.6], ['Official announcement', 42.1, 30.3], ['Removed from the bill', 37.8, 21.6]].map(([n, p, q]) => { const a = Math.round(p), b = Math.round(q); return `<div><span>${n}</span><small>${p}% positive, ${q}% negative</small><i aria-hidden="true">${Array.from({ length: 100 }, (_, i) => `<u style="--k:${i < a ? '#5b9dff' : i < a + b ? '#ff7a66' : '#4a5164'}"></u>`).join('')}</i></div>`; }).join('');
+
 /* ---- AI patient ---- */
 const TALK = [
   ['Patient (AI)', 'I brush every night. Well, most nights. Work is crazy, lah.', ['That is great, keep it up!', 'Let the slip pass. “Most nights” was the real story.'], ['Most nights? What gets in the way on the others?', 'You heard the slip and opened it up. That is where advice begins.']],

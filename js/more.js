@@ -145,7 +145,7 @@ window.MORE = {
   {
    "with": [ "Abdul Raob, N. A.", "Ab Malek, A.", "Lin, G. S. S.", "Mohd Yani, A. A.", "Mohd Radzi, N. A.", "Md Sabri, B. A.", "Rusli, F."
    ],
-   "cited": null,
+   "cited": 0,
    "lands": [],
    "n": 8
   },
@@ -247,7 +247,7 @@ window.MORE = {
   {
    "with": [ "Mohd Radzi, N. A.", "Md Sabri, B. A."
    ],
-   "cited": null,
+   "cited": 2,
    "lands": [],
    "n": 3
   }
