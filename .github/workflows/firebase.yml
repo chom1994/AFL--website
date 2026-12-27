@@ -1,0 +1,25 @@
+# Publishes the site to Firebase Hosting after every push.
+# Needs one repository secret, FIREBASE_KEY: the JSON key of a service account in the Firebase project.
+name: Publish to Firebase
+on:
+  push:
+    branches: [main, claude/fervent-thompson-ybnjlo]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: firebase
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      FIREBASE_KEY: ${{ secrets.FIREBASE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish
+        run: |
+          if [ -z "$FIREBASE_KEY" ]; then echo "::notice::FIREBASE_KEY is not set yet, so nothing was published."; exit 0; fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/key.json"
+          printf '%s' "$FIREBASE_KEY" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          project=$(jq -r .project_id "$GOOGLE_APPLICATION_CREDENTIALS")
+          npx --yes firebase-tools@14 deploy --only hosting --project "$project" --non-interactive
+          rm -f "$GOOGLE_APPLICATION_CREDENTIALS"
