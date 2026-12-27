@@ -97,7 +97,7 @@ const stop = new Set('a an the of in on at to for and or is are was were do does
 const answer = q => {
   const l = q.toLowerCase();
   if (/e-?mail|contact|reach|collaborat|hire/.test(l)) return { h: `Write to ${CV.email}.`, r: [] };
-  if (/^(who|about|introduce)\b/.test(l)) return { h: 'Dr Amirul Faiz bin Luai is a dental public health specialist and lecturer at Universiti Kebangsaan Malaysia, working on AI, immersive technology and health policy.', r: [] };
+  if (/^(who|about|introduce)\b/.test(l)) return { h: 'Dr. Amirul Faiz Luai is a dental public health specialist and lecturer at Universiti Kebangsaan Malaysia, working on AI, immersive technology and health policy.', r: [] };
   const w = (l.match(/[a-z0-9-]+/g) || []).filter(x => !stop.has(x)), words = [...w.map(x => [x, 3]), ...w.flatMap(x => (syn[x] || '').split(' ').filter(Boolean).map(y => [y, 2]))];
   const hit = (s, x) => new RegExp('(^|[^a-z0-9])' + x.replace(/s$/, '').replace(/[-]/g, '\\-') + (x.length < 4 ? '($|[^a-z0-9])' : '')).test(s);
   const r = docs.map(d => { const a = d.t.toLowerCase(), b = d.s.toLowerCase(); return [words.reduce((n, [x, v]) => n + (hit(a, x) ? v : 0) + (hit(b, x) ? v * .7 : 0) + (hit(d.k, x) ? 3 : 0), 0), d]; }).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);

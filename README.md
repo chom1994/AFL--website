@@ -1,4 +1,4 @@
-# Dr Amirul Faiz bin Luai: personal website
+# Dr. Amirul Faiz Luai: personal website
 
 A static, interactive site. No build step and no dependencies: open `index.html` in a browser.
 
