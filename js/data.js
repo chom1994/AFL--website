@@ -9,7 +9,8 @@ window.CV = {
     ['Web of Science', 'https://www.webofscience.com/wos/author/record/HNP-1736-2023'],
     ['ResearchGate', 'https://www.researchgate.net/profile/Amirul-Luai'],
     ['LinkedIn', 'https://www.linkedin.com/in/amirulfaiz2308'],
-    ['UKM Sarjana', 'https://ukmsarjana.ukm.my/main/lihat_profil/SzAyNDI2NQ==']
+    ['UKM Sarjana', 'https://ukmsarjana.ukm.my/main/lihat_profil/SzAyNDI2NQ=='],
+    ['DPH Unit, UKM', 'https://ukm-fgg-dph.web.app/']
   ],
 
   /* Hero shapes: button, caption, link text, link target */
