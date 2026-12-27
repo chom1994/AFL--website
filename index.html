@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8">
 <title>Dr Amirul Faiz bin Luai</title>
-<meta name="claude:search" content="Interactive personal website of Dr Amirul Faiz bin Luai, dental public health specialist and lecturer. Visitors morph a 3D particle tooth into a neural network, globe and headset, open 32 talks on a dental chart, spend a prevention budget, play a toothbrush game and filter papers. Deep teal, white and disclosing-dye pink. Also: portfolio, academic homepage, CV site.">
+<meta name="claude:search" content="Interactive personal website of Dr Amirul Faiz bin Luai, dental public health specialist and lecturer. Visitors morph a 3D particle tooth into a neural network, globe and headset, open 32 talks on a dental chart, train a small neural network, spend a prevention budget and filter papers. Sleek and dark, in deep teal with one pink accent. Also: portfolio, academic homepage, CV site.">
 <meta name="description" content="Dental public health specialist and lecturer at Universiti Kebangsaan Malaysia, working on AI, the metaverse and fairer oral health.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a4a4c">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a4a4c'/%3E%3Cpath d='M8 8c3-3 5-1 8-1s5-2 8 1c3 4 0 8-1 11s-1 8-3 8-2-7-4-7-2 7-4 7-2-5-3-8-4-7-1-11z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#071719">
+<script>try{const l=localStorage.getItem("look");if(l)document.documentElement.dataset.look=l}catch{}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23071719'/%3E%3Cpath d='M8 8c3-3 5-1 8-1s5-2 8 1c3 4 0 8-1 11s-1 8-3 8-2-7-4-7-2 7-4 7-2-5-3-8-4-7-1-11z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#talks">Skip to content</a>
+<a class="skip" href="#lab">Skip to content</a>
 <header>
   <a class="me" href="#top">Amirul Faiz</a>
   <nav aria-label="Main">
-    <a href="#talks">Talks</a><a href="#policy">Public health</a><a href="#builds">Worlds</a><a href="#game">Game</a><a href="#papers">Papers</a><a href="#record">CV</a>
+    <a href="#lab">AI lab</a><a href="#talks">Talks</a><a href="#policy">Public health</a><a href="#builds">Innovation</a><a href="#papers">Papers</a><a href="#record">CV</a>
   </nav>
+  <button id="look" class="line" type="button" aria-label="Switch between dark and light"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.500" fill="none" stroke="currentColor" stroke-width="1.500"/><path d="M9 1.500a7.500 7.500 0 0 1 0 15z" fill="currentColor"/></svg></button>
   <button id="ask-open" type="button">Ask my CV</button>
 </header>
 
@@ -36,8 +38,8 @@
   <div class="photo"><img src="assets/portrait.webp" width="595" height="664" alt="Portrait of Dr Amirul Faiz, smiling, in glasses and a navy blazer"></div>
   <div>
     <h2>From the dental chair to whole populations</h2>
-    <p>I started as a dental officer with the Ministry of Health, treating one mouth at a time. Now I work on what happens before anyone needs the chair: education, policy, and technology that reaches people where they are.</p>
-    <p>My doctorate, awarded with Distinction, built a metaverse for teenagers to learn about their teeth. I am a Fellow of the Faculty of Dental Trainers, Royal College of Surgeons of Edinburgh, and an AI Champion for Malaysia’s Ministry of Higher Education.</p>
+    <p>I started as a dental officer with the Ministry of Health, treating one patient at a time. Now I work on what happens before anyone needs the chair: education, policy, and technology that reaches people where they are.</p>
+    <p>My doctorate, awarded with Distinction, built a metaverse platform that teaches adolescents oral health. I am a Fellow of the Faculty of Dental Trainers, Royal College of Surgeons of Edinburgh, and an AI Champion for Malaysia’s Ministry of Higher Education.</p>
     <dl class="nums">
       <div><dt>journal articles</dt><dd>22</dd></div>
       <div><dt>awards and honours</dt><dd>27</dd></div>
@@ -47,7 +49,27 @@
   </div>
 </section>
 
-<section class="band aqua" id="talks">
+<section class="band raise" id="lab">
+  <h2>Who is missing from the training data?</h2>
+  <p class="sub">A neural network is learning to spot tooth decay in your browser. Two clinics will use it, but one has an older scanner. Choose how much of its data the AI gets to see.</p>
+  <div class="lab">
+    <div>
+      <label for="mix">Training images from the rural clinic <output id="mix-o" for="mix"></output></label>
+      <input type="range" id="mix" min="0" max="50" step="5" value="0">
+      <svg id="curve" role="img" aria-label="Accuracy at each clinic as the network trains"></svg>
+      <div class="row"><button type="button" id="train">Train again</button></div>
+    </div>
+    <div>
+      <div class="clinic"><h3>City hospital</h3><p>New scanner</p><strong id="acc0"></strong><div class="films" id="f0" aria-hidden="true"></div></div>
+      <div class="clinic"><h3>Rural clinic</h3><p>Older scanner, dimmer and noisier</p><strong id="acc1"></strong><div class="films" id="f1" aria-hidden="true"></div></div>
+      <p id="lesson" aria-live="polite"></p>
+      <p id="cites">From my writing: <a href="https://doi.org/10.1038/s41415-025-9424-6" target="_blank" rel="noopener">AI, digital dentistry and patient equity</a> and <a href="https://doi.org/10.1111/adj.70077" target="_blank" rel="noopener">Beyond explainability</a>.</p>
+    </div>
+  </div>
+  <p class="note">The network and its training are real. The X-rays are simple computer drawings, not patient images. Pink underlines mark wrong answers.</p>
+</section>
+
+<section class="band" id="talks">
   <h2>32 teeth, 32 talks</h2>
   <p class="sub">An adult mouth has 32 teeth. I have given or co-authored 32 conference presentations. Pick a tooth to open one; the pink ones won an award.</p>
   <div class="chart">
@@ -56,9 +78,9 @@
   </div>
 </section>
 
-<section class="band" id="policy">
-  <h2>You have ten coins. Whose teeth do you save?</h2>
-  <p class="sub">Two towns, 100 children each. Tooth decay is far more common in the one with less money. Spend your prevention budget and watch both the total and the gap.</p>
+<section class="band raise" id="policy">
+  <h2>Where should prevention money go?</h2>
+  <p class="sub">Two towns, 100 children each. Tooth decay is far more common in the one with less money. Allocate ten units of budget, then watch both the total and the gap.</p>
   <div class="sim">
     <div class="spend">
       <div class="purse"><span id="purse"></span><strong id="left"></strong></div>
@@ -71,29 +93,17 @@
       <p id="verdict" aria-live="polite"></p>
     </div>
   </div>
-  <p class="note">A teaching toy. The numbers are invented to show how choices trade off, and are not estimates from research.</p>
+  <p class="note">An illustrative teaching model. The numbers are invented to show how choices trade off, and are not estimates from research.</p>
 </section>
 
-<section class="band teal" id="builds">
-  <h2>Worlds and tools you can open</h2>
-  <p class="sub">Oral health education should be somewhere you want to go. These are the places and products I have built with students and colleagues.</p>
+<section class="band" id="builds">
+  <h2>Platforms and products</h2>
+  <p class="sub">Virtual worlds, clinical tools and learning products, developed with students and colleagues.</p>
   <div id="worlds"></div>
 </section>
 
-<section class="band pink" id="game">
-  <div class="gamehead">
-    <div><h2>Sugar rush</h2>
-    <p class="sub">Catch sugar on the toothbrush before it lands. Catch a blue fluoride drop to repair your worst tooth. Survive 45 seconds.</p></div>
-    <p class="score"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span>Time <b id="time">45</b></span></p>
-  </div>
-  <div class="cab">
-    <canvas id="arena" tabindex="0" aria-label="Sugar rush game. Use the left and right arrow keys to move the toothbrush."></canvas>
-    <div id="over"><p id="msg">Move with your finger, mouse or arrow keys.</p><button type="button" id="play">Start brushing</button></div>
-  </div>
-</section>
-
-<section class="band" id="papers">
-  <h2>22 papers, five threads</h2>
+<section class="band raise" id="papers">
+  <h2>22 journal articles</h2>
   <div class="filters">
     <label for="q">Search papers</label><input id="q" type="search" placeholder="Title or journal" autocomplete="off">
     <div id="topics" role="group" aria-label="Filter by topic"></div>
@@ -102,14 +112,26 @@
   <ol id="list"></ol>
 </section>
 
-<section class="band aqua" id="record">
-  <h2>The full record</h2>
+<section class="band" id="record">
+  <h2>Curriculum vitae</h2>
   <div id="tabs" role="tablist" aria-label="CV sections"></div>
   <div id="panel" role="tabpanel" tabindex="0"></div>
 </section>
+
+<section class="band raise" id="game">
+  <div class="gamehead">
+    <div><h2>Sugar rush</h2>
+    <p class="sub">A 45-second break. Catch the sugar before it lands, and catch fluoride to repair your weakest tooth.</p></div>
+    <p class="score"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span>Time <b id="time">45</b></span></p>
+  </div>
+  <div class="cab">
+    <canvas id="arena" tabindex="0" aria-label="Sugar rush game. Use the left and right arrow keys to move the toothbrush."></canvas>
+    <div id="over"><p id="msg">Move with your finger, mouse or arrow keys.</p><button type="button" id="play">Start</button></div>
+  </div>
+</section>
 </main>
 
-<footer class="band teal" id="contact">
+<footer class="band" id="contact">
   <h2>Work with me</h2>
   <p class="sub">I welcome research collaborations, talks, and students interested in dental public health, AI and immersive technology.</p>
   <p class="mail"><a id="mail" href="#"></a><button type="button" class="line" id="copy">Copy address</button></p>
@@ -117,7 +139,7 @@
 </footer>
 
 <dialog id="ask" aria-labelledby="ask-h">
-  <div class="askhead"><h2 id="ask-h">Ask my CV</h2><button type="button" id="ask-x" aria-label="Close">Close</button></div>
+  <div class="askhead"><h2 id="ask-h">Ask my CV</h2><button type="button" id="ask-x" class="line" aria-label="Close">Close</button></div>
   <p class="note">This searches my CV on your device. It is not an AI model, and nothing you type is sent anywhere.</p>
   <div id="log" aria-live="polite"></div>
   <div id="tips"></div>
@@ -127,6 +149,8 @@
 <script src="js/data.js"></script>
 <script src="js/land.js"></script>
 <script src="js/hero.js"></script>
+<script src="js/net.js"></script>
+<script src="js/lab.js"></script>
 <script src="js/app.js"></script>
 <script src="js/game.js"></script>
 </body>

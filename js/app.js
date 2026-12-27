@@ -2,6 +2,9 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
+/* ---- dark and light ---- */
+$('look').onclick = () => { const v = document.documentElement.dataset.look === 'light' ? 'dark' : 'light'; document.documentElement.dataset.look = v; try { localStorage.setItem('look', v); } catch {} };
+
 /* ---- hero buttons ---- */
 let auto = 0;
 const pick = i => {
@@ -60,24 +63,23 @@ $('exam').onclick = e => {
 exam(31);
 
 /* ---- prevention budget: illustrative numbers only ---- */
-/* name, note, effect per coin in the better-off town, and in the underserved town */
+/* name, note, effect per unit in the better-off town, and in the underserved town */
 const P = [['Fluoride in the water', 'Reaches every home on the supply', .07, .08], ['Brushing at school', 'Daily, supervised, with fluoride toothpaste', .05, .1], ['Social media campaign', 'Mostly heard by those already listening', .08, .02], ['Mobile dental clinic', 'Goes where there is no dentist', .005, .13]];
 let coins = [0, 0, 0, 0];
-const T = 'M10 3C13 0 18 2 17 8 16 12 15 18 13 18S11 13 10 13 9 18 7 18 4 12 3 8C2 2 7 0 10 3Z';
 /* a fixed scatter, so the same child is always the next to be spared */
 const order = [...Array(100).keys()].map(i => [i, (i * 61 + 17) % 100]);
-for (const id of ['ta', 'tb']) $(id).innerHTML = `<defs><path id="${id}k" d="${T}"/></defs>` + order.map(([i]) => `<use href="#${id}k" x="${i % 10 * 20}" y="${(i / 10 | 0) * 20}"/>`).join('');
-$('progs').innerHTML = P.map((p, i) => `<div class="prog"><h3>${p[0]}</h3><p>${p[1]}</p><div><button type="button" data-i="${i}" data-d="-1" aria-label="Remove a coin from ${p[0]}">−</button><output id="c${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="Add a coin to ${p[0]}">+</button></div></div>`).join('');
+for (const id of ['ta', 'tb']) $(id).innerHTML = order.map(([i]) => `<circle cx="${i % 10 * 20 + 10}" cy="${(i / 10 | 0) * 20 + 10}" r="6"/>`).join('');
+$('progs').innerHTML = P.map((p, i) => `<div class="prog"><h3>${p[0]}</h3><p>${p[1]}</p><div><button type="button" data-i="${i}" data-d="-1" aria-label="Remove a unit from ${p[0]}">−</button><output id="c${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="Add a unit to ${p[0]}">+</button></div></div>`).join('');
 const sim = () => {
   const used = coins.reduce((a, b) => a + b, 0), left = 10 - used;
   const [a, b] = [[28, 2], [64, 3]].map(([base, k]) => Math.round(P.reduce((r, p, i) => r * Math.pow(1 - p[k], Math.pow(coins[i], .85)), base)));
   $('purse').innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < left ? 'y' : ''}"></i>`).join('');
-  $('left').textContent = left === 1 ? '1 coin left' : `${left} coins left`;
+  $('left').textContent = `${left} of 10 units left`;
   coins.forEach((c, i) => { $('c' + i).textContent = c; });
   document.querySelectorAll('#progs button').forEach(x => { x.disabled = x.dataset.d === '1' ? !left : !coins[x.dataset.i]; });
-  [['ta', a, 'ra'], ['tb', b, 'rb']].forEach(([s, n, r]) => { $(r).textContent = n; $(s).querySelectorAll('use').forEach((e, i) => e.classList.toggle('d', order[i][1] < n)); });
+  [['ta', a, 'ra'], ['tb', b, 'rb']].forEach(([s, n, r]) => { $(r).textContent = n; $(s).querySelectorAll('circle').forEach((e, i) => e.classList.toggle('d', order[i][1] < n)); });
   const saved = 92 - a - b, gap = b - a;
-  $('verdict').textContent = !used ? 'Before you spend anything, the gap between the towns is 36 children. Add a coin to begin.'
+  $('verdict').textContent = !used ? 'Before you spend anything, the gap between the towns is 36 children. Add a unit to begin.'
     : `${saved} fewer children with decay, and the gap has ${gap < 36 ? 'narrowed' : gap > 36 ? 'widened' : 'stayed'} ${gap === 36 ? 'at' : 'from 36 to'} ${gap}. ` + (left ? '' : gap > 30 ? 'Overall health improved while the inequality barely moved. That is a common trap in health promotion.' : gap <= 8 ? 'You put more where the need was greater. Public health calls that proportionate universalism.' : 'A balanced plan. Could you close the gap further?');
 };
 $('progs').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; coins[b.dataset.i] += +b.dataset.d; sim(); };
@@ -85,12 +87,13 @@ $('p-even').onclick = () => { coins = [3, 3, 2, 2]; sim(); }; $('p-gap').onclick
 coins = [0, 0, 6, 0]; sim();
 
 /* ---- worlds ---- */
-const mol = (x, y, s, f = '#fff', sh = '#bfe3e0') => `<g transform="translate(${x} ${y}) scale(${s})"><path d="${T}" fill="${f}"/><path d="M14 1.6C17 2 17.500 5 17 8 16 12 15 18 13 18 14 13 15.500 7 14 1.600Z" fill="${sh}"/></g>`;
-const cube = (x, y, s, a, b, c) => `<path d="M${x} ${y}l${s} ${-s / 2} ${s} ${s / 2} ${-s} ${s / 2}z" fill="${a}"/><path d="M${x} ${y}v${s}l${s} ${s / 2}v${-s}z" fill="${b}"/><path d="M${x + 2 * s} ${y}v${s}l${-s} ${s / 2}v${-s}z" fill="${c}"/>`;
+const L = 'fill="none" stroke="#e6f5f2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"', K = 'fill="none" stroke="#ff6a9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', F = 'fill="none" stroke="#8fd8cd" stroke-width="1" opacity=".5"';
+const box = (x, y, s, st) => `<path ${st} d="M${x} ${y}l${s} ${-s / 2} ${s} ${s / 2} ${-s} ${s / 2}zM${x} ${y}v${s}l${s} ${s / 2} ${s} ${-s / 2}v${-s}M${x + s} ${y + s / 2}v${s}"/>`;
+const TOOTH = 'M200 92c-20-14-52-18-62 10-8 24 4 44 10 66 6 24 8 54 20 54 14 0 12-46 32-46s18 46 32 46c12 0 14-30 20-54 6-22 18-42 10-66-10-28-42-24-62-10z';
 const art = {
-  'Dentalox Universe': `<rect width="400" height="300" fill="#f0337c"/><circle cx="310" cy="80" r="46" fill="#ffd1e1"/><ellipse cx="310" cy="80" rx="84" ry="15" fill="none" stroke="#fff" stroke-width="7" transform="rotate(-18 310 80)"/><path d="M0 230Q110 170 220 220T400 200V300H0Z" fill="#b30f50"/>${mol(80, 60, 10)}<circle cx="162" cy="126" r="7" fill="#08292b"/><circle cx="200" cy="126" r="7" fill="#08292b"/><path d="M166 146q15 14 30 0" fill="none" stroke="#08292b" stroke-width="5" stroke-linecap="round"/><path d="M40 60l5 12 12 5-12 5-5 12-5-12-12-5 12-5zM360 170l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="#fff"/>`,
-  MetaCarioBlox: `<rect width="400" height="300" fill="#8edbd0"/>${cube(20, 210, 60, '#e9fffb', '#4fb3a7', '#2e8c82')}${cube(140, 210, 60, '#e9fffb', '#4fb3a7', '#2e8c82')}${cube(260, 210, 60, '#e9fffb', '#4fb3a7', '#2e8c82')}${cube(80, 180, 60, '#fff', '#c9e8e4', '#9fcdc8')}${cube(200, 180, 60, '#fff', '#c9e8e4', '#9fcdc8')}${cube(80, 120, 60, '#fff', '#c9e8e4', '#9fcdc8')}${cube(200, 120, 60, '#ffb0cb', '#f0337c', '#b30f50')}${cube(140, 90, 60, '#fff', '#c9e8e4', '#9fcdc8')}`,
-  'Meta-OHE': `<rect width="400" height="300" fill="#ffd1e1"/><path d="M0 200H400V300H0Z" fill="#f79abb"/><path d="M70 130Q200 20 330 130" fill="none" stroke="#08292b" stroke-width="22"/><rect x="70" y="105" width="260" height="120" rx="48" fill="#0a4a4c"/><path d="M200 105H282a48 48 0 0 1 48 48v24a48 48 0 0 1-48 48H200Z" fill="#073638"/><rect x="92" y="124" width="216" height="80" rx="36" fill="#8edbd0"/>${mol(112, 130, 3.4)}${mol(166, 130, 3.4, '#f0337c', '#b30f50')}${mol(220, 130, 3.4)}`
+  'Dentalox Universe': `<g ${F}><circle cx="200" cy="150" r="125"/><circle cx="200" cy="150" r="96"/></g><path ${L} d="${TOOTH}"/><path ${F} d="M156 112q44 26 88 0"/><ellipse ${K} cx="200" cy="150" rx="142" ry="34" transform="rotate(-16 200 150)"/><circle cx="336" cy="111" r="6" fill="#ff6a9f"/>`,
+  MetaCarioBlox: `${[[60, 200], [130, 235], [200, 200], [130, 165]].map(p => box(p[0], p[1] - 20, 70, F)).join('')}${box(130, 145, 70, L)}${box(60, 110, 70, L)}${box(200, 110, 70, L)}${box(130, 75, 70, K)}`,
+  'Meta-OHE': `<g ${F}><path d="M0 230H400M0 260H400M200 200L40 300M200 200L360 300M200 200V300M200 200L-80 300M200 200L480 300"/></g><path ${L} d="M100 128C120 60 280 60 300 128"/><rect ${L} x="88" y="108" width="224" height="104" rx="38"/><path ${L} d="M170 212q30-34 60 0"/><circle ${K} cx="146" cy="158" r="30"/><circle ${K} cx="254" cy="158" r="30"/><circle ${F} cx="146" cy="158" r="18"/><circle ${F} cx="254" cy="158" r="18"/>`
 };
 $('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[5])}" target="_blank" rel="noopener">${esc(b[6])}</a>` : '', g = b[4] ? `<p class="g">${esc(b[4])}</p>` : '';
   return `<article class="world${art[b[0]] ? '' : ' s'}">${art[b[0]] ? `<svg viewBox="0 0 400 300" aria-hidden="true">${art[b[0]]}</svg>` : ''}<h3>${esc(b[0])}</h3><p>${esc(b[3])}</p><p>${esc(b[2])}, ${b[1]}</p>${g}${a}</article>`; }).join('');

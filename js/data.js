@@ -14,10 +14,10 @@ window.CV = {
 
   /* Hero shapes: button, caption, link text, link target */
   shapes: [
-    { id: 'tooth', name: 'Dental', text: 'A molar under disclosing dye. The pink shows where plaque hides, at the gum line.', link: 'Open the dental chart', to: '#talks' },
-    { id: 'net', name: 'AI', text: 'I write about how dentistry should govern AI, and serve as an AI Champion for the Ministry of Higher Education.', link: 'Read the AI papers', to: '#papers', topic: 'AI' },
+    { id: 'tooth', name: 'Dental', text: 'A molar under disclosing dye. The pink shows where plaque hides, at the gum line. Drag to turn it, or click to send a pulse.', link: 'Open the dental chart', to: '#talks' },
+    { id: 'net', name: 'AI', text: 'I write about how dentistry should govern AI, and serve as an AI Champion for the Ministry of Higher Education.', link: 'Train an AI yourself', to: '#lab' },
     { id: 'globe', name: 'Public health', text: 'Pink marks the places my work has taken me, from Kuala Lumpur to London.', link: 'Try running a programme', to: '#policy' },
-    { id: 'headset', name: 'Metaverse', text: 'My doctorate built and tested Meta-OHE, a virtual world that teaches oral health to adolescents.', link: 'Visit the worlds', to: '#builds' }
+    { id: 'headset', name: 'Metaverse', text: 'My doctorate built and tested Meta-OHE, a virtual world that teaches oral health to adolescents.', link: 'See the platforms', to: '#builds' }
   ],
 
   /* name, lon, lat, show label */
