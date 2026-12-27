@@ -24,6 +24,9 @@ addEventListener('keydown', e => {
 /* ---- a soft light follows the cursor across panels ---- */
 addEventListener('pointermove', e => { const c = e.target.closest?.('.card'); if (c) { const b = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - b.left + 'px'); c.style.setProperty('--y', e.clientY - b.top + 'px'); } }, { passive: true });
 
+/* the portrait drifts a little against the cursor */
+$('about').addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && !matchMedia('(prefers-reduced-motion: reduce)').matches) $('photo').style.transform = `translateX(${((.5 - e.clientX / innerWidth) * 16).toFixed(1)}px)`; });
+
 /* ---- hero buttons ---- */
 const pick = i => {
   morphTo(i); const s = CV.shapes[i];
