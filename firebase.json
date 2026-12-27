@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "dramirulfaiz",
     "public": ".",
     "ignore": ["firebase.json", "README.md", "version.sh", "CNAME", "**/.*", "**/node_modules/**"],
     "headers": [
