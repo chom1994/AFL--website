@@ -7,13 +7,15 @@ const keys = Object.keys(CV.record);
 const views = [...document.querySelectorAll('main>section')], nameOf = v => v.dataset.name;
 let at = -1;
 const go = first => {
-  const i = Math.max(0, views.findIndex(v => v.id === location.hash.slice(1))); if (i === at) return; at = i;
+  const spot = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), i = Math.max(0, views.indexOf(spot && spot.closest('main>section')));
+  const land = () => { if (spot && spot !== views[i]) scrollTo(0, spot.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - 24); };
+  if (i === at) { land(); return; } at = i;
   views.forEach((v, k) => { v.hidden = k !== i; });
   document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + views[i].id; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   const p = views[i - 1], n = views[i + 1];
   $('prev').hidden = !p; $('next').hidden = !n; if (p) { $('prev').hash = p.id; $('prev').lastElementChild.textContent = nameOf(p); } if (n) { $('next').hash = n.id; $('next').firstElementChild.textContent = nameOf(n); }
   $('ticks').innerHTML = views.map((v, k) => `<a href="#${v.id}" aria-label="${nameOf(v)}"${k === i ? ' aria-current="page"' : ''}></a>`).join('');
-  scrollTo(0, 0); if (!first) { views[i].querySelector('h1,h2').focus({ preventScroll: true }); window.ripple?.(innerWidth / 2, innerHeight / 2); }
+  scrollTo(0, 0); if (!first) { views[i].querySelector('h1,h2').focus({ preventScroll: true }); window.ripple?.(innerWidth / 2, innerHeight / 2); } requestAnimationFrame(land);
 };
 addEventListener('hashchange', () => go()); go(true);
 addEventListener('keydown', e => {
@@ -62,9 +64,10 @@ $('p-even').onclick = () => { coins = [3, 3, 2, 2]; sim(); }; $('p-gap').onclick
 coins = [0, 0, 6, 0]; sim();
 
 /* ---- worlds ---- */
-const art = { 'Dentalox Universe': 'orbit', MetaCarioBlox: 'voxels', 'Meta-OHE': 'headset' };
-$('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[5])}" target="_blank" rel="noopener">${esc(b[6])}</a>` : '', g = b[4] ? `<p class="g">${esc(b[4])}</p>` : '', v = art[b[0]];
-  return `<article class="card world${v ? '' : ' s'}">${v ? `<canvas data-shape="${v}" aria-hidden="true"></canvas>` : ''}<div><h3>${esc(b[0])}</h3><p>${esc(b[3])}</p><p class="m">${esc(b[2])}, ${b[1]}</p>${g}${a}</div></article>`; }).join('');
+const art = { KAPeL: 'kapel', 'Dentalox Universe': 'orbit', MetaCarioBlox: 'voxels', 'Meta-OHE': 'headset' };
+$('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[5])}" target="_blank" rel="noopener">${esc(b[6])}</a>` : '', g = b[4] ? `<p class="g">${esc(b[4])}</p>` : '', v = art[b[0]], star = b[0] === 'KAPeL';
+  const more = star ? `<ul class="does">${['Caries charting', 'Risk assessment', 'Diet and saliva', 'Gum health', 'Smoking cessation', 'Competency and sign-off'].map(t => `<li>${t}</li>`).join('')}</ul><p class="m">Used by dental students in UKM preventive clinics since October 2026.</p>` : '';
+  return `<article class="card world${star ? ' star' : v ? '' : ' s'}">${v ? `<canvas data-shape="${v}" aria-hidden="true"></canvas>` : ''}<div>${star ? '<p class="g">Flagship project</p>' : ''}<h3>${esc(b[0])}</h3><p>${esc(b[3])}</p>${more || `<p class="m">${esc(b[2])}, ${b[1]}</p>`}${g}${star ? `<p class="row"><a class="btn" href="${esc(b[5])}" target="_blank" rel="noopener">Open KAPeL</a><a class="btn line" href="#xai">What comes next</a></p>` : a}</div></article>`; }).join('');
 document.querySelectorAll('[data-shape]').forEach(c => dotCard(c, c.dataset.shape));
 
 /* ---- papers ---- */

@@ -54,15 +54,32 @@ function headset(o = [], k = 1) {
 const FIG = {
   orbit: () => { const o = tooth([], 1.55).map(p => [p[0] * .78, p[1] * .78 - .05, p[2] * .78, ...p.slice(3)]); for (let r = 0; r < 4; r++) for (let i = 0; i < 150; i++) { const a = i / 150 * TAU, q = 1.28 + r * .07; o.push([Math.cos(a) * q, Math.sin(a) * .28, Math.sin(a) * q, ...mix([1, .76, .3], [1, .45, .4], r / 3), .9, '', -1]); } return o; },
   voxels: () => { const o = [], C = [[.36, .62, 1], [1, .6, .3], [.65, .55, .98], [.9, .92, .97], [1, .78, .3]], n = 7, on = [[0, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 0], [1, 1, 1], [0, 1, 1], [0, 2, 0]]; on.forEach((q, i) => { for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) for (const f of [0, n - 1]) for (const [x, y, z] of [[a, b, f], [a, f, b], [f, a, b]]) o.push([(q[0] + x / (n - 1) * .9 - .95) * .8, (q[1] + y / (n - 1) * .9 - 1.4) * .8, (q[2] + z / (n - 1) * .9 - .95) * .8, ...C[i % 5], .9, '', -1]); }); return o; },
-  headset: () => headset([], 1.5)
+  headset: () => headset([], 1.5),
+  /* a tablet with a full dental chart; flagged teeth feed a small network above the screen */
+  kapel: () => {
+    const o = [], W = 1.5, H = 1.02, put = (x, y, z, c, s = 1) => o.push([x, y, z, ...c, s, '', -1]), white = [.9, .92, .97], dim = [.6, .67, .84], blue = [.36, .62, 1], coral = [1, .46, .4], gold = [1, .78, .32], violet = [.66, .56, .98];
+    /* rounded frame, evenly dotted, four layers deep */
+    const edge = (w, h, r, gap, f) => { const sx = w - r, sy = h - r, q = r * Math.PI / 2, seg = [2 * sy, q, 2 * sx, q, 2 * sy, q, 2 * sx, q], L = seg.reduce((a, b) => a + b), n = Math.round(L / gap); for (let i = 0; i < n; i++) { let d = i / n * L, k = 0; while (d > seg[k]) d -= seg[k++]; const t = d / seg[k], arc = (cx, cy, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)], P = Math.PI / 2; f(...[() => [w, -sy + 2 * sy * t], () => arc(sx, sy, t * P), () => [sx - 2 * sx * t, h], () => arc(-sx, sy, P + t * P), () => [-w, sy - 2 * sy * t], () => arc(-sx, -sy, 2 * P + t * P), () => [-sx + 2 * sx * t, -h], () => arc(sx, -sy, 3 * P + t * P)][k]()); } };
+    [-.2, -.13, -.06, .02].forEach((z, i) => edge(W + (i % 3 ? .02 : 0), H + (i % 3 ? .02 : 0), .2, .045, (x, y) => put(x, y, z, i === 3 ? white : [.55, .6, .72], i === 3 ? 1.25 : .9))); edge(W - .08, H - .08, .15, .06, (x, y) => put(x, y, .03, [.3, .45, .85], .8));
+    for (let a = -21; a <= 21; a++) for (let b = -14; b <= 14; b++) put(a / 21 * W * .9, b / 14 * H * .86, 0, [.2, .3, .56], .7);
+    const flag = { 3: coral, 9: gold, 20: coral, 27: violet }, tops = [];
+    for (let i = 0; i < 32; i++) { const up = i < 16, k = (i % 16 + .5) / 16, a = Math.PI * (up ? 1 - k : 1 + k), x = -.62 + Math.cos(a) * .56, y = Math.sin(a) * .74 + (up ? .05 : -.05), c = flag[i] || white, r = .05 + .018 * Math.abs(Math.cos(a)); const lift = flag[i] ? .3 : .16; for (let z = .04; z <= lift; z += .06) for (let j = 0; j < 9; j++) { const q = j / 9 * TAU; put(x + Math.cos(q) * r, y + Math.sin(q) * r, z, c, flag[i] ? 1.25 : 1.05); } for (let j = 0; j < 4; j++) put(x + Math.cos(j * 1.57) * r * .5, y + Math.sin(j * 1.57) * r * .5, lift, c, 1.1); if (flag[i]) tops.push([x, y, c]); }
+    [[.72, .62], [.52, .5], [.6, .38]].forEach(([w, y]) => { for (let x = .22; x < .22 + w; x += .045) put(x, y, .06, dim); });
+    [.2, .42, .3, .62, .5, .78].forEach((h, i) => { for (let y = 0; y < h * .62; y += .05) for (const d of [0, .05]) for (const z of [.05, .13]) put(.26 + i * .17 + d, -.42 + y, z, blue, 1.1); });
+    for (let x = .22; x < 1.26; x += .045) put(x, -.47, .06, dim);
+    for (let t = 0; t <= 1; t += .07) { if (t < .4) put(1.02 + t * .3, -.68 - t * .3, .06, gold, 1.4); put(1.12 + t * .22, -.8 + t * .26, .06, gold, 1.4); }
+    const hub = [[-.95, .34, .72, violet], [-.4, .42, .8, blue], [-.66, -.2, .86, coral], [-.12, .02, .76, gold]], node = (x, y, z, c, r) => { for (let i = 0; i < 34; i++) { const v = 1 - 2 * (i + .5) / 34, q = Math.sqrt(1 - v * v), a = i * 2.4; put(x + r * q * Math.cos(a), y + r * v, z + r * q * Math.sin(a), c); } }, wire = (a, b, c) => { const n = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) / .045; for (let i = 2; i < n - 1; i++) put(...mix(a, b, i / n), c.map(v => v * .75), .8); };
+    hub.forEach(h => node(...h, .085)); hub.forEach((h, i) => hub.slice(i + 1).forEach(g => wire(h.slice(0, 3), g.slice(0, 3), dim.map(v => v * 1.4)))); tops.forEach((t, i) => wire([t[0], t[1], .32], hub[i % 3].slice(0, 3), t[2]));
+    return o;
+  }
 };
 window.dotCard = (cv, kind) => {
-  const c = cv.getContext('2d'); let pts, yaw = kind === 'voxels' ? .7 : -.5, tx = 0, ty = 0, ax = 0, ay = 0, W = 0, H = 0, raf = 0, last = 0;
+  const c = cv.getContext('2d'); let pts, sway = kind === 'headset' || kind === 'kapel', yaw = kind === 'voxels' ? .7 : kind === 'kapel' ? -.55 : -.5, tx = 0, ty = 0, ax = 0, ay = 0, W = 0, H = 0, raf = 0, last = 0;
   const draw = now => {
-    raf = 0; if (!W) return; pts ||= FIG[kind](); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!still) yaw += dt * (kind === 'headset' ? 0 : .22);
-    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (kind === 'headset' && !still ? Math.sin(now * .0005) * .35 : 0), X = .28 + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), R = Math.min(W * .3, H * (kind === 'orbit' ? .46 : kind === 'voxels' ? .31 : .52));
+    raf = 0; if (!W) return; pts ||= FIG[kind](); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!still) yaw += dt * (sway ? 0 : .22);
+    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (sway && !still ? Math.sin(now * .0005) * .35 : 0), X = (kind === 'kapel' ? .55 : .28) + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), R = Math.min(W * (kind === 'kapel' ? .26 : .3), H * (kind === 'orbit' ? .46 : kind === 'voxels' ? .31 : kind === 'kapel' ? .44 : .52));
     c.clearRect(0, 0, W, H);
-    for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w; c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); c.fillStyle = p.f ||= `rgb(${p[3] * 255 | 0},${p[4] * 255 | 0},${p[5] * 255 | 0})`; c.fillRect(W / 2 + x * w * R - s / 2, H * .52 - y * w * R - s / 2, s, s); }
+    for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w * Math.max(1, Math.min(1.5, R / 105)); c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); c.fillStyle = p.f ||= `rgb(${p[3] * 255 | 0},${p[4] * 255 | 0},${p[5] * 255 | 0})`; c.fillRect(W / 2 + x * w * R - s / 2, H * .52 - y * w * R - s / 2, s, s); }
     if (!still && seen) raf = requestAnimationFrame(draw);
   };
   let seen = false; const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };

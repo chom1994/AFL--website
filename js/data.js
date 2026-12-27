@@ -92,10 +92,10 @@ window.CV = {
 
   /* name, year, kind, description, recognition, url, link text */
   builds: [
+    ['KAPeL', 2026, 'Clinical e-logbook', 'The AI-enabled clinical e-logbook I designed and built for dental public health at UKM. Students record every patient visit in one place, get AI guidance as they learn, and have their work signed off without paper.', '', 'https://ukm-kap-e-clinical-logbook.web.app/', 'Open KAPeL'],
     ['Dentalox Universe', 2026, 'Roblox world', 'The secret to sparkling teeth: AI-supported oral health education in a proto-metaverse.', '1st Prize, SEAADE 2026 (undergraduate category)', 'https://www.roblox.com/games/78520620946467/Dentalox-Universe-The-Secret-to-Sparkling-Teeth', 'Play on Roblox'],
     ['MetaCarioBlox', 2026, 'Roblox world', 'A virtual dental faculty where students learn cariology with AI assistance.', '', 'https://www.roblox.com/games/106091607871303/MetaCarioBlox-Dental-Faculty', 'Play on Roblox'],
     ['Meta-OHE', 2025, 'Metaverse platform', 'Metaverse for Oral Health Education, the platform built and evaluated in my doctorate.', 'Diamond and Gold Awards, IIIDentEx 2024', 'https://mitoworld.io/world/w/2808/meta-ohe', 'Enter the world'],
-    ['KAPeL', 2026, 'Prototype', 'An AI-enabled clinical e-logbook for dental public health at UKM.', '', 'https://ukm-kap-e-clinical-logbook.web.app/', 'Open KAPeL'],
     ['Research portal', 2026, 'Prototype', 'Research proposal and submission portal for the Faculty of Dentistry, UKM.', '', 'https://fgg-urp-portal.web.app/', 'Open the portal'],
     ['MyImplantID', 2026, 'Copyright', 'A digital dental implant passport.', 'Silver Award, IIIDentEx 2026', '', ''],
     ['GiGi4U', 2023, 'Mobile app', 'Oral health in a mobile app.', 'Silver Award, IIIDentEx 2023', '', ''],
