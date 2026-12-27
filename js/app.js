@@ -2,9 +2,6 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
 
-/* ---- dark and light ---- */
-$('look').onclick = () => { const v = document.documentElement.dataset.look === 'light' ? 'dark' : 'light'; document.documentElement.dataset.look = v; try { localStorage.setItem('look', v); } catch {} };
-
 /* ---- hero buttons ---- */
 let auto = 0;
 const pick = i => {
@@ -12,7 +9,7 @@ const pick = i => {
   [...$('morph').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
   $('cap').innerHTML = `${esc(s.text)}<br><a href="${s.to}"${s.topic ? ` data-topic="${s.topic}"` : ''}>${esc(s.link)}</a>`;
 };
-$('morph').innerHTML = CV.shapes.map(s => `<button type="button">${esc(s.name)}</button>`).join('');
+$('morph').innerHTML = CV.shapes.map(s => `<button type="button" style="--k:${s.color}">${esc(s.name)}</button>`).join('');
 $('morph').onclick = e => { const i = [...$('morph').children].indexOf(e.target.closest('button')); if (i >= 0) pick(i); };
 $('cap').onclick = e => { const k = e.target.dataset.topic; if (k) { topic = CV.topics.indexOf(k); $('q').value = ''; papers(); } };
 pick(0);
@@ -37,9 +34,10 @@ const arch = (list, up) => {
 const spots = [...arch(FDI.slice(0, 16), true), ...arch([...FDI.slice(16)].reverse(), false).reverse()];
 const blob = (w, h, n) => { let d = ''; for (let i = 0; i < 40; i++) { const a = i / 40 * Math.PI * 2, k = n > 5 ? 1 + .05 * Math.cos(4 * a + Math.PI) : 1, c = Math.cos(a), s = Math.sin(a), e = n > 5 ? .6 : n > 3 ? .8 : .85; d += `${i ? 'L' : 'M'}${(Math.sign(c) * Math.abs(c) ** e * w * k).toFixed(1)} ${(Math.sign(s) * Math.abs(s) ** e * h * k).toFixed(1)}`; } return d + 'Z'; };
 const groove = (w, h, n) => n > 5 ? `M${-w * .55} 0Q0 ${h * .2} ${w * .55} 0M0 ${-h * .55}Q${w * .15} 0 0 ${h * .55}` : n > 3 ? `M${-w * .4} 0Q0 ${h * .2} ${w * .4} 0` : `M${-w * .45} ${h * .1}H${w * .45}`;
-$('mouth').innerHTML = spots.map((s, i) => {
+const ridge = s => 'M' + s.map(p => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L'), ga = ridge(spots.slice(0, 16)), gb = ridge(spots.slice(16));
+$('mouth').innerHTML = [ga, gb].map(d => `<path class="gum" d="${d}"/><path class="gum" d="${d}"/>`).join('') + spots.map((s, i) => {
   const n = s.f % 10, t = CV.talks[i], a = Math.atan2(s.y - 320, (s.x - 260) * 1.25), nx = Math.cos(s.r * Math.PI / 180 + Math.PI / 2), ny = Math.sin(s.r * Math.PI / 180 + Math.PI / 2);
-  const side = (nx * (s.x - 260) + ny * (s.y - 320)) < 0 ? 1 : -1, k = (s.d + 15) * side;
+  const side = (nx * (s.x - 260) + ny * (s.y - 320)) < 0 ? 1 : -1, k = (s.d + 26) * side;
   return `<g data-i="${i}" class="${t[4] ? 'w' : ''}" role="button" tabindex="${i === 31 ? 0 : -1}" aria-label="${s.f}, ${esc(t[1])}, ${t[0]}${t[4] ? ', award winner' : ''}"><g transform="translate(${s.x.toFixed(1)} ${s.y.toFixed(1)}) rotate(${s.r.toFixed(1)})"><path class="t" d="${blob(s.w, s.d, n)}"/><path class="f" d="${groove(s.w, s.d, n)}"/></g><text x="${(s.x + nx * k).toFixed(1)}" y="${(s.y + ny * k).toFixed(1)}">${s.f}</text></g>`;
 }).join('');
 const teeth = [...document.querySelectorAll('#mouth > g')];
@@ -87,25 +85,26 @@ $('p-even').onclick = () => { coins = [3, 3, 2, 2]; sim(); }; $('p-gap').onclick
 coins = [0, 0, 6, 0]; sim();
 
 /* ---- worlds ---- */
-const L = 'fill="none" stroke="#e6f5f2" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"', K = 'fill="none" stroke="#ff6a9f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"', F = 'fill="none" stroke="#8fd8cd" stroke-width="1" opacity=".5"';
-const box = (x, y, s, st) => `<path ${st} d="M${x} ${y}l${s} ${-s / 2} ${s} ${s / 2} ${-s} ${s / 2}zM${x} ${y}v${s}l${s} ${s / 2} ${s} ${-s / 2}v${-s}M${x + s} ${y + s / 2}v${s}"/>`;
 const TOOTH = 'M200 92c-20-14-52-18-62 10-8 24 4 44 10 66 6 24 8 54 20 54 14 0 12-46 32-46s18 46 32 46c12 0 14-30 20-54 6-22 18-42 10-66-10-28-42-24-62-10z';
+const lg = (id, a, b, x = 0, y = 1) => `<linearGradient id="${id}" x2="${x}" y2="${y}"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const cube = (x, y, s, [a, b, c]) => `<path d="M${x} ${y}l${s} ${-s / 2} ${s} ${s / 2} ${-s} ${s / 2}z" fill="${a}"/><path d="M${x} ${y}v${s}l${s} ${s / 2}v${-s}z" fill="${b}"/><path d="M${x + 2 * s} ${y}v${s}l${-s} ${s / 2}v${-s}z" fill="${c}"/>`;
+const C = { b: ['#8db8ff', '#3b82f6', '#1f5fd0'], o: ['#ffc794', '#fb8b3c', '#dd6a18'], v: ['#c3b5ff', '#8b6cf6', '#6a4cf0'], w: ['#fff', '#eceef5', '#d3d7e4'], y: ['#ffe38a', '#ffc62e', '#e5a300'] };
 const art = {
-  'Dentalox Universe': `<g ${F}><circle cx="200" cy="150" r="125"/><circle cx="200" cy="150" r="96"/></g><path ${L} d="${TOOTH}"/><path ${F} d="M156 112q44 26 88 0"/><ellipse ${K} cx="200" cy="150" rx="142" ry="34" transform="rotate(-16 200 150)"/><circle cx="336" cy="111" r="6" fill="#ff6a9f"/>`,
-  MetaCarioBlox: `${[[60, 200], [130, 235], [200, 200], [130, 165]].map(p => box(p[0], p[1] - 20, 70, F)).join('')}${box(130, 145, 70, L)}${box(60, 110, 70, L)}${box(200, 110, 70, L)}${box(130, 75, 70, K)}`,
-  'Meta-OHE': `<g ${F}><path d="M0 230H400M0 260H400M200 200L40 300M200 200L360 300M200 200V300M200 200L-80 300M200 200L480 300"/></g><path ${L} d="M100 128C120 60 280 60 300 128"/><rect ${L} x="88" y="108" width="224" height="104" rx="38"/><path ${L} d="M170 212q30-34 60 0"/><circle ${K} cx="146" cy="158" r="30"/><circle ${K} cx="254" cy="158" r="30"/><circle ${F} cx="146" cy="158" r="18"/><circle ${F} cx="254" cy="158" r="18"/>`
+  'Dentalox Universe': `<defs>${lg('d1', '#2a1d6e', '#6a4cf0')}${lg('d2', '#fff', '#e4e1f3', 1)}${lg('d3', '#ffc62e', '#fb7a3c', 1)}</defs><rect width="400" height="300" fill="url(#d1)"/>${[[50, 60, 2], [340, 50, 2.5], [90, 240, 2], [360, 210, 2], [300, 262, 1.5], [122, 38, 1.5], [36, 160, 1.5]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]}" fill="#fff"/>`).join('')}<path d="M64 189a142 34 0 0 1 272-78" fill="none" stroke="url(#d3)" stroke-width="7"/><path d="${TOOTH}" fill="url(#d2)"/><path d="M64 189a142 34 0 0 0 272-78" fill="none" stroke="url(#d3)" stroke-width="7" stroke-linecap="round"/><circle cx="318" cy="142" r="13" fill="#4cc3ff"/>`,
+  MetaCarioBlox: `<defs>${lg('m1', '#eaf3ff', '#c9dfff')}</defs><rect width="400" height="300" fill="url(#m1)"/>${cube(130, 145, 70, C.w)}${cube(60, 180, 70, C.b)}${cube(200, 180, 70, C.o)}${cube(130, 215, 70, C.w)}${cube(60, 110, 70, C.w)}${cube(200, 110, 70, C.v)}${cube(130, 145, 70, C.y)}`,
+  'Meta-OHE': `<defs>${lg('h1', '#ffe3d3', '#ffb7a1')}${lg('h2', '#11152b', '#3550d8', 1)}${lg('h3', '#fff', '#dcdfe8')}</defs><rect width="400" height="300" fill="url(#h1)"/><ellipse cx="200" cy="244" rx="128" ry="12" fill="#e58d75"/><path d="M92 140C104 52 296 52 308 140" fill="none" stroke="#4a4e5c" stroke-width="20"/><rect x="74" y="104" width="252" height="124" rx="50" fill="url(#h3)"/><rect x="90" y="118" width="220" height="94" rx="42" fill="url(#h2)"/><path d="M120 134h96l-48 66h-32a40 40 0 0 1-32-40q2-20 16-26z" fill="#fff" opacity=".12"/><circle cx="262" cy="165" r="15" fill="#e858a8"/><circle cx="262" cy="165" r="6" fill="#ffd1e8"/>`
 };
 $('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[5])}" target="_blank" rel="noopener">${esc(b[6])}</a>` : '', g = b[4] ? `<p class="g">${esc(b[4])}</p>` : '';
   return `<article class="world${art[b[0]] ? '' : ' s'}">${art[b[0]] ? `<svg viewBox="0 0 400 300" aria-hidden="true">${art[b[0]]}</svg>` : ''}<h3>${esc(b[0])}</h3><p>${esc(b[3])}</p><p>${esc(b[2])}, ${b[1]}</p>${g}${a}</article>`; }).join('');
 
 /* ---- papers ---- */
-let topic = -1;
+let topic = -1; const TC = ['#6a4cf0', '#e5383b', '#1f6feb', '#f2a100', '#ec4899'];
 const papers = () => {
   const q = $('q').value.trim().toLowerCase();
-  $('topics').innerHTML = ['All', ...CV.topics].map((t, i) => `<button type="button" aria-pressed="${i - 1 === topic}">${t} ${i ? CV.papers.filter(p => p[6].includes(i - 1)).length : 22}</button>`).join('');
+  $('topics').innerHTML = ['All', ...CV.topics].map((t, i) => `<button type="button" aria-pressed="${i - 1 === topic}">${i ? `<u style="--k:${TC[i - 1]}"></u>` : ''}${t} ${i ? CV.papers.filter(p => p[6].includes(i - 1)).length : 22}</button>`).join('');
   const r = CV.papers.filter(p => (topic < 0 || p[6].includes(topic)) && (!q || (p[1] + p[2] + p[0]).toLowerCase().includes(q)));
   $('count').textContent = r.length ? `Showing ${r.length} of 22. Highlighted papers are in top-quartile journals.` : 'No papers match. Try a shorter word or choose All.';
-  $('list').innerHTML = r.map(p => `<li class="${/Q1/.test(p[4]) ? 'q1' : ''}"><span class="yr">${p[0]}</span><div><a href="https://doi.org/${esc(p[3])}" target="_blank" rel="noopener">${esc(p[1])}</a><i>${esc(p[2])}${p[5] ? ' (first author)' : ''}</i></div><span class="ix">${p[4]}</span></li>`).join('');
+  $('list').innerHTML = r.map(p => `<li class="${/Q1/.test(p[4]) ? 'q1' : ''}"><span class="yr">${p[0]}</span><div><a href="https://doi.org/${esc(p[3])}" target="_blank" rel="noopener">${esc(p[1])}</a><i><span class="dots">${p[6].map(k => `<u style="--k:${TC[k]}"></u>`).join('')}</span>${esc(p[2])}${p[5] ? ' (first author)' : ''}</i></div><span class="ix">${p[4]}</span></li>`).join('');
 };
 $('topics').onclick = e => { const i = [...$('topics').children].indexOf(e.target.closest('button')); if (i < 0) return; topic = i - 1; papers(); $('topics').children[i].focus(); };
 $('q').oninput = papers; papers();

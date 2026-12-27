@@ -11,24 +11,25 @@ const brushW = () => Math.max(84, Math.min(150, W * .16));
 function tooth(i) {
   const w = tw(), a = i * w + w * .06, b = top(), v = w * .88, h = H - b, s = hp[i];
   c.save(); c.beginPath(); c.moveTo(a, H); c.lineTo(a, b + h * .3); c.bezierCurveTo(a, b - h * .08, a + v * .4, b - h * .02, a + v / 2, b + h * .08); c.bezierCurveTo(a + v * .6, b - h * .02, a + v, b - h * .08, a + v, b + h * .3); c.lineTo(a + v, H); c.closePath(); c.clip();
-  c.fillStyle = ['#0c2225', '#3a2a35', '#1c4446', '#1f5555'][s]; c.fillRect(a, b - 10, v, h + 10);
-  c.fillStyle = ['#0a1c1f', '#2f222c', '#173a3c', '#1a4849'][s]; c.fillRect(a + v * .78, b - 10, v * .22, h + 10);
-  if (s < 3) { c.fillStyle = '#ff6a9f'; for (let k = 0; k < 3 - s; k++) { c.beginPath(); c.ellipse(a + v * (.3 + .22 * k), b + h * (.3 + .13 * (k % 2)), v * .1, v * .075, 0, 0, 7); c.fill(); } }
+  c.fillStyle = ['#8b6b52', '#e8d3a2', '#f8efd8', '#fffefb'][s]; c.fillRect(a, b - 10, v, h + 10);
+  c.fillStyle = ['#6f523d', '#d2b983', '#e9dcbb', '#e6ebf5'][s]; c.fillRect(a + v * .78, b - 10, v * .22, h + 10);
+  if (s < 3) { c.fillStyle = '#5a3a28'; for (let k = 0; k < 3 - s; k++) { c.beginPath(); c.ellipse(a + v * (.3 + .22 * k), b + h * (.3 + .13 * (k % 2)), v * .1, v * .075, 0, 0, 7); c.fill(); } }
   c.restore();
-  c.strokeStyle = s ? '#8fd8cd' : '#ffffff30'; c.lineWidth = 1.5; c.stroke();
+  c.strokeStyle = '#d8ccb4'; c.lineWidth = 1.2; c.stroke();
 }
 function draw() {
-  const bg = c.createRadialGradient(W / 2, H * .9, 0, W / 2, H * .9, W * .6); bg.addColorStop(0, '#12484a'); bg.addColorStop(1, '#08191b'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  const bg = c.createRadialGradient(W / 2, H * .9, 0, W / 2, H * .9, W * .6); bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#dbe9ff'); c.fillStyle = bg; c.fillRect(0, 0, W, H);
   for (let i = 0; i < M; i++) tooth(i);
+  c.fillStyle = '#ee9a9f'; c.beginPath(); c.moveTo(0, H); for (let i = 0; i < M; i++) c.quadraticCurveTo((i + .5) * tw(), H - 34, (i + 1) * tw(), H - 8); c.lineTo(W, H); c.fill();
   for (const o of items) {
     c.save(); c.translate(o.x * W, o.y);
-    if (o.f) { c.fillStyle = '#8fd8cd'; c.beginPath(); c.moveTo(0, -20); c.bezierCurveTo(20, 4, 14, 17, 0, 17); c.bezierCurveTo(-14, 17, -20, 4, 0, -20); c.fill(); c.fillStyle = '#071719'; c.font = '700 15px sans-serif'; c.textAlign = 'center'; c.fillText('F', 0, 9); }
-    else { c.rotate(o.r); rr(-15, -15, 30, 30, 5, '#fff'); rr(7, -15, 8, 30, 4, '#b9cfcc'); c.fillStyle = '#b9cfcc'; for (const [a, b] of [[-8, -7], [0, 1], [-7, 8], [1, -9]]) c.fillRect(a, b, 3, 3); }
+    if (o.f) { c.fillStyle = '#1f6feb'; c.beginPath(); c.moveTo(0, -20); c.bezierCurveTo(20, 4, 14, 17, 0, 17); c.bezierCurveTo(-14, 17, -20, 4, 0, -20); c.fill(); c.fillStyle = '#fff'; c.font = '700 15px sans-serif'; c.textAlign = 'center'; c.fillText('F', 0, 9); }
+    else { c.rotate(o.r); rr(-15, -15, 30, 30, 5, '#fff'); c.strokeStyle = '#b9c2d4'; c.lineWidth = 1; c.stroke(); rr(7, -15, 8, 30, 4, '#cfd6e4'); c.fillStyle = '#cfd6e4'; for (const [a, b] of [[-8, -7], [0, 1], [-7, 8], [1, -9]]) c.fillRect(a, b, 3, 3); }
     c.restore();
   }
   const b = brushW(), a = x * W - b / 2, y = top() - 46;
-  rr(a + b * .55, y - 13, W, 13, 6, '#8fd8cd'); rr(a, y - 15, b, 16, 7, '#8fd8cd'); rr(a + 4, y - 15, b - 8, 5, 3, '#d4f1ec');
-  for (let i = 0; i < 7; i++) rr(a + 6 + i * (b - 12) / 7, y - 33, (b - 12) / 7 - 2, 19, 3, '#f1f7f6');
+  rr(a + b * .55, y - 13, W, 13, 6, '#1f6feb'); rr(a, y - 15, b, 16, 7, '#1f6feb'); rr(a + 4, y - 15, b - 8, 5, 3, '#7fb0ff');
+  for (let i = 0; i < 7; i++) rr(a + 6 + i * (b - 12) / 7, y - 33, (b - 12) / 7 - 2, 19, 3, i % 2 ? '#ff7a59' : '#ffb03b');
   for (const p of puffs) { c.globalAlpha = p.l; c.fillStyle = p.c; for (let k = 0; k < 6; k++) { const q = k * 1.05; c.beginPath(); c.arc(p.x + Math.cos(q) * (1 - p.l) * 44, p.y + Math.sin(q) * (1 - p.l) * 44, 6 * p.l + 1, 0, 7); c.fill(); } } c.globalAlpha = 1;
 }
 function end() {
@@ -47,10 +48,10 @@ function step(now) {
     items = items.filter(o => {
       const was = o.y; o.y += o.v * dt; o.r += dt * 2;
       if (o.y > y && was < y + 34 && Math.abs(o.x * W - x * W) < b / 2 + 13) {
-        puffs.push({ x: o.x * W, y: o.y, l: 1, c: o.f ? '#8fd8cd' : '#fff' });
+        puffs.push({ x: o.x * W, y: o.y, l: 1, c: o.f ? '#1f6feb' : '#fff' });
         if (o.f) { const m = Math.min(...hp); if (m < 3) hp[hp.indexOf(m)]++; score += 5; } else score += 10; return false;
       }
-      if (o.y > top() + 14) { const i = Math.min(M - 1, o.x * M | 0); if (!o.f) hp[i] = Math.max(0, hp[i] - 1); puffs.push({ x: o.x * W, y: o.y, l: 1, c: o.f ? '#8fd8cd' : '#ff6a9f' }); return false; }
+      if (o.y > top() + 14) { const i = Math.min(M - 1, o.x * M | 0); if (!o.f) hp[i] = Math.max(0, hp[i] - 1); puffs.push({ x: o.x * W, y: o.y, l: 1, c: o.f ? '#1f6feb' : '#5a3a28' }); return false; }
       return true;
     });
     $('score').textContent = score; $('time').textContent = Math.max(0, Math.ceil(time));
