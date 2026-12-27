@@ -120,7 +120,7 @@ window.CV = {
       ['2021 to now', 'Lecturer in Dental Public Health', 'Department of Family Oral Health, Faculty of Dentistry, Universiti Kebangsaan Malaysia'],
       ['2025', 'Doctor in Dental Public Health (DrDPH)', 'Universiti Teknologi MARA. Dissertation: Metaverse in Dentistry, Development and Evaluation of Meta-OHE'],
       ['2025', 'Galen Centre for Health and Social Policy', 'Industry attachment; nationwide survey, Can We Afford Suku-Suku Separuh?'],
-      ['2024', 'Postgraduate Certificate in Global Public Health & Policy', 'Wolfson Institute of Population Health, Queen Mary University of London'],
+      ['2024', 'Postgraduate Certificate in Global Public Health & Policy with Distinction', 'Wolfson Institute of Population Health, Queen Mary University of London'],
       ['2023', 'International Exchange Programme', 'Health Sciences University of Hokkaido, Japan'],
       ['2022', 'Tobacco and Alcohol Control Office attachment', 'Department of Health, Hong Kong SAR; WHO Collaborating Centre for Smoking Cessation'],
       ['2021 to 2025', 'Dental Public Health Resident', 'Faculty of Dentistry, Universiti Teknologi MARA, Sungai Buloh'],
