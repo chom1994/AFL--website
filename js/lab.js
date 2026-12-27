@@ -7,12 +7,13 @@ let net, log, run = 0;
 
 [0, 1].forEach(c => { for (let i = 0; i < 8; i++) {
   const box = document.createElement('div'), cv = document.createElement('canvas'), x = cv.getContext('2d'), im = x.createImageData(S, S);
-  cv.width = cv.height = S; tests[c][i][0].forEach((v, k) => { const g = Math.max(0, Math.min(255, v * 270)); im.data.set([g * .92, g, g * .99, 255], k * 4); });
+  cv.width = cv.height = S; tests[c][i][0].forEach((v, k) => { const g = Math.max(0, Math.min(255, v * 270)); im.data.set([g * .95, g * .98, g, 255], k * 4); });
   x.putImageData(im, 0, 0); box.append(cv); $('f' + c).append(box);
 } });
 
 const curve = () => {
-  const w = $('curve').clientWidth, h = 240, l = 44, X = n => l + n / TOTAL * (w - l - 4), Y = a => 12 + (1 - a) / .7 * (h - 44);
+  if (!$('curve').clientWidth) return;
+  const w = $('curve').clientWidth, h = $('curve').clientHeight, l = 44, X = n => l + n / TOTAL * (w - l - 4), Y = a => 12 + (1 - a) / .7 * (h - 44);
   const line = (k, col) => `<path d="${log.map((p, i) => `${i ? 'L' : 'M'}${X(p[2]).toFixed(1)} ${Y(Math.max(.3, p[k])).toFixed(1)}`).join('')}" fill="none" stroke="${col}" stroke-width="2.500" stroke-linejoin="round"/>`;
   const e = log[log.length - 1], ys = [Y(e[0]) + 22, Y(Math.max(.3, e[1])) + 22]; if (Math.abs(ys[0] - ys[1]) < 20) ys[1] = ys[0] + 20;
   $('curve').innerHTML = [1, .5].map(a => `<path d="M${l} ${Y(a)}H${w}" stroke="var(--line)"/><text x="0" y="${Y(a) + 5}">${a * 100}%</text>`).join('')

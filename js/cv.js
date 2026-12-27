@@ -55,7 +55,7 @@ const me = s => esc(s).replace(/Luai, A\. F\./g, '<b>Luai, A. F.</b>');
 const item = e => { const t = e.pre ? esc(e.t) : `<b>${esc(e.t)}</b>`, a = e.u ? `<a href="${esc(e.u)}">${t}</a>` : t; return `<div class="it"><span>${esc(e.d)}</span><div>${e.pre ? `${me(e.pre)}${a} <em>${esc(e.em)}</em>${esc(e.s)}<br><a href="${esc(e.u)}">${esc(e.u)}</a>` : `${a}${e.s ? `<p>${esc(e.s)}</p>` : ''}`}</div></div>`; };
 const charts = () => { const y = [2024, 2025, 2026, 2027].map(v => [v, CV.papers.filter(p => p[0] === v).length]); return `<div class="ch"><div><b>Journal articles by year</b><div style="height:18px"></div><div class="cb">${y.map(v => `<i data-n="${v[1]}" style="height:${v[1] * 7.8}px"></i>`).join('')}</div><div class="cl">${y.map(v => `<span>${v[0]}</span>`).join('')}</div></div><div><b>Research funding by role</b><div class="hb"><span>Principal Investigator</span><i style="width:100%"></i><span>RM 112,700</span></div><div class="hb"><span>Co-investigator</span><i style="width:81%"></i><span>RM 91,200</span></div><p>Excludes an international grant of IDR 80 million.</p></div></div>`; };
 const blocks = secs => {
-  const b = [`<div class="hd"><div><h3>${X.name}</h3><p class="q">${X.post}</p><p>${X.role}<br>${X.org}</p><div class="ct">${contact().map(c => `<span>${c}</span>`).join('')}</div></div>${st.show.photo ? '<img src="assets/portrait.webp" alt="">' : ''}</div>`];
+  const b = [`<div class="hd"><div><h3>${X.name}</h3><p class="q">${X.post}</p><p>${X.role}<br>${X.org}</p><div class="ct">${contact().map(c => `<span>${c}</span>`).join('')}</div></div>${st.show.photo ? '<img src="assets/headshot.webp" alt="">' : ''}</div>`];
   if (st.show.nums) b.push(`<div class="nm">${X.numbers.slice(0, st.len === 1 ? 4 : 8).map((n, i) => `<div style="--t:${TILE[i]}"><b>${n[0]}</b>${n[1]}</div>`).join('')}</div>`);
   b.push(`<p class="pf">${esc(profile())}</p>`); if (st.show.charts) b.push(charts());
   secs.forEach(([k, es], i) => { b.push([`<h4 style="--t:${TILE[i % 8]}"><span>${S[k][0]}</span></h4>`, item(es[0])]); es.slice(1).forEach(e => b.push(item(e))); });
@@ -152,7 +152,9 @@ $('cv-copy').onclick = async () => { try { await navigator.clipboard.writeText(m
 st = base('academic'); controls();
 /* wait until it is near the screen, so the page opens fast */
 let ready = false; const first = () => { if (!ready) { ready = true; document.fonts.ready.then(draw); } };
-const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { first(); io.disconnect(); } }, { rootMargin: '900px' }); io.observe($('build'));
+const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { first(); io.disconnect(); } }, { rootMargin: '900px' }); io.observe($('cv'));
 const ro = new ResizeObserver(() => ready && fit()); ro.observe($('sheet'));
+/* printing from another page still prints the CV */
+addEventListener('beforeprint', () => { const v = $('cv'); if (!v.hidden) return; v.hidden = false; ready = true; draw(); $('pages').style.zoom = 1; addEventListener('afterprint', () => { v.hidden = true; }, { once: true }); });
 window.CVMaker = { first, docx, md, S };
 }

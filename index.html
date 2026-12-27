@@ -3,40 +3,40 @@
 <head>
 <meta charset="utf-8">
 <title>Dr Amirul Faiz bin Luai</title>
-<meta name="claude:search" content="Interactive personal website of Dr Amirul Faiz bin Luai, dental public health specialist and lecturer. Visitors morph a 3D particle tooth into a neural network, globe and headset, open 32 talks on a dental chart, train a small neural network, spend a prevention budget and filter papers. White, sleek and colourful. A builder makes a tailored CV as PDF or Word. Also: portfolio, academic homepage, CV site.">
+<meta name="claude:search" content="Interactive personal website of Dr Amirul Faiz bin Luai, dental public health specialist and lecturer. Black, page by page, with dot-matrix 3D shapes that react to the cursor: a molar, neural network, Earth and headset. Visitors train a small neural network, explore a map of 32 talks, spend a prevention budget, filter papers and build a tailored CV. Also: portfolio, academic homepage.">
 <meta name="description" content="Dental public health specialist and lecturer at Universiti Kebangsaan Malaysia, working on AI, the metaverse and fairer oral health.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f6feb'/%3E%3Cpath d='M8 8c3-3 5-1 8-1s5-2 8 1c3 4 0 8-1 11s-1 8-3 8-2-7-4-7-2 7-4 7-2-5-3-8-4-7-1-11z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#08090c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308090c'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='2.200'/%3E%3Ccircle cx='16' cy='9' r='2.200'/%3E%3Ccircle cx='22' cy='10' r='2.200'/%3E%3Ccircle cx='10' cy='16' r='2.200'/%3E%3Ccircle cx='16' cy='16' r='2.200' fill='%23ff7a66'/%3E%3Ccircle cx='22' cy='16' r='2.200'/%3E%3Ccircle cx='11' cy='22' r='2.200'/%3E%3Ccircle cx='21' cy='22' r='2.200'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="skip" href="#lab">Skip to content</a>
+<canvas id="field" aria-hidden="true"></canvas>
 <header>
-  <a class="me" href="#top">Amirul Faiz</a>
+  <a class="me" href="#home">Amirul Faiz</a>
   <nav aria-label="Main">
-    <a href="#lab">AI lab</a><a href="#talks">Talks</a><a href="#policy">Public health</a><a href="#builds">Innovation</a><a href="#papers">Papers</a><a href="#record">Record</a>
+    <a href="#about">About</a><a href="#lab">AI lab</a><a href="#talks">Talks</a><a href="#policy">Public health</a><a href="#builds">Innovation</a><a href="#papers">Papers</a><a href="#cv">CV</a>
   </nav>
   <button id="ask-open" class="line" type="button">Ask</button>
-  <a class="btn" href="#build">Create a CV</a>
 </header>
 
-<main id="top">
-<section class="hero">
-  <canvas id="stage" role="img" aria-label="A rotating 3D object: a tooth, a neural network, the Earth or a VR headset"></canvas>
-  <div id="pins" aria-hidden="true"></div>
+<main>
+<section id="home" data-name="Home" class="hero">
+  <canvas id="stage" role="img" aria-label="A rotating shape made of dots: a tooth, a neural network, the Earth or a VR headset"></canvas>
+  <canvas id="probe" aria-hidden="true"></canvas>
   <div class="hello">
-    <h1>Dr Amirul Faiz bin&nbsp;Luai</h1>
+    <h1 tabindex="-1">Dr Amirul Faiz bin&nbsp;Luai</h1>
     <p class="lead">Dental public health specialist and lecturer at Universiti Kebangsaan Malaysia. I use AI and virtual worlds to make good oral health easier to reach.</p>
+    <p class="row"><a class="btn" href="#cv">Create a CV</a><a class="btn line" href="#about">About me</a></p>
     <div class="morph" id="morph" role="group" aria-label="Change the shape"></div>
     <p class="cap" id="cap" aria-live="polite"></p>
   </div>
 </section>
 
-<section class="band about">
-  <div class="photo"><img src="assets/portrait.webp" width="595" height="664" alt="Portrait of Dr Amirul Faiz, smiling, in glasses and a navy blazer"></div>
+<section id="about" data-name="About" class="page about" hidden>
+  <div class="photo card"><img src="assets/portrait.webp" width="827" height="1200" alt="Portrait of Dr Amirul Faiz, smiling, in glasses and a navy blazer"></div>
   <div>
-    <h2>From the dental chair to whole populations</h2>
+    <h2 tabindex="-1">From the dental chair to whole populations</h2>
     <p>I started as a dental officer with the Ministry of Health, treating one patient at a time. Now I work on what happens before anyone needs the chair: education, policy, and technology that reaches people where they are.</p>
     <p>My doctorate, awarded with Distinction, built a metaverse platform that teaches adolescents oral health. I am a Fellow of the Faculty of Dental Trainers, Royal College of Surgeons of Edinburgh, and an AI Champion for Malaysia’s Ministry of Higher Education.</p>
     <dl class="nums">
@@ -45,48 +45,53 @@
       <div><dt>research projects</dt><dd>25</dd></div>
       <div><dt>journals reviewed for</dt><dd>9</dd></div>
     </dl>
+    <h3>Work with me</h3>
+    <p>I welcome research collaborations, talks, and students interested in dental public health, AI and immersive technology.</p>
+    <p class="mail"><a id="mail" href="#"></a><button type="button" class="line" id="copy">Copy address</button></p>
+    <p id="links"></p>
   </div>
 </section>
 
-<section class="band raise" id="lab">
-  <h2>Who is missing from the training data?</h2>
+<section id="lab" data-name="AI lab" class="page" hidden>
+  <h2 tabindex="-1">Who is missing from the training data?</h2>
   <p class="sub">A neural network is learning to spot tooth decay in your browser. Two clinics will use it, but one has an older scanner. Choose how much of its data the AI gets to see.</p>
   <div class="lab">
-    <div>
+    <div class="card">
       <label for="mix">Training images from the rural clinic <output id="mix-o" for="mix"></output></label>
       <input type="range" id="mix" min="0" max="50" step="5" value="0">
       <svg id="curve" role="img" aria-label="Accuracy at each clinic as the network trains"></svg>
       <div class="row"><button type="button" id="train">Train again</button></div>
     </div>
-    <div>
+    <div class="card">
       <div class="clinic"><h3>City hospital</h3><p>New scanner</p><strong id="acc0"></strong><div class="films" id="f0" aria-hidden="true"></div></div>
       <div class="clinic"><h3>Rural clinic</h3><p>Older scanner, dimmer and noisier</p><strong id="acc1"></strong><div class="films" id="f1" aria-hidden="true"></div></div>
       <p id="lesson" aria-live="polite"></p>
       <p id="cites">From my writing: <a href="https://doi.org/10.1038/s41415-025-9424-6" target="_blank" rel="noopener">AI, digital dentistry and patient equity</a> and <a href="https://doi.org/10.1111/adj.70077" target="_blank" rel="noopener">Beyond explainability</a>.</p>
     </div>
   </div>
-  <p class="note">The network and its training are real. The X-rays are simple computer drawings, not patient images. Red underlines mark wrong answers.</p>
+  <p class="note">The network and its training are real. The X-rays are simple computer drawings, not patient images. Coral underlines mark wrong answers.</p>
 </section>
 
-<section class="band" id="talks">
-  <h2>32 teeth, 32 talks</h2>
-  <p class="sub">An adult mouth has 32 teeth. I have given or co-authored 32 conference presentations. Pick a tooth to open one; the gold ones won an award.</p>
-  <div class="chart">
-    <svg id="mouth" viewBox="0 0 520 640" role="group" aria-label="Dental chart of 32 presentations"></svg>
-    <article id="exam" aria-live="polite"></article>
+<section id="talks" data-name="Talks" class="page" hidden>
+  <h2 tabindex="-1">32 talks, carried from Kuala Lumpur</h2>
+  <p class="sub">Conference presentations I have given or co-authored since 2022. Choose a place on the map or a year.</p>
+  <div class="row" id="years" role="group" aria-label="Filter talks"></div>
+  <div class="travel">
+    <div class="card mapbox"><canvas id="map" aria-hidden="true"></canvas><div id="hubs"></div></div>
+    <div class="card listbox"><p id="talk-n" aria-live="polite"></p><ol id="talk-list" tabindex="0" aria-label="Talks"></ol></div>
   </div>
 </section>
 
-<section class="band raise" id="policy">
-  <h2>Where should prevention money go?</h2>
+<section id="policy" data-name="Public health" class="page" hidden>
+  <h2 tabindex="-1">Where should prevention money go?</h2>
   <p class="sub">Two towns, 100 children each. Tooth decay is far more common in the one with less money. Allocate ten units of budget, then watch both the total and the gap.</p>
   <div class="sim">
-    <div class="spend">
+    <div class="spend card">
       <div class="purse"><span id="purse"></span><strong id="left"></strong></div>
       <div id="progs"></div>
       <div class="row"><button type="button" class="line" id="p-even">Spread evenly</button><button type="button" class="line" id="p-gap">Target the gap</button><button type="button" class="line" id="p-reset">Reset</button></div>
     </div>
-    <div class="towns">
+    <div class="towns card">
       <div><h3>Better-off town</h3><p class="big"><b id="ra"></b> children with decay</p><svg id="ta" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
       <div><h3>Underserved town</h3><p class="big"><b id="rb"></b> children with decay</p><svg id="tb" viewBox="0 0 200 200" aria-hidden="true"></svg></div>
       <p id="verdict" aria-live="polite"></p>
@@ -95,34 +100,31 @@
   <p class="note">An illustrative teaching model. The numbers are invented to show how choices trade off, and are not estimates from research.</p>
 </section>
 
-<section class="band" id="builds">
-  <h2>Platforms and products</h2>
+<section id="builds" data-name="Innovation" class="page" hidden>
+  <h2 tabindex="-1">Platforms and products</h2>
   <p class="sub">Virtual worlds, clinical tools and learning products, developed with students and colleagues.</p>
   <div id="worlds"></div>
 </section>
 
-<section class="band raise" id="papers">
-  <h2>22 journal articles</h2>
-  <div class="filters">
-    <label for="q">Search papers</label><input id="q" type="search" placeholder="Title or journal" autocomplete="off">
-    <div id="topics" role="group" aria-label="Filter by topic"></div>
+<section id="papers" data-name="Papers" class="page" hidden>
+  <div class="lib">
+    <div class="filters">
+      <h2 tabindex="-1">22 journal articles</h2>
+      <p class="sub">Seventeen are indexed in Web of Science and fifteen are first-author.</p>
+      <label for="q">Search</label><input id="q" type="search" placeholder="Title or journal" autocomplete="off">
+      <div id="topics" role="group" aria-label="Filter by topic"></div>
+      <p id="count" aria-live="polite"></p>
+    </div>
+    <div class="card listbox"><ol id="list" tabindex="0" aria-label="Journal articles"></ol></div>
   </div>
-  <p id="count" aria-live="polite"></p>
-  <ol id="list"></ol>
 </section>
 
-<section class="band" id="record">
-  <h2>The record</h2>
-  <div id="tabs" role="tablist" aria-label="CV sections"></div>
-  <div id="panel" role="tabpanel" tabindex="0"></div>
-</section>
-
-<section class="band" id="build">
-  <h2>Create the CV you need</h2>
-  <p class="sub">Tell it who is reading and how long it should be. It chooses and orders the entries, then gives you a file to keep.</p>
+<section id="cv" data-name="CV" class="page" hidden>
   <div class="maker">
     <form class="opts" id="opts">
-      <fieldset><legend>Who is reading?</legend><div class="pick r" id="o-reader"></div></fieldset>
+      <div class="intro"><h2 tabindex="-1">Create the CV you need</h2>
+      <p class="sub">Say who is reading and how long it should be. It chooses and orders the entries for you.</p></div>
+      <fieldset><legend>Who is reading?</legend><div class="pick two" id="o-reader"></div></fieldset>
       <fieldset><legend>Maximum pages</legend><div class="pick six" id="o-len"></div></fieldset>
       <div><label for="o-focus">Research focus</label><select id="o-focus"></select></div>
       <fieldset><legend>Design</legend><div class="pick two" id="o-look"></div></fieldset>
@@ -138,29 +140,14 @@
     </div>
   </div>
 </section>
-
-<section class="band raise" id="game">
-  <div class="gamehead">
-    <div><h2>Sugar rush</h2>
-    <p class="sub">A 45-second break. Catch the sugar before it lands, and catch fluoride to repair your weakest tooth.</p></div>
-    <p class="score"><span>Score <b id="score">0</b></span><span>Best <b id="best">0</b></span><span>Time <b id="time">45</b></span></p>
-  </div>
-  <div class="cab">
-    <canvas id="arena" tabindex="0" aria-label="Sugar rush game. Use the left and right arrow keys to move the toothbrush."></canvas>
-    <div id="over"><p id="msg">Move with your finger, mouse or arrow keys.</p><button type="button" id="play">Start</button></div>
-  </div>
-</section>
 </main>
 
-<footer class="band" id="contact">
-  <h2>Work with me</h2>
-  <p class="sub">I welcome research collaborations, talks, and students interested in dental public health, AI and immersive technology.</p>
-  <p class="mail"><a id="mail" href="#"></a><button type="button" class="line" id="copy">Copy address</button></p>
-  <p id="links"></p>
+<footer class="pager" aria-label="Pages">
+  <a id="prev" href="#home"><span aria-hidden="true">←</span> <span></span></a><span id="ticks"></span><a id="next" href="#about"><span></span> <span aria-hidden="true">→</span></a>
 </footer>
 
 <dialog id="ask" aria-labelledby="ask-h">
-  <div class="askhead"><h2 id="ask-h">Ask my CV</h2><button type="button" id="ask-x" class="line" aria-label="Close">Close</button></div>
+  <div class="askhead"><h2 id="ask-h">Ask my CV</h2><button type="button" id="ask-x" class="line">Close</button></div>
   <p class="note">This searches my CV on your device. It is not an AI model, and nothing you type is sent anywhere.</p>
   <div id="log" aria-live="polite"></div>
   <div id="tips"></div>
@@ -170,11 +157,12 @@
 <script src="js/data.js"></script>
 <script src="js/cvdata.js"></script>
 <script src="js/earth.js"></script>
-<script src="js/hero.js"></script>
+<script src="js/field.js"></script>
+<script src="js/dots.js"></script>
 <script src="js/net.js"></script>
 <script src="js/lab.js"></script>
+<script src="js/map.js"></script>
 <script src="js/app.js"></script>
 <script src="js/cv.js"></script>
-<script src="js/game.js"></script>
 </body>
 </html>

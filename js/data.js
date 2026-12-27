@@ -14,10 +14,10 @@ window.CV = {
 
   /* Hero shapes: button, caption, link text, link target */
   shapes: [
-    { id: 'tooth', color: '#e5383b', name: 'Dental', text: 'A molar, from cusp to root. Drag to turn it, or click to send a pulse.', link: 'Open the dental chart', to: '#talks' },
-    { id: 'net', color: '#6a4cf0', name: 'AI', text: 'I write about how dentistry should govern AI, and serve as an AI Champion for the Ministry of Higher Education.', link: 'Train an AI yourself', to: '#lab' },
-    { id: 'globe', color: '#1f6feb', name: 'Public health', text: 'Red marks the places my work has taken me, from Kuala Lumpur to London.', link: 'Try running a programme', to: '#policy' },
-    { id: 'headset', color: '#d1560a', name: 'Metaverse', text: 'My doctorate built and tested Meta-OHE, a virtual world that teaches oral health to adolescents.', link: 'See the platforms', to: '#builds' }
+    { id: 'tooth', color: '#ff7a66', name: 'Dental', text: 'A molar mapped in dots, from enamel to pulp. Move across it to inspect, drag to turn, click to send a pulse.', link: 'See where the work has travelled', to: '#talks' },
+    { id: 'net', color: '#a78bfa', name: 'AI', text: 'I write about how dentistry should govern AI, and serve as an AI Champion for the Ministry of Higher Education.', link: 'Train an AI yourself', to: '#lab' },
+    { id: 'globe', color: '#5b9dff', name: 'Public health', text: 'Red marks the places my work has taken me, from Kuala Lumpur to London.', link: 'Try running a programme', to: '#policy' },
+    { id: 'headset', color: '#ffb454', name: 'Metaverse', text: 'My doctorate built and tested Meta-OHE, a virtual world that teaches oral health to adolescents.', link: 'See the platforms', to: '#builds' }
   ],
 
   /* name, lon, lat, show label */
