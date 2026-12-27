@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Dr Amirul Faiz bin Luai</title>
-<meta name="claude:search" content="Interactive personal website of Dr Amirul Faiz bin Luai, dental public health specialist and lecturer. Black, page by page, with dot-matrix 3D shapes that react to the cursor: a molar, neural network, Earth and headset. Visitors train a small neural network, explore a map of 32 talks, spend a prevention budget, filter papers and build a tailored CV. Also: portfolio, academic homepage.">
+<meta name="claude:search" content="Interactive personal website of Dr Amirul Faiz bin Luai, dental public health specialist and lecturer. Black, page by page, with dot-matrix 3D shapes that react to the cursor: a molar, neural network, Earth and headset. Visitors explore current research, a map of 32 conference presentations, 22 papers that rearrange by question, book previews and teaching, and download the CV. Also: portfolio, academic homepage.">
 <meta name="description" content="Dental public health specialist and lecturer at Universiti Kebangsaan Malaysia, working on AI, the metaverse and fairer oral health.">
 <link rel="canonical" href="https://dramirulfaiz.web.app/">
 <meta property="og:title" content="Dr Amirul Faiz bin Luai">
@@ -13,14 +13,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2308090c%22/%3E%3Cpath d=%22M10.200 4.200C6.300 4.200 4 7.300 4.300 11.400c.2 3 1.700 5 2.200 8 .5 3.200.7 8.400 3.600 8.400 2.800 0 2.300-7.800 5.900-7.800s3.100 7.800 5.900 7.800c2.900 0 3.100-5.200 3.600-8.400.5-3 2-5 2.200-8 .3-4.100-2-7.200-5.900-7.200-2.400 0-3.600 1.200-5.800 1.200s-3.400-1.200-5.800-1.200z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.600%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 10.500 16 14.200 22 10.500M10 10.500 11 17M16 14.200 11 17M16 14.200 21 17M22 10.500 21 17%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221%22/%3E%3Ccircle cx=%2210%22 cy=%2210.500%22 r=%221.900%22 fill=%22%235b9dff%22/%3E%3Ccircle cx=%2222%22 cy=%2210.500%22 r=%221.900%22 fill=%22%23a78bfa%22/%3E%3Ccircle cx=%2216%22 cy=%2214.200%22 r=%222.300%22 fill=%22%23ff7a66%22/%3E%3Ccircle cx=%2211%22 cy=%2217%22 r=%221.500%22 fill=%22%23ffc24b%22/%3E%3Ccircle cx=%2221%22 cy=%2217%22 r=%221.500%22 fill=%22%23f472b6%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=fa3c2b20">
+<link rel="stylesheet" href="css/style.css?v=705efcaa">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
 <header>
   <a class="me" href="#home"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M10.200 4.200C6.300 4.200 4 7.300 4.300 11.400c.2 3 1.700 5 2.200 8 .5 3.200.7 8.400 3.600 8.400 2.800 0 2.300-7.800 5.900-7.800s3.100 7.800 5.900 7.800c2.900 0 3.100-5.200 3.600-8.400.5-3 2-5 2.200-8 .3-4.100-2-7.200-5.900-7.200-2.400 0-3.600 1.200-5.800 1.200s-3.400-1.200-5.800-1.200z" fill="none" stroke="#fff" stroke-width="1.600" stroke-linejoin="round"/><path d="M10 10.500 16 14.200 22 10.500M10 10.500 11 17M16 14.200 11 17M16 14.200 21 17M22 10.500 21 17" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1"/><circle cx="10" cy="10.500" r="1.900" fill="#5b9dff"/><circle cx="22" cy="10.500" r="1.900" fill="#a78bfa"/><circle cx="16" cy="14.200" r="2.300" fill="#ff7a66"/><circle cx="11" cy="17" r="1.500" fill="#ffc24b"/><circle cx="21" cy="17" r="1.500" fill="#f472b6"/></svg>Amirul Faiz</a>
   <nav aria-label="Main">
-    <a href="#about">About</a><a href="#lab">AI lab</a><a href="#talks">Talks</a><a href="#policy">Public health</a><a href="#builds">Innovation</a><a href="#papers">Papers</a><a href="#cv">CV</a>
+    <a href="#about">About</a><a href="#research">Research</a><a href="#teaching">Teaching</a><a href="#papers">Publications</a><a href="#presentations">Presentations</a><a href="#books">Books</a><a href="#builds">Innovation</a><a href="#policy">Public health</a><a href="#cv">CV</a>
   </nav>
   <button id="ask-open" class="line" type="button">Ask</button>
 </header>
@@ -32,7 +32,12 @@
   <div class="hello">
     <h1 tabindex="-1">Dr Amirul Faiz bin&nbsp;Luai</h1>
     <p class="lead">Dental public health specialist and lecturer at Universiti Kebangsaan Malaysia. I use AI and virtual worlds to make good oral health easier to reach.</p>
-    <p class="row"><a class="btn" href="#cv">Create a CV</a><a class="btn line" href="#about">About me</a></p>
+    <a class="card badge" href="#about">
+      <img src="assets/headshot.webp?v=69fb3751" width="460" height="515" alt="">
+      <span class="who"><b>Lecturer, UKM</b>Faculty of Dentistry</span>
+      <span><b>22</b>articles</span><span><b>25</b>projects</span><span><b>27</b>awards</span>
+    </a>
+    <p class="row"><a class="btn" href="#cv">Download CV</a><a class="btn line" href="#research">Current research</a></p>
     <div class="morph" id="morph" role="group" aria-label="Change the shape"></div>
     <p class="cap" id="cap" aria-live="polite"></p>
   </div>
@@ -64,26 +69,9 @@
   </div>
 </section>
 
-<section id="lab" data-name="AI lab" class="page" hidden>
-  <h2 tabindex="-1">Who is missing from the training data?</h2>
-  <p class="sub">A neural network is learning to spot tooth decay in your browser. Two clinics will use it, but one has an older scanner. Choose how much of its data the AI gets to see. <a href="#xai">Next: explainable caries risk</a></p>
-  <div class="lab">
-    <div class="card">
-      <label for="mix">Training images from the rural clinic <output id="mix-o" for="mix"></output></label>
-      <input type="range" id="mix" min="0" max="50" step="5" value="0">
-      <svg id="curve" role="img" aria-label="Accuracy at each clinic as the network trains"></svg>
-      <div class="row"><button type="button" id="train">Train again</button></div>
-    </div>
-    <div class="card">
-      <div class="clinic"><h3>City hospital</h3><p>New scanner</p><strong id="acc0"></strong><div class="films" id="f0" aria-hidden="true"></div></div>
-      <div class="clinic"><h3>Rural clinic</h3><p>Older scanner, dimmer and noisier</p><strong id="acc1"></strong><div class="films" id="f1" aria-hidden="true"></div></div>
-      <p id="lesson" aria-live="polite"></p>
-      <p id="cites">From my writing: <a href="https://doi.org/10.1038/s41415-025-9424-6" target="_blank" rel="noopener">AI, digital dentistry and patient equity</a> and <a href="https://doi.org/10.1111/adj.70077" target="_blank" rel="noopener">Beyond explainability</a>.</p>
-    </div>
-  </div>
-  <p class="note">The network and its training are real. The X-rays are simple computer drawings, not patient images. Coral underlines mark wrong answers.</p>
-
-  <div class="xai" id="xai">
+<section id="research" data-name="Research" class="page" hidden>
+  <div class="subnav" id="r-tabs" role="tablist" aria-label="Current research"><button type="button" role="tab" data-t="xai">Explainable caries risk</button><button type="button" role="tab" data-t="prebunk">Prebunking</button><button type="button" role="tab" data-t="critic">AI patients</button><button type="button" role="tab" data-t="data">Fair training data</button></div>
+  <div id="xai" role="tabpanel">
     <h2 tabindex="-1">Why is this patient at risk?</h2>
     <p class="sub">An idea I am working towards for <a href="#builds">KAPeL</a>: AI that suggests a caries risk level and shows its reasons, so students and dentists can question it. Change the findings and watch the explanation move.</p>
     <div class="lab">
@@ -103,16 +91,98 @@
     </div>
     <p class="note">A concept demo with invented numbers, not a clinical tool. Bars show how many points each finding adds to or takes from the risk score.</p>
   </div>
+  <div id="prebunk" role="tabpanel" hidden>
+    <h2 tabindex="-1">Can you learn a trick before it fools you?</h2>
+    <p class="sub">False dental advice spreads fast online. Prebunking works like a vaccine: people meet a weak version of a trick first, so they recognise the real one later.</p>
+    <div class="lab">
+      <div class="card">
+        <p class="m">Which trick is this post using?</p>
+        <blockquote id="p-post"></blockquote>
+        <div id="p-tricks"></div>
+        <p id="p-say" aria-live="polite"></p>
+        <div class="row"><button type="button" id="p-next">Next post</button></div>
+      </div>
+      <div class="card">
+        <canvas id="p-shield" role="img" aria-label="A shield of dots that fills as you spot tricks"></canvas>
+        <h3>ResiliDent, with Dr Maizatin Fitrah</h3>
+        <p class="m">Postgraduate student, cohort 2026/2030. I am her main supervisor.</p>
+        <ol class="steps"><li><b>Listen</b>Learn what young adults in Malaysia see and believe online.</li><li><b>Design</b>Build the prebunking material with them and with experts.</li><li><b>Try</b>Pilot it on a small scale to see if it is practical and welcome.</li></ol>
+      </div>
+    </div>
+    <p class="note">The posts are invented examples, not real accounts or clinics.</p>
+  </div>
+  <div id="critic" role="tabpanel" hidden>
+    <h2 tabindex="-1">What does a student learn from a patient who is an AI?</h2>
+    <p class="sub">Chatbots can play patients, so students can rehearse chairside advice as often as they like. But an AI tends to be agreeable. You are the student: will you go along with it, or question it?</p>
+    <div class="lab">
+      <div class="card chat"><div id="c-log" aria-live="polite"></div><div id="c-opts"></div></div>
+      <div class="card">
+        <canvas id="c-dial" role="img" aria-label="Two strands of dots: going along, and questioning"></canvas>
+        <h3>The CritIC lens</h3>
+        <p>Critical Interactional Competence is the skill of noticing when a conversation with an AI is too smooth, then repairing, questioning or challenging it. I am bringing it into oral health education with colleagues in applied linguistics and education, Dr David Wei Dai at University College London and Anwar Farhan Mohamad Marzaini at Universiti Malaya.</p>
+        <p id="c-say" aria-live="polite"></p>
+      </div>
+    </div>
+    <p class="note">A scripted example written for this page, not a live AI and not a student’s transcript.</p>
+  </div>
+  <div id="data" role="tabpanel" hidden>
+  <h2 tabindex="-1">Who is missing from the training data?</h2>
+  <p class="sub">A neural network is learning to spot tooth decay in your browser. Two clinics will use it, but one has an older scanner. Choose how much of its data the AI gets to see.</p>
+  <div class="lab">
+    <div class="card">
+      <label for="mix">Training images from the rural clinic <output id="mix-o" for="mix"></output></label>
+      <input type="range" id="mix" min="0" max="50" step="5" value="0">
+      <svg id="curve" role="img" aria-label="Accuracy at each clinic as the network trains"></svg>
+      <div class="row"><button type="button" id="train">Train again</button></div>
+    </div>
+    <div class="card">
+      <div class="clinic"><h3>City hospital</h3><p>New scanner</p><strong id="acc0"></strong><div class="films" id="f0" aria-hidden="true"></div></div>
+      <div class="clinic"><h3>Rural clinic</h3><p>Older scanner, dimmer and noisier</p><strong id="acc1"></strong><div class="films" id="f1" aria-hidden="true"></div></div>
+      <p id="lesson" aria-live="polite"></p>
+      <p id="cites">From my writing: <a href="https://doi.org/10.1038/s41415-025-9424-6" target="_blank" rel="noopener">AI, digital dentistry and patient equity</a> and <a href="https://doi.org/10.1111/adj.70077" target="_blank" rel="noopener">Beyond explainability</a>.</p>
+    </div>
+  </div>
+  <p class="note">The network and its training are real. The X-rays are simple computer drawings, not patient images. Coral underlines mark wrong answers.</p>
+  </div>
 </section>
 
-<section id="talks" data-name="Talks" class="page" hidden>
-  <h2 tabindex="-1">32 talks, carried from Kuala Lumpur</h2>
-  <p class="sub">Conference presentations I have given or co-authored since 2022. Choose a place on the map or a year.</p>
-  <div class="row" id="years" role="group" aria-label="Filter talks"></div>
+<section id="teaching" data-name="Teaching" class="page" hidden>
+  <h2 tabindex="-1">What I teach, I build. What I build, I study.</h2>
+  <p class="sub">Teaching and research are one job for me. A need in the classroom becomes a tool, the tool becomes a study, and the findings come back to the students.</p>
+  <div class="teach">
+    <div class="card loop"><div class="heads" aria-hidden="true"><span>Teach</span><span>Build</span><span>Study</span></div><div id="threads"></div></div>
+    <div class="card listbox"><div class="subnav in" id="t-tabs" role="tablist" aria-label="Teaching portfolio"></div><ol id="t-list" tabindex="0" role="tabpanel" aria-label="Teaching portfolio"></ol></div>
+  </div>
+</section>
+
+<section id="papers" data-name="Publications" class="page" hidden>
+  <div class="ptop"><div><h2 tabindex="-1">22 papers, five questions</h2><p class="sub" id="v-say" aria-live="polite"></p></div><div class="subnav" id="views" role="group" aria-label="Arrange the papers"></div></div>
+  <div class="travel wide">
+    <div class="card mapbox"><canvas id="sheets" aria-hidden="true"></canvas><div id="topics" role="group" aria-label="Filter by theme"></div></div>
+    <div class="card listbox"><div class="find"><label for="q" class="vh">Search papers</label><input id="q" type="search" placeholder="Search title, journal or co-author" autocomplete="off"><p id="count" aria-live="polite"></p></div><ol id="list" tabindex="0" aria-label="Journal articles"></ol></div>
+  </div>
+</section>
+
+<section id="presentations" data-name="Presentations" class="page" hidden>
+  <h2 tabindex="-1">32 conference presentations</h2>
+  <p class="sub">Research I have presented or co-authored since 2022, from Kuala Lumpur to London. Choose a place or a year.</p>
+  <div class="row" id="years" role="group" aria-label="Filter presentations"></div>
   <div class="travel">
     <div class="card mapbox"><canvas id="map" aria-hidden="true"></canvas><div id="hubs"></div></div>
-    <div class="card listbox"><p id="talk-n" aria-live="polite"></p><ol id="talk-list" tabindex="0" aria-label="Talks"></ol></div>
+    <div class="card listbox"><p id="talk-n" aria-live="polite"></p><ol id="talk-list" tabindex="0" aria-label="Presentations"></ol></div>
   </div>
+</section>
+
+<section id="books" data-name="Books" class="page" hidden>
+  <h2 tabindex="-1">Books</h2>
+  <p class="sub">Pick one up to read about it, then open it for a short preview.</p>
+  <div class="shelf"><div id="stand"></div><article id="b-about" aria-live="polite"></article></div>
+</section>
+
+<section id="builds" data-name="Innovation" class="page" hidden>
+  <h2 tabindex="-1">Platforms and products</h2>
+  <p class="sub">Virtual worlds, clinical tools and learning products, developed with students and colleagues.</p>
+  <div id="worlds"></div>
 </section>
 
 <section id="policy" data-name="Public health" class="page" hidden>
@@ -133,51 +203,22 @@
   <p class="note">An illustrative teaching model. The numbers are invented to show how choices trade off, and are not estimates from research.</p>
 </section>
 
-<section id="builds" data-name="Innovation" class="page" hidden>
-  <h2 tabindex="-1">Platforms and products</h2>
-  <p class="sub">Virtual worlds, clinical tools and learning products, developed with students and colleagues.</p>
-  <div id="worlds"></div>
-</section>
-
-<section id="papers" data-name="Papers" class="page" hidden>
-  <div class="lib">
-    <div class="filters">
-      <h2 tabindex="-1">22 journal articles</h2>
-      <p class="sub">Seventeen are indexed in Web of Science and fifteen are first-author.</p>
-      <label for="q">Search</label><input id="q" type="search" placeholder="Title or journal" autocomplete="off">
-      <div id="topics" role="group" aria-label="Filter by topic"></div>
-      <p id="count" aria-live="polite"></p>
-    </div>
-    <div class="card listbox"><ol id="list" tabindex="0" aria-label="Journal articles"></ol></div>
-  </div>
-</section>
-
 <section id="cv" data-name="CV" class="page" hidden>
-  <div class="maker">
-    <form class="opts" id="opts">
-      <div class="intro"><h2 tabindex="-1">Create the CV you need</h2>
-      <p class="sub">Say who is reading and how long it should be. It chooses and orders the entries for you.</p></div>
-      <fieldset><legend>Who is reading?</legend><div class="pick two" id="o-reader"></div></fieldset>
-      <fieldset><legend>Maximum pages</legend><div class="pick six" id="o-len"></div></fieldset>
-      <div><label for="o-focus">Research focus</label><select id="o-focus"></select></div>
-      <fieldset><legend>Design</legend><div class="pick two" id="o-look"></div></fieldset>
-      <fieldset><legend>Colour</legend><div class="pick six" id="o-col"></div></fieldset>
-      <fieldset><legend>Include</legend><div class="ticks" id="o-show"></div></fieldset>
-      <fieldset><legend>Sections</legend><div class="ticks" id="o-sec"></div></fieldset>
-      <div class="row"><button type="button" class="line" id="cv-mix">Try another design</button><button type="button" class="line" id="cv-reset">Reset</button></div>
-    </form>
-    <div class="out">
-      <div class="bar"><p id="cv-n" aria-live="polite"></p><button type="button" id="cv-pdf">Save as PDF</button><button type="button" class="line" id="cv-doc">Word</button><button type="button" class="line" id="cv-md">Markdown</button><button type="button" class="line" id="cv-copy">Copy text</button></div>
-      <div id="sheet" tabindex="0" aria-label="CV preview"><div id="pages"></div></div>
-      <p id="cv-say" role="status"></p>
-    </div>
-  </div>
+  <h2 tabindex="-1">Curriculum vitae</h2>
+  <p class="sub">Two versions, both as PDF. Updated December 2026.</p>
+  <div class="cvs" id="cvs"></div>
 </section>
 </main>
 
 <footer class="pager" aria-label="Pages">
   <a id="prev" href="#home"><span aria-hidden="true">←</span> <span></span></a><span id="ticks"></span><a id="next" href="#about"><span></span> <span aria-hidden="true">→</span></a>
 </footer>
+
+<dialog id="reader" aria-labelledby="rd-t">
+  <div class="askhead"><h2 id="rd-t"></h2><button type="button" id="rd-x" class="line">Close</button></div>
+  <div id="rd-stage"></div>
+  <div class="rdbar"><button type="button" class="line" id="rd-prev">Back</button><p id="rd-n" aria-live="polite"></p><button type="button" id="rd-next">Turn page</button></div>
+</dialog>
 
 <dialog id="ask" aria-labelledby="ask-h">
   <div class="askhead"><h2 id="ask-h">Ask my CV</h2><button type="button" id="ask-x" class="line">Close</button></div>
@@ -187,16 +228,19 @@
   <form id="ask-f"><label for="ask-q" class="vh">Your question</label><input id="ask-q" placeholder="Try: smoking cessation" autocomplete="off"><button>Ask</button></form>
 </dialog>
 
-<script src="js/data.js?v=0fb93d9c"></script>
-<script src="js/cvdata.js?v=034af377"></script>
+<script src="js/data.js?v=616f78cb"></script>
+<script src="js/more.js?v=c9a4b357"></script>
 <script src="js/earth.js?v=39904b22"></script>
-<script src="js/field.js?v=9213dc0c"></script>
+<script src="js/field.js?v=30a73a84"></script>
 <script src="js/dots.js?v=fd01dab3"></script>
 <script src="js/net.js?v=91ee47be"></script>
 <script src="js/lab.js?v=f04ee681"></script>
 <script src="js/xai.js?v=3c8686a9"></script>
-<script src="js/map.js?v=590b907b"></script>
-<script src="js/app.js?v=e51c4ac5"></script>
-<script src="js/cv.js?v=f512e68b"></script>
+<script src="js/research.js?v=aec1806d"></script>
+<script src="js/teaching.js?v=de286a17"></script>
+<script src="js/map.js?v=50cc8709"></script>
+<script src="js/papers.js?v=f04b99ef"></script>
+<script src="js/books.js?v=71d9acdc"></script>
+<script src="js/app.js?v=e0650354"></script>
 </body>
 </html>

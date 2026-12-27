@@ -27,7 +27,7 @@ jobs:
           # this site has its own project: refuse a key that belongs to any other one
           if [ "$(jq -r .project_id "$GOOGLE_APPLICATION_CREDENTIALS")" != "$PROJECT" ]; then echo "::error::FIREBASE_KEY is not a key for $PROJECT. Nothing was published."; exit 1; fi
           # publish only the website itself, never the repository's working files
-          mkdir site && cp -r index.html css js assets site/
+          mkdir site && cp -r index.html css js assets books cv site/
           npm install --global --silent firebase-tools@14
           # first run only: claims the web address
           firebase hosting:sites:create dramirulfaiz --project "$PROJECT" --non-interactive || echo "Address already set up."

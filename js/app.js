@@ -7,19 +7,19 @@ const keys = Object.keys(CV.record);
 const views = [...document.querySelectorAll('main>section')], nameOf = v => v.dataset.name;
 let at = -1;
 const go = first => {
-  const spot = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), i = Math.max(0, views.indexOf(spot && spot.closest('main>section')));
-  const land = () => { if (spot && spot !== views[i]) scrollTo(0, spot.getBoundingClientRect().top + scrollY - document.querySelector('header').offsetHeight - 24); };
+  const old = { lab: 'research', talks: 'presentations', build: 'cv' }, name = location.hash.slice(1), spot = name && document.getElementById(old[name] || name), i = Math.max(0, views.indexOf(spot && spot.closest('main>section')));
+  const land = () => { if (spot && spot !== views[i]) { window.showResearch?.(spot.id); scrollTo(0, 0); } };
   if (i === at) { land(); return; } at = i;
   views.forEach((v, k) => { v.hidden = k !== i; });
   document.querySelectorAll('nav a').forEach(a => { const on = a.hash === '#' + views[i].id; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   const p = views[i - 1], n = views[i + 1];
   $('prev').hidden = !p; $('next').hidden = !n; if (p) { $('prev').hash = p.id; $('prev').lastElementChild.textContent = nameOf(p); } if (n) { $('next').hash = n.id; $('next').firstElementChild.textContent = nameOf(n); }
   $('ticks').innerHTML = views.map((v, k) => `<a href="#${v.id}" aria-label="${nameOf(v)}"${k === i ? ' aria-current="page"' : ''}></a>`).join('');
-  scrollTo(0, 0); if (!first) { views[i].querySelector('h1,h2').focus({ preventScroll: true }); window.ripple?.(innerWidth / 2, innerHeight / 2); } requestAnimationFrame(land);
+  scrollTo(0, 0); if (!first) { [...views[i].querySelectorAll('h1,h2')].find(x => x.offsetParent)?.focus({ preventScroll: true }); window.ripple?.(innerWidth / 2, innerHeight / 2); } requestAnimationFrame(land);
 };
 addEventListener('hashchange', () => go()); go(true);
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || $('ask').open || e.target.closest('input,select,textarea,#sheet,#talk-list,#list')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || $('ask').open || $('reader').open || e.target.closest('input,select,textarea,[role=tablist],[tabindex="0"],#stand')) return;
   const n = views[at + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0)]; if (n && n !== views[at]) location.hash = n.id;
 });
 
@@ -70,17 +70,9 @@ $('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[
   return `<article class="card world${star ? ' star' : v ? '' : ' s'}">${v ? `<canvas data-shape="${v}" aria-hidden="true"></canvas>` : ''}<div>${star ? '<p class="g">Flagship project</p>' : ''}<h3>${esc(b[0])}</h3><p>${esc(b[3])}</p>${more || `<p class="m">${esc(b[2])}, ${b[1]}</p>`}${g}${star ? `<p class="row"><a class="btn" href="${esc(b[5])}" target="_blank" rel="noopener">Open KAPeL</a><a class="btn line" href="#xai">What comes next</a></p>` : a}</div></article>`; }).join('');
 document.querySelectorAll('[data-shape]').forEach(c => dotCard(c, c.dataset.shape));
 
-/* ---- papers ---- */
-let topic = -1; const TC = ['#a78bfa', '#ff7a66', '#5b9dff', '#ffc24b', '#f472b6'];
-const papers = () => {
-  const q = $('q').value.trim().toLowerCase();
-  $('topics').innerHTML = ['All', ...CV.topics].map((t, i) => `<button type="button" aria-pressed="${i - 1 === topic}">${i ? `<u style="--k:${TC[i - 1]}"></u>` : ''}${t} ${i ? CV.papers.filter(p => p[6].includes(i - 1)).length : 22}</button>`).join('');
-  const r = CV.papers.filter(p => (topic < 0 || p[6].includes(topic)) && (!q || (p[1] + p[2] + p[0]).toLowerCase().includes(q)));
-  $('count').textContent = r.length ? `${r.length} of 22 papers. Gold marks top-quartile journals.` : 'No papers match. Try a shorter word or choose All.';
-  $('list').innerHTML = r.map(p => `<li class="${/Q1/.test(p[4]) ? 'q1' : ''}"><span class="yr">${p[0]}</span><div><a href="https://doi.org/${esc(p[3])}" target="_blank" rel="noopener">${esc(p[1])}</a><i><span class="dots">${p[6].map(k => `<u style="--k:${TC[k]}"></u>`).join('')}</span>${esc(p[2])}${p[5] ? ' (first author)' : ''}</i></div><span class="ix">${p[4]}</span></li>`).join('');
-};
-$('topics').onclick = e => { const i = [...$('topics').children].indexOf(e.target.closest('button')); if (i < 0) return; topic = i - 1; papers(); $('topics').children[i].focus(); };
-$('q').oninput = papers; papers();
+/* ---- CV downloads ---- */
+$('cvs').innerHTML = [['detailed', 'Detailed CV', '13 pages', 'The complete record: qualifications, appointments, grants, publications, presentations, innovation, teaching, supervision and service.', 3, 'cv/Dr-Amirul-Faiz-CV-detailed.pdf'], ['brief', 'Brief CV', '2 pages', 'The essentials for a speaker introduction, a grant file or a quick read.', 2, 'cv/Dr-Amirul-Faiz-CV-brief.pdf']]
+  .map(c => `<article class="card cvc"><a class="fan" href="${c[5]}" target="_blank" rel="noopener" aria-label="Open the ${c[1].toLowerCase()}">${Array.from({ length: c[4] }, (_, i) => `<img src="cv/${c[0]}-${c[4] - i}.webp" alt="" style="--i:${c[4] - 1 - i}" loading="lazy">`).join('')}</a><div><h3>${c[1]}</h3><p class="m">${c[2]}, PDF</p><p>${c[3]}</p><p class="row"><a class="btn" href="${c[5]}" download>Download</a><a class="btn line" href="${c[5]}" target="_blank" rel="noopener">Open</a></p></div></article>`).join('');
 
 /* ---- contact ---- */
 $('mail').href = 'mailto:' + CV.email; $('mail').textContent = CV.email;
@@ -90,7 +82,11 @@ $('links').innerHTML = CV.links.map(l => `<a href="${esc(l[1])}" target="_blank"
 /* ---- ask my CV: a small on-device keyword search ---- */
 const docs = [
   ...CV.papers.map(p => ({ k: 'paper publication article journal research', t: p[1], s: `${p[2]}, ${p[0]}`, u: 'https://doi.org/' + p[3] })),
-  ...CV.talks.map(p => ({ k: 'talk presentation conference speaker', t: p[1], s: `Talk, ${p[2]}, ${p[0]}${p[4] ? '. ' + p[4] : ''}` })),
+  ...CV.talks.map(p => ({ k: 'talk presentation conference speaker', t: p[1], s: `Presentation, ${p[2]}, ${p[0]}${p[4] ? '. ' + p[4] : ''}` })),
+  ...BOOKS.map(b => ({ k: 'book textbook guide editor writing', t: b.t, s: `${b.s}. ${b.role}. ${b.state}`, u: '#books' })),
+  { k: 'research project current prebunking misinformation student', t: 'ResiliDent: prebunking against online oral health misinformation', s: 'Current research with Dr Maizatin Fitrah, cohort 2026/2030', u: '#prebunk' },
+  { k: 'research project current ai chatbot patient critical interactional competence critic', t: 'AI patients and Critical Interactional Competence in oral health education', s: 'Current research', u: '#critic' },
+  { k: 'research project current xai explainable ai caries risk kapel', t: 'Explainable AI for caries risk', s: 'Current research', u: '#xai' },
   ...CV.builds.map(b => ({ k: 'innovation app game world platform built build product', t: b[0] + ': ' + b[3], s: `${b[2]}, ${b[1]}${b[4] ? '. ' + b[4] : ''}`, u: b[5] })),
   ...keys.flatMap(k => CV.record[k].map(r => ({ k: { Career: 'career education degree job work study qualification', Awards: 'award prize honour win won', Research: 'grant project funding research', Leadership: 'leadership role position member', Teaching: 'teach teaching course supervise supervision student' }[k], t: r[1], s: `${r[2]}, ${r[0]}` })))
 ];
@@ -108,13 +104,14 @@ const answer = q => {
 };
 const ask = q => {
   const a = answer(q);
-  $('log').insertAdjacentHTML('beforeend', `<div class="you">${esc(q)}</div><div class="ans"><b>${esc(a.h)}</b>${a.r.map(d => `<div>${d.u ? `<a href="${esc(d.u)}" target="_blank" rel="noopener">${esc(d.t)}</a>` : esc(d.t)}<small>${esc(d.s)}</small></div>`).join('')}</div>`);
+  $('log').insertAdjacentHTML('beforeend', `<div class="you">${esc(q)}</div><div class="ans"><b>${esc(a.h)}</b>${a.r.map(d => `<div>${d.u ? `<a href="${esc(d.u)}"${d.u[0] === '#' ? ' data-in' : ' target="_blank" rel="noopener"'}>${esc(d.t)}</a>` : esc(d.t)}<small>${esc(d.s)}</small></div>`).join('')}</div>`);
   $('log').scrollTop = $('log').lastElementChild.previousElementSibling.offsetTop - $('log').offsetTop;
 };
 const open = () => { if (!$('ask').open) { $('ask').showModal(); $('ask-q').focus(); } };
 $('ask-open').onclick = open; $('ask-x').onclick = () => $('ask').close();
 $('ask').onclick = e => { if (e.target === $('ask')) $('ask').close(); };
 addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); open(); } });
+$('log').onclick = e => { if (e.target.closest('[data-in]')) $('ask').close(); };
 $('tips').innerHTML = ['Work on AI', 'Awards in 2026', 'Smoking cessation', 'What do you teach?'].map(t => `<button type="button">${t}</button>`).join('');
 $('tips').onclick = e => { const b = e.target.closest('button'); if (b) ask(b.textContent); };
 $('ask-f').onsubmit = e => { e.preventDefault(); const q = $('ask-q').value.trim(); if (q) { ask(q); $('ask-q').value = ''; } };

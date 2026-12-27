@@ -1,4 +1,4 @@
-/* Talks: a dotted map with routes from Kuala Lumpur, linked to the list. */
+/* Presentations: a dotted map with routes from Kuala Lumpur, linked to the list. */
 {
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* name, test on the talk's place, lon, lat, label offset */
@@ -29,7 +29,7 @@ const show = () => {
   const r = list(), B = base();
   $('years').innerHTML = [[0, 'All'], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, 2026], [1, 'Award winners']].map(([v, t]) => `<button type="button" data-y="${v}" aria-pressed="${v === year}">${t}</button>`).join('');
   $('hubs').innerHTML = HUB.map((h, i) => { const n = B.filter(t => t.h === i).length; return `<button type="button" data-h="${i}" aria-pressed="${hub === i}"${n ? '' : ' hidden'} class="${hub >= 0 && hub !== i ? 'off' : ''}">${h[0]}<small>${n}</small></button>`; }).join('');
-  $('talk-n').textContent = `${r.length} ${r.length === 1 ? 'talk' : 'talks'}${hub >= 0 ? ' in ' + HUB[hub][0] : r.some(t => t.h < 0) ? `, ${r.filter(t => t.h < 0).length} without a listed city` : ''}`;
+  $('talk-n').textContent = `${r.length} ${r.length === 1 ? 'presentation' : 'presentations'}${hub >= 0 ? ' in ' + HUB[hub][0] : r.some(t => t.h < 0) ? `, ${r.filter(t => t.h < 0).length} without a listed city` : ''}`;
   $('talk-list').innerHTML = r.map(t => `<li data-h="${t.h}"><span>${t.y}</span><div>${esc(t.t)}<p>${esc(t.e)}${t.p ? '. ' + esc(t.p) : ''}</p>${t.a ? `<p class="aw">${esc(t.a)}</p>` : ''}</div></li>`).join('');
   $('talk-list').scrollTop = 0; place(); kick();
 };
