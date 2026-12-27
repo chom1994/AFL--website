@@ -12,3 +12,7 @@ A new talk in a new city needs an entry in `HUB` in `js/map.js`.
 ## Credits
 
 Fonts: IBM Plex Sans and IBM Plex Mono (SIL Open Font License). Earth colours: NASA Blue Marble (public domain).
+
+## Publishing
+
+Run `./version.sh`, then commit and push. GitHub Pages updates in a minute or two; browsers may keep the old page for up to 10 minutes.
