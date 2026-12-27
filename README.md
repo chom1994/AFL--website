@@ -15,4 +15,6 @@ Fonts: IBM Plex Sans and IBM Plex Mono (SIL Open Font License). Earth colours: N
 
 ## Publishing
 
+Live at https://dramirulfaiz.web.app
+
 Run `./version.sh`, then commit and push. Each push publishes to Firebase Hosting through `.github/workflows/firebase.yml` (settings in `firebase.json`). It needs a repository secret named `FIREBASE_KEY`: the JSON key of a service account with the Firebase Hosting Admin role. Never commit that key.

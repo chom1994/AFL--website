@@ -16,6 +16,8 @@ jobs:
       PROJECT: afl-website-97a9b
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Publish
         run: |
           if [ -z "$FIREBASE_KEY" ]; then echo "::notice::FIREBASE_KEY is not set yet, so nothing was published."; exit 0; fi
@@ -24,6 +26,8 @@ jobs:
           trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
           # this site has its own project: refuse a key that belongs to any other one
           if [ "$(jq -r .project_id "$GOOGLE_APPLICATION_CREDENTIALS")" != "$PROJECT" ]; then echo "::error::FIREBASE_KEY is not a key for $PROJECT. Nothing was published."; exit 1; fi
+          # publish only the website itself, never the repository's working files
+          mkdir site && cp -r index.html css js assets site/
           npm install --global --silent firebase-tools@14
           # first run only: claims the web address
           firebase hosting:sites:create dramirulfaiz --project "$PROJECT" --non-interactive || echo "Address already set up."

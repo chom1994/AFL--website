@@ -49,7 +49,7 @@ const choose = n => {
 };
 
 /* ---- draw pages ---- */
-const contact = () => [CV.email, 'ORCID 0000-0002-9921-6375', ...(st.show.links ? ['Scopus 59034190400', 'Web of Science HNP-1736-2023', 'linkedin.com/in/amirulfaiz2308'] : [])];
+const contact = () => [CV.email, 'dramirulfaiz.web.app', 'ORCID 0000-0002-9921-6375', ...(st.show.links ? ['Scopus 59034190400', 'Web of Science HNP-1736-2023', 'linkedin.com/in/amirulfaiz2308'] : [])];
 const profile = () => `${X.profile} ${X.extra[st.reader]}`;
 const me = s => esc(s).replace(/Luai, A\. F\./g, '<b>Luai, A. F.</b>');
 const item = e => { const t = e.pre ? esc(e.t) : `<b>${esc(e.t)}</b>`, a = e.u ? `<a href="${esc(e.u)}">${t}</a>` : t; return `<div class="it"><span>${esc(e.d)}</span><div>${e.pre ? `${me(e.pre)}${a} <em>${esc(e.em)}</em>${esc(e.s)}<br><a href="${esc(e.u)}">${esc(e.u)}</a>` : `${a}${e.s ? `<p>${esc(e.s)}</p>` : ''}`}</div></div>`; };

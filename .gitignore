@@ -3,3 +3,4 @@ serviceAccount*.json
 *firebase*adminsdk*.json
 .firebase/
 node_modules/
+site/
