@@ -64,6 +64,18 @@ window.CV = {
     [2026, 'Dentalox Universe: development and evaluation of AI-supported metaverse for community engagement', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', '1st Prize (Undergraduate Category)']
   ],
 
+  /* Innovation exhibitions and community competitions (not part of the 32 presentations): year, entry, event, place, award */
+  exhibits: [
+    [2020, 'Mouth Self Examination (MSE) Mirror', '2nd International Invention and Innovation in Dentistry Exhibition (IIIDentEx)', '', 'Silver Award'],
+    [2021, 'Smoking Cessation Intervention for Dental Students (SCIDS) Workshop', '3rd IIIDentEx', '', 'Gold Award'],
+    [2022, 'Tooth Crush web-based game', '4th IIIDentEx', '', 'Gold Award'],
+    [2023, 'Smile 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition', '', '2nd Place'],
+    [2023, 'Oral health inclusivity, every smile counts: Orang Asli outreach in Kluang, Johor', 'MIDEC-MADPHS Community Engagement Competition', '', '1st Place'],
+    [2023, 'GiGi4U mobile app', '5th IIIDentEx', '', 'Silver Award'],
+    [2024, 'Meta-OHE: Metaverse for Oral Health Education', '6th IIIDentEx', '', 'Diamond Award and Gold Award'],
+    [2026, 'MyImplantID: Digital Dental Implant Passport', '7th IIIDentEx', 'Putrajaya, Malaysia', 'Silver Award']
+  ],
+
   topics: ['AI', 'Immersive tech', 'Digital health', 'Policy and equity', 'Community and clinical'],
   /* year, title, journal, DOI, index, first author, topic numbers */
   papers: [

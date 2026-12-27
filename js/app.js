@@ -82,6 +82,7 @@ $('links').innerHTML = CV.links.map(l => `<a href="${esc(l[1])}" target="_blank"
 /* ---- ask my CV: a small on-device keyword search ---- */
 const docs = [
   ...CV.papers.map(p => ({ k: 'paper publication article journal research', t: p[1], s: `${p[2]}, ${p[0]}`, u: 'https://doi.org/' + p[3] })),
+  ...CV.exhibits.map(p => ({ k: 'exhibition competition iiidentex innovation award medal', t: p[1], s: `Exhibition, ${p[2]}, ${p[0]}. ${p[4]}`, u: '#presentations' })),
   ...CV.talks.map(p => ({ k: 'talk presentation conference speaker', t: p[1], s: `Presentation, ${p[2]}, ${p[0]}${p[4] ? '. ' + p[4] : ''}` })),
   ...BOOKS.map(b => ({ k: 'book textbook guide editor writing', t: b.t, s: `${b.s}. ${b.role}. ${b.state}`, u: '#books' })),
   { k: 'research project current prebunking misinformation student', t: 'ResiliDent: prebunking against online oral health misinformation', s: 'Current research with Dr Maizatin Fitrah, cohort 2026/2030', u: '#prebunk' },

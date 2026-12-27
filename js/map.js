@@ -2,14 +2,16 @@
 {
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* name, test on the talk's place, lon, lat, label offset */
-const HUB = [['Kuala Lumpur and Selangor', /Kuala Lumpur|Selangor|UiTM|Klang/, 101.7, 3.1, -1, 8], ['Pahang', /Pahang/, 103.3, 3.9, 1, -6], ['Siem Reap', /Siem Reap/, 103.9, 13.4, -1, -8], ['Ho Chi Minh City', /Ho Chi Minh/, 106.7, 10.8, 1, 2], ['Bali', /Bali/, 115.2, -8.4, 1, 0], ['Taiwan', /^Taiwan/, 121.3, 24.6, 1, 4], ['Busan', /Busan/, 129, 35.2, -1, 0], ['Osaka', /Osaka/, 135.5, 34.7, 0, 22], ['Tokyo', /Tokyo/, 139.7, 35.7, 1, 0], ['Niigata', /Niigata/, 139, 37.9, 0, -22], ['London', /London/, -.1, 51.5, 1, 0]];
-const T = CV.talks.map((t, i) => ({ i, y: t[0], t: t[1], e: t[2], p: t[3], a: t[4], h: HUB.findIndex(h => h[1].test(t[3] || '')) })).reverse();
+const HUB = [['Kuala Lumpur and Selangor', /Kuala Lumpur|Selangor|UiTM|Klang/, 101.7, 3.1, -1, 8], ['Pahang', /Pahang/, 103.3, 3.9, 1, -6], ['Siem Reap', /Siem Reap/, 103.9, 13.4, -1, -8], ['Ho Chi Minh City', /Ho Chi Minh/, 106.7, 10.8, 1, 2], ['Bali', /Bali/, 115.2, -8.4, 1, 0], ['Taiwan', /^Taiwan/, 121.3, 24.6, 1, 4], ['Busan', /Busan/, 129, 35.2, -1, 0], ['Osaka', /Osaka/, 135.5, 34.7, 0, 22], ['Tokyo', /Tokyo/, 139.7, 35.7, 1, 0], ['Niigata', /Niigata/, 139, 37.9, 0, -22], ['London', /London/, -.1, 51.5, 1, 0], ['Putrajaya', /Putrajaya/, 101.7, 2.7, 1, 16]];
+const T = [...CV.talks.map(t => [t, 0]), ...CV.exhibits.map(t => [t, 1])].map(([t, x], i) => ({ i, y: t[0], t: t[1], e: t[2], p: t[3], a: t[4], x, h: HUB.findIndex(h => h[1].test(t[3] || '')) })).reverse().sort((a, b) => b.y - a.y);
+/* 0 all talks, 1 award winners of both kinds, 3 exhibitions, or a year of talks */
+const fits = t => year === 3 ? t.x : year === 1 ? t.a : !t.x && (!year || t.y === year);
 const hue = ['#5b9dff', '#a78bfa', '#ff7a66', '#ffc24b', '#f472b6'], cv = $('map'), c = cv.getContext('2d');
 let year = 0, hub = -1, hot = -1, W = 0, H = 0, S = 1, X0 = 0, Y0 = 0, mx = -999, my = -999, raf = 0;
 const G = LANDGRID, bits = atob(G.bits), land = []; for (let r = 0; r < G.rows; r++) for (let k = 0; k < G.cols; k++) { const n = r * G.cols + k; if (bits.charCodeAt(n >> 3) >> (7 - n % 8) & 1) land.push([G.lon + k * G.step, G.lat - r * G.step]); }
 const px = (lon, lat) => [X0 + (lon - G.lon) * S, Y0 + (G.lat - lat) * S * 1.12];
-const list = () => T.filter(t => (year === 0 || (year === 1 ? t.a : t.y === year)) && (hub < 0 || t.h === hub));
-const base = () => T.filter(t => year === 0 || (year === 1 ? t.a : t.y === year));
+const list = () => T.filter(t => fits(t) && (hub < 0 || t.h === hub));
+const base = () => T.filter(fits);
 
 const draw = now => {
   raf = 0; if (!W) return; c.clearRect(0, 0, W, H); const s0 = Math.max(1.3, S * .42);
@@ -17,7 +19,7 @@ const draw = now => {
   const n = HUB.map((_, i) => base().filter(t => t.h === i).length), O = px(HUB[0][2], HUB[0][3]);
   HUB.forEach((h, i) => {
     if (!n[i]) return; const [x, y] = px(h[2], h[3]), on = hub < 0 && hot < 0 || hub === i || hot === i, col = hue[i % 5];
-    if (i > 1) { const l = Math.hypot(x - O[0], y - O[1]), qx = (x + O[0]) / 2, qy = (y + O[1]) / 2 - l * .24; c.strokeStyle = col; c.globalAlpha = on ? .75 : .13; c.lineWidth = hot === i || hub === i ? 1.8 : 1; c.beginPath(); c.moveTo(...O); c.quadraticCurveTo(qx, qy, x, y); c.stroke();
+    if (i > 1 && i < 11) { const l = Math.hypot(x - O[0], y - O[1]), qx = (x + O[0]) / 2, qy = (y + O[1]) / 2 - l * .24; c.strokeStyle = col; c.globalAlpha = on ? .75 : .13; c.lineWidth = hot === i || hub === i ? 1.8 : 1; c.beginPath(); c.moveTo(...O); c.quadraticCurveTo(qx, qy, x, y); c.stroke();
       if (on && !still) for (let k = 0; k < 9; k++) { const f = ((now * .00018 + i * .37) % 1) - k * .012; if (f < 0) continue; const g = 1 - f; c.globalAlpha = 1 - k / 9; c.fillStyle = '#fff'; c.fillRect(g * g * O[0] + 2 * g * f * qx + f * f * x - 1.2, g * g * O[1] + 2 * g * f * qy + f * f * y - 1.2, 2.4, 2.4); } }
     c.globalAlpha = on ? 1 : .25; c.fillStyle = col; c.beginPath(); c.arc(x, y, 2.6 + Math.sqrt(n[i]) * 1.1, 0, 7); c.fill(); c.strokeStyle = col; c.lineWidth = 1; c.globalAlpha *= .5; c.beginPath(); c.arc(x, y, 6 + Math.sqrt(n[i]) * 2.4 + (still ? 0 : Math.sin(now * .002 + i) * 1.2), 0, 7); c.stroke(); c.globalAlpha = 1;
   });
@@ -27,10 +29,11 @@ const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
 const place = () => HUB.forEach((h, i) => { const b = $('hubs').children[i]; if (!b || b.hidden) return; const [x, y] = px(h[2], h[3]), w = b.offsetWidth, l = h[4] > 0 ? x + 15 : h[4] < 0 ? x - w - 15 : x - w / 2; b.style.transform = `translate(${Math.max(2, Math.min(W - w - 2, l))}px,${y - 13 + h[5]}px)`; });
 const show = () => {
   const r = list(), B = base();
-  $('years').innerHTML = [[0, 'All'], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, 2026], [1, 'Award winners']].map(([v, t]) => `<button type="button" data-y="${v}" aria-pressed="${v === year}">${t}</button>`).join('');
+  $('years').innerHTML = [[0, 'All'], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, 2026], [3, 'Exhibitions'], [1, 'Award winners']].map(([v, t]) => `<button type="button" data-y="${v}" aria-pressed="${v === year}">${t}</button>`).join('');
   $('hubs').innerHTML = HUB.map((h, i) => { const n = B.filter(t => t.h === i).length; return `<button type="button" data-h="${i}" aria-pressed="${hub === i}"${n ? '' : ' hidden'} class="${hub >= 0 && hub !== i ? 'off' : ''}">${h[0]}<small>${n}</small></button>`; }).join('');
-  $('talk-n').textContent = `${r.length} ${r.length === 1 ? 'presentation' : 'presentations'}${hub >= 0 ? ' in ' + HUB[hub][0] : r.some(t => t.h < 0) ? `, ${r.filter(t => t.h < 0).length} without a listed city` : ''}`;
-  $('talk-list').innerHTML = r.map(t => `<li data-h="${t.h}"><span>${t.y}</span><div>${esc(t.t)}<p>${esc(t.e)}${t.p ? '. ' + esc(t.p) : ''}</p>${t.a ? `<p class="aw">${esc(t.a)}</p>` : ''}</div></li>`).join('');
+  const ex = r.filter(t => t.x).length, pr = r.length - ex, say = [pr && `${pr} ${pr === 1 ? 'presentation' : 'presentations'}`, ex && `${ex} exhibition or competition ${ex === 1 ? 'entry' : 'entries'}`].filter(Boolean).join(' and ');
+  $('talk-n').textContent = year === 3 && hub < 0 ? `${ex} entries, all with awards: 1 Diamond, 3 Gold, 3 Silver, a 1st and a 2nd Place` : `${say}${hub >= 0 ? ' in ' + HUB[hub][0] : ''}`;
+  $('talk-list').innerHTML = r.map(t => `<li data-h="${t.h}"><span>${t.y}</span><div>${esc(t.t)}<p>${esc(t.e)}${t.p ? '. ' + esc(t.p) : ''}</p>${t.a ? `<p class="aw${/Diamond/.test(t.a) ? ' dia' : /Silver|2nd/.test(t.a) ? ' sil' : ''}">${esc(t.a)}</p>` : ''}</div></li>`).join('');
   $('talk-list').scrollTop = 0; place(); kick();
 };
 $('years').onclick = e => { const b = e.target.closest('button'); if (!b) return; year = +b.dataset.y; hub = -1; show(); $('years').querySelector('[aria-pressed=true]').focus(); };
