@@ -4,3 +4,4 @@ serviceAccount*.json
 .firebase/
 node_modules/
 site/
+*.whl
