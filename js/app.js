@@ -23,6 +23,11 @@ addEventListener('keydown', e => {
   const n = views[at + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0)]; if (n && n !== views[at]) location.hash = n.id;
 });
 
+/* ---- night and light mode ---- */
+const root = document.documentElement, look = on => { on ? root.dataset.look = 'light' : delete root.dataset.look; $('look').setAttribute('aria-checked', on); document.querySelector('meta[name=theme-color]').content = on ? '#f6f7f9' : '#08090c'; dispatchEvent(new Event('look')); };
+$('look').onclick = () => { const on = root.dataset.look !== 'light'; look(on); try { localStorage.setItem('look', on ? 'light' : 'night'); } catch {} };
+look(root.dataset.look === 'light');
+
 /* ---- a soft light follows the cursor across panels ---- */
 addEventListener('pointermove', e => { const c = e.target.closest?.('.card'); if (c) { const b = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - b.left + 'px'); c.style.setProperty('--y', e.clientY - b.top + 'px'); } }, { passive: true });
 

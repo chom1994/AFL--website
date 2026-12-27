@@ -2,6 +2,8 @@
    The home page moves every dot with simple spring physics, so the cursor can push through the shape and inspect it. */
 {
 const TAU = Math.PI * 2, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* on a light page, pale dots are deepened so they stay visible; strong colours keep their hue */
+let light = false; const deep = (r, g, b) => { if (!light) return 1; const l = .3 * r + .55 * g + .15 * b; return 1 - .6 * l ** 1.3; };
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const sp = (v, p) => Math.sign(v) * Math.pow(Math.abs(v), p), mix = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
 /* evenly spaced dots along nv slices of a surface, like a scanner's contour lines */
@@ -77,15 +79,15 @@ window.dotCard = (cv, kind) => {
   const c = cv.getContext('2d'); let pts, sway = kind === 'headset' || kind === 'kapel', yaw = kind === 'voxels' ? .7 : kind === 'kapel' ? -.55 : -.5, tx = 0, ty = 0, ax = 0, ay = 0, W = 0, H = 0, raf = 0, last = 0;
   const draw = now => {
     raf = 0; if (!W) return; pts ||= FIG[kind](); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!still) yaw += dt * (sway ? 0 : .22);
-    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (sway && !still ? Math.sin(now * .0005) * .35 : 0), X = (kind === 'kapel' ? .55 : .28) + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), R = Math.min(W * (kind === 'kapel' ? .26 : .3), H * (kind === 'orbit' ? .46 : kind === 'voxels' ? .31 : kind === 'kapel' ? .44 : .52));
+    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (sway && !still ? Math.sin(now * .0005) * .35 : 0), X = (kind === 'kapel' ? .55 : .28) + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), R = Math.min(W * (kind === 'kapel' ? .26 : .3), H * (kind === 'orbit' ? .46 : kind === 'voxels' ? .31 : kind === 'kapel' ? .37 : .52));
     c.clearRect(0, 0, W, H);
-    for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w * Math.max(1, Math.min(1.5, R / 105)); c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); c.fillStyle = p.f ||= `rgb(${p[3] * 255 | 0},${p[4] * 255 | 0},${p[5] * 255 | 0})`; c.fillRect(W / 2 + x * w * R - s / 2, H * .52 - y * w * R - s / 2, s, s); }
+    for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w * Math.max(1, Math.min(1.5, R / 105)); c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); if (p.l !== light) { const q = 255 * deep(p[3], p[4], p[5]); p.f = `rgb(${p[3] * q | 0},${p[4] * q | 0},${p[5] * q | 0})`; p.l = light; } c.fillStyle = p.f; c.fillRect(W / 2 + x * w * R - s / 2, H * .52 - y * w * R - s / 2, s, s); }
     if (!still && seen) raf = requestAnimationFrame(draw);
   };
   let seen = false; const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
   const ro = new ResizeObserver(() => { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); kick(); }); ro.observe(cv);
   const io = new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen) kick(); }); io.observe(cv);
-  const card = cv.parentElement; card.addEventListener('pointermove', e => { const b = card.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width - .5; ty = (e.clientY - b.top) / b.height - .5; }); card.addEventListener('pointerleave', () => { tx = ty = 0; });
+  addEventListener('look', () => { light = document.documentElement.dataset.look === 'light'; kick(); }); const card = cv.parentElement; card.addEventListener('pointermove', e => { const b = card.getBoundingClientRect(); tx = (e.clientX - b.left) / b.width - .5; ty = (e.clientY - b.top) / b.height - .5; }); card.addEventListener('pointerleave', () => { tx = ty = 0; });
 };
 
 /* ---- home page ---- */
@@ -127,7 +129,8 @@ if (gl) {
       let al = .5 + z * .52; al = al < .13 ? .13 : al > 1 ? 1 : al; if (globeK) al += ((z > .1 ? .35 + z * .75 : .045) - al) * globeK; if (al > 1) al = 1;
       let s = a[j + 6] + (e[j + 6] - a[j + 6]) * k, L = 1; const lk = to === 1 && k > .9 ? e[j + 7] : -1; if (lk >= 0 && !still) { const f = (now * .00028 + lk) % 1, h = f < .12 ? 1 - f / .12 : 0; L += h * 1.3; s += h * .9; al = Math.min(1, al + h * .4); }
       buf[o] = (px + off[m]) * d; buf[o + 1] = (py + off[m + 1]) * d; buf[o + 2] = s ? (s * 2.2 * w + g * 1.5 * s) * ds : 0;
-      for (let c = 0; c < 3; c++) buf[o + 3 + c] = Math.min(1, (a[j + 3 + c] + (e[j + 3 + c] - a[j + 3 + c]) * k) * L + g * .22); buf[o + 6] = Math.min(1, al + g * .45);
+      const cr = a[j + 3] + (e[j + 3] - a[j + 3]) * k, cg = a[j + 4] + (e[j + 4] - a[j + 4]) * k, cb = a[j + 5] + (e[j + 5] - a[j + 5]) * k, dk = deep(cr, cg, cb) * (light ? 1 : L), gl2 = light ? -g * .12 : g * .22;
+      buf[o + 3] = Math.max(0, Math.min(1, cr * dk + gl2)); buf[o + 4] = Math.max(0, Math.min(1, cg * dk + gl2)); buf[o + 5] = Math.max(0, Math.min(1, cb * dk + gl2)); buf[o + 6] = Math.min(1, al + g * .45);
     }
     gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(uR, cv.width, cv.height); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf); gl.drawArrays(gl.POINTS, 0, N);
 
@@ -152,6 +155,7 @@ if (gl) {
   home.addEventListener('pointerleave', () => { cur.in = false; });
   cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; moved = 0; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointerup', e => { if (moved < 6 && !still) { const [x, y] = pos(e); shock = { x, y, t: 0 }; } drag = null; if (e.pointerType === 'touch') cur.in = false; }); cv.addEventListener('pointercancel', () => { drag = null; cur.in = false; });
+  addEventListener('look', () => { light = document.documentElement.dataset.look === 'light'; if (W) kick(); });
   window.morphTo = i => { if (i === to) return; from = to; to = i; t = still ? 1 : 0; yaw = ((yaw + Math.PI) % TAU + TAU) % TAU - Math.PI; if (still) { yaw = yaw0[i]; tilt = tilt0[i]; } kick(); };
 } else window.morphTo = () => {};
 }
