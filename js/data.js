@@ -170,7 +170,7 @@ window.CV = {
       ['Since 2024', 'Peer reviewer for nine journals', 'Including BMC Oral Health, BMC Public Health, Scientific Reports and the Cochrane Database of Systematic Reviews']
     ],
     Teaching: [
-      ['Coordinator', 'Undergraduate Research Project', 'DDS. 2026 to 2028 cohort of 23 projects and 45 students'],
+      ['Coordinator', 'Undergraduate Research Project', 'DDS. Coordinates the course for the whole cohort; projects are led by their own supervisors'],
       ['Coordinator', 'Oral Health', 'DDS, from 2026/2027'],
       ['Coordinator', 'Dental Public Health', 'DDS, from 2026/2027'],
       ['Co-coordinator', 'Comprehensive Dental Care', 'DDS, from 2026/2027'],

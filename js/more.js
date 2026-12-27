@@ -5,7 +5,7 @@ window.MORE = {
   [
    "Coordinator",
    "Undergraduate Research Project (DDDX4356, DDDX4348)",
-   "DDS programme. 2026 to 2028 cohort of 23 projects and 45 students"
+   "DDS programme. Coordinates the course for the whole cohort; projects are led by their own supervisors"
   ],
   [
    "Coordinator",
