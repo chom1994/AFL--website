@@ -29,6 +29,6 @@ if (!still) {
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; if (mx < -900) { x = e.clientX; y = e.clientY; } mx = e.clientX; my = e.clientY; }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { mx = my = -999; heat = 0; });
   window.ripple = (a, b) => { waves.push([a, b, performance.now()]); if (waves.length > 4) waves.shift(); };
-  addEventListener('pointerdown', e => { ripple(e.clientX, e.clientY); if (!e.target.closest('button,a,input,label,.card,dialog,header,footer')) spark(e.clientX, e.clientY); }, { passive: true }); requestAnimationFrame(loop);
+  addEventListener('pointerdown', e => { ripple(e.clientX, e.clientY); if (!e.target.closest('button,a,input,label,.card,.name,dialog,header,footer')) spark(e.clientX, e.clientY); }, { passive: true }); requestAnimationFrame(loop);
 }
 }
