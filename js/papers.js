@@ -41,11 +41,12 @@ const V = [
   }, () => { const B = H - 84; P.forEach(p => { const h = lit(p) ? HUE[p.tp[0]] : [90, 95, 110]; if (p.cited) dotted(p.x, B + 20, p.x, p.py + 18, `rgba(${h},.75)`, 6, 1.3); text(p.cited === null ? '–' : p.cited, p.x, p.py - 19 * p.s - 7, lit(p) ? '#fff' : '#6b7080', 'center'); }); dotted(12, B + 24, W - 12, B + 24, 'rgba(255,255,255,.2)'); }]
 ];
 const layout = () => { if (!W) return; nodes = []; node = null; V[view][2](); };
+let was = 0;
 const draw = now => {
-  raf = 0; if (!W) return; c.clearRect(0, 0, W, H); const age = still ? 1 : Math.min(1, (now - born) / 700); c.globalAlpha = 1; c.save(); V[view][3](now); c.restore(); if (age < 1) { c.fillStyle = `rgba(14,16,21,${1 - age})`; c.fillRect(0, 0, W, H); }
+  raf = 0; if (!W) return; const steps = Math.max(1, Math.min(4, Math.round((now - was) / 16.7) || 1)); was = now; c.clearRect(0, 0, W, H); const age = still ? 1 : Math.min(1, (now - born) / 700); c.globalAlpha = 1; c.save(); V[view][3](now); c.restore(); if (age < 1) { c.fillStyle = `rgba(14,16,21,${1 - age})`; c.fillRect(0, 0, W, H); }
   for (const p of P) { const on = lit(p), h = HUE[p.tp[0]], up = p.i === hot || p.i === sel, s = p.s * (up ? 1.35 : 1), g = 4 * s;
-    for (let k = 0; k < ND; k++) { const o = (p.i * ND + k) * 4, col = k % COLS, row = k / COLS | 0, tx = p.x + (col - 2) * g, ty = p.py + (row - 3) * g, e = stiff[p.i * ND + k]; let ax = (tx - D[o]) * e, ay = (ty - D[o + 1]) * e; const dx = D[o] - mx, dy = D[o + 1] - my, d = Math.hypot(dx, dy); if (d < 34 && !up && !still) { const f = (1 - d / 34) * .9; ax += dx / (d + 1) * f; ay += dy / (d + 1) * f; }
-      if (still) { D[o] = tx; D[o + 1] = ty; } else { D[o + 2] = (D[o + 2] + ax) * .8; D[o + 3] = (D[o + 3] + ay) * .8; D[o] += D[o + 2]; D[o + 1] += D[o + 3]; }
+    for (let k = 0; k < ND; k++) { const o = (p.i * ND + k) * 4, col = k % COLS, row = k / COLS | 0, tx = p.x + (col - 2) * g, ty = p.py + (row - 3) * g, e = stiff[p.i * ND + k]; let ax = (tx - D[o]) * e, ay = (ty - D[o + 1]) * e; for (let z = 0; z < steps; z++) { ax = (tx - D[o]) * e; ay = (ty - D[o + 1]) * e; const dx = D[o] - mx, dy = D[o + 1] - my, d = Math.hypot(dx, dy); if (d < 34 && !up && !still) { const f = (1 - d / 34) * .9; ax += dx / (d + 1) * f; ay += dy / (d + 1) * f; }
+      if (still) { D[o] = tx; D[o + 1] = ty; } else { D[o + 2] = (D[o + 2] + ax) * .8; D[o + 3] = (D[o + 3] + ay) * .8; D[o] += D[o + 2]; D[o + 1] += D[o + 3]; } }
       const head = row === 0, gap = !head && (p.i * 7 + row * 3) % 4 + 2 < col + 1 + (row === 6 ? 1 : 0), a = (on ? 1 : .16) * (gap ? .28 : 1), r = g * (head ? .37 : .29); c.fillStyle = head && p.first ? `rgba(255,255,255,${a})` : `rgba(${h},${a})`; c.beginPath(); c.arc(D[o], D[o + 1], r, 0, 7); c.fill(); } }
   if (hot >= 0) { const p = P[hot], s = clip(p.t, Math.min(330, W - 40)); c.font = '400 13px Plex, sans-serif'; const w = c.measureText(s).width, x = Math.max(12, Math.min(W - w - 12, p.x - w / 2)), y = p.py > 70 ? p.py - 36 : p.py + 46; c.fillStyle = '#08090cee'; c.fillRect(x - 8, y - 16, w + 16, 24); text(s, x, y, '#fff'); }
   if (!still) raf = requestAnimationFrame(draw);
