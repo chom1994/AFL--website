@@ -56,7 +56,7 @@ const list = () => { const q = $('q').value.trim().toLowerCase(), r = P.filter(p
   $('count').textContent = r.length ? `${r.length} of 22. Gold marks top-quartile journals.` : 'No papers match. Try a shorter word.';
   $('list').innerHTML = r.map(p => `<li data-i="${p.i}" class="${/Q1/.test(p.ix) ? 'q1' : ''}${p.i === sel ? ' sel' : ''}"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><p>${esc(p.j)}, ${p.y}</p><p><span class="ix">${p.ix}</span>${p.first ? ', first author' : ''}${p.cited ? `, ${p.cited} ${p.cited > 1 ? 'citations' : 'citation'}` : ''}</p></li>`).join(''); };
 const go = i => { view = i; born = performance.now(); sel = hot = -1; [...$('views').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('v-say').textContent = V[i][1](); list(); layout(); kick(); };
-$('views').innerHTML = V.map(v => `<button type="button">${v[0]}</button>`).join('');
+$('views').innerHTML = V.map((v, i) => `<button type="button">${ic(['layers', 'news', 'users', 'globe', 'quote'][i])}${v[0]}</button>`).join('');
 $('views').onclick = e => { const i = [...$('views').children].indexOf(e.target.closest('button')); if (i >= 0) go(i); };
 $('topics').onclick = e => { const i = [...$('topics').children].indexOf(e.target.closest('button')); if (i < 0) return; topic = topic === i ? -1 : i; sel = -1; list(); kick(); $('topics').children[i].focus(); };
 $('q').oninput = () => { sel = -1; list(); };

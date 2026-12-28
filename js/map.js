@@ -29,11 +29,11 @@ const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
 const place = () => HUB.forEach((h, i) => { const b = $('hubs').children[i]; if (!b || b.hidden) return; const [x, y] = px(h[2], h[3]), w = b.offsetWidth, l = h[4] > 0 ? x + 15 : h[4] < 0 ? x - w - 15 : x - w / 2; b.style.transform = `translate(${Math.max(2, Math.min(W - w - 2, l))}px,${y - 13 + h[5]}px)`; });
 const show = () => {
   const r = list(), B = base();
-  $('years').innerHTML = [[0, 'All'], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, 2026], [3, 'Exhibitions'], [1, 'Award winners']].map(([v, t]) => `<button type="button" data-y="${v}" aria-pressed="${v === year}">${t}</button>`).join('');
+  $('years').innerHTML = [[0, 'All'], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, 2026], [3, 'Exhibitions'], [1, 'Award winners']].map(([v, t]) => `<button type="button" data-y="${v}" aria-pressed="${v === year}">${v === 3 ? ic('medal') : v === 1 ? ic('trophy') : ''}${t}</button>`).join('');
   $('hubs').innerHTML = HUB.map((h, i) => { const n = B.filter(t => t.h === i).length; return `<button type="button" data-h="${i}" aria-pressed="${hub === i}"${n ? '' : ' hidden'} class="${hub >= 0 && hub !== i ? 'off' : ''}">${h[0]}<small>${n}</small></button>`; }).join('');
   const ex = r.filter(t => t.x).length, pr = r.length - ex, say = [pr && `${pr} ${pr === 1 ? 'presentation' : 'presentations'}`, ex && `${ex} exhibition or competition ${ex === 1 ? 'entry' : 'entries'}`].filter(Boolean).join(' and ');
   $('talk-n').textContent = year === 3 && hub < 0 ? `${ex} entries, all with awards: 1 Diamond, 3 Gold, 3 Silver, a 1st and a 2nd Place` : `${say}${hub >= 0 ? ' in ' + HUB[hub][0] : ''}`;
-  $('talk-list').innerHTML = r.map(t => `<li data-h="${t.h}"><span>${t.y}</span><div>${esc(t.t)}<p>${esc(t.e)}${t.p ? '. ' + esc(t.p) : ''}</p>${t.a ? `<p class="aw${/Diamond/.test(t.a) ? ' dia' : /Silver|2nd/.test(t.a) ? ' sil' : ''}">${esc(t.a)}</p>` : ''}</div></li>`).join('');
+  $('talk-list').innerHTML = r.map(t => `<li data-h="${t.h}"><span>${t.y}</span><div>${esc(t.t)}<p>${esc(t.e)}</p>${t.p ? `<p>${ic('pin')}${esc(t.p)}</p>` : ''}${t.a ? `<p class="aw${/Diamond/.test(t.a) ? ' dia' : /Silver|2nd/.test(t.a) ? ' sil' : ''}">${esc(t.a)}</p>` : ''}</div></li>`).join('');
   $('talk-list').scrollTop = 0; place(); kick();
 };
 $('years').onclick = e => { const b = e.target.closest('button'); if (!b) return; year = +b.dataset.y; hub = -1; show(); $('years').querySelector('[aria-pressed=true]').focus(); };

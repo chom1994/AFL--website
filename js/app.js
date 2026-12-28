@@ -51,7 +51,7 @@ let coins = [0, 0, 0, 0];
 /* a fixed scatter, so the same child is always the next to be spared */
 const order = [...Array(100).keys()].map(i => [i, (i * 61 + 17) % 100]);
 for (const id of ['ta', 'tb']) $(id).innerHTML = order.map(([i]) => `<circle cx="${i % 10 * 20 + 10}" cy="${(i / 10 | 0) * 20 + 10}" r="6"/>`).join('');
-$('progs').innerHTML = P.map((p, i) => `<div class="prog"><h3>${p[0]}</h3><p>${p[1]}</p><div><button type="button" data-i="${i}" data-d="-1" aria-label="Remove a unit from ${p[0]}">−</button><output id="c${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="Add a unit to ${p[0]}">+</button></div></div>`).join('');
+$('progs').innerHTML = P.map((p, i) => `<div class="prog"><h3>${ic(['drop', 'brush', 'mega', 'truck'][i])}${p[0]}</h3><p>${p[1]}</p><div><button type="button" data-i="${i}" data-d="-1" aria-label="Remove a unit from ${p[0]}">−</button><output id="c${i}"></output><button type="button" data-i="${i}" data-d="1" aria-label="Add a unit to ${p[0]}">+</button></div></div>`).join('');
 const sim = () => {
   const used = coins.reduce((a, b) => a + b, 0), left = 10 - used;
   const [a, b] = [[28, 2], [64, 3]].map(([base, k]) => Math.round(P.reduce((r, p, i) => r * Math.pow(1 - p[k], Math.pow(coins[i], .85)), base)));
@@ -70,19 +70,20 @@ coins = [0, 0, 6, 0]; sim();
 
 /* ---- worlds ---- */
 const art = { KAPeL: 'kapel', 'Dentalox Universe': 'orbit', MetaCarioBlox: 'voxels', 'Meta-OHE': 'headset' };
-$('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[5])}" target="_blank" rel="noopener">${esc(b[6])}</a>` : '', g = b[4] ? `<p class="g">${esc(b[4])}</p>` : '', v = art[b[0]], star = b[0] === 'KAPeL';
-  const more = star ? `<ul class="does">${['Caries charting', 'Risk assessment', 'Diet and saliva', 'Gum health', 'Smoking cessation', 'Competency and sign-off'].map(t => `<li>${t}</li>`).join('')}</ul><p class="m">Used by dental students in UKM preventive clinics since October 2026.</p>` : '';
-  return `<article class="card world${star ? ' star' : v ? '' : ' s'}">${v ? `<canvas data-shape="${v}" aria-hidden="true"></canvas>` : ''}<div>${star ? '<p class="g">Flagship project</p>' : ''}<h3>${esc(b[0])}</h3><p>${esc(b[3])}</p>${more || `<p class="m">${esc(b[2])}, ${b[1]}</p>`}${g}${star ? `<p class="row"><a class="btn" href="${esc(b[5])}" target="_blank" rel="noopener">Open KAPeL</a><a class="btn line" href="#xai">What comes next</a></p>` : a}</div></article>`; }).join('');
+$('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[5])}" target="_blank" rel="noopener">${ic('open')}${esc(b[6])}</a>` : '', g = b[4] ? `<p class="g">${ic('trophy')}${esc(b[4])}</p>` : '', v = art[b[0]], star = b[0] === 'KAPeL';
+  const more = star ? `<ul class="does">${[['grid', 'Caries charting'], ['gauge', 'Risk assessment'], ['apple', 'Diet and saliva'], ['heart', 'Gum health'], ['nosmoke', 'Smoking cessation'], ['badge', 'Competency and sign-off']].map(([i, t]) => `<li>${ic(i)}${t}</li>`).join('')}</ul><p class="m">Used by dental students in UKM preventive clinics since October 2026.</p>` : '';
+  return `<article class="card world${star ? ' star' : v ? '' : ' s'}">${v ? `<canvas data-shape="${v}" aria-hidden="true"></canvas>` : ''}<div>${star ? `<p class="g">${ic('star')}Flagship project</p>` : ''}<h3>${esc(b[0])}</h3><p>${esc(b[3])}</p>${more || `<p class="m">${ic({ 'Roblox world': 'game', 'Metaverse platform': 'globe', 'Mobile app': 'phone', 'Web game': 'game', Prototype: 'tool', Copyright: 'badge' }[b[2]])}${esc(b[2])}, ${b[1]}</p>`}${g}${star ? `<p class="row"><a class="btn" href="${esc(b[5])}" target="_blank" rel="noopener">${ic('open')}Open KAPeL</a><a class="btn line" href="#xai">${ic('arrow')}What comes next</a></p>` : a}</div></article>`; }).join('');
 document.querySelectorAll('[data-shape]').forEach(c => dotCard(c, c.dataset.shape));
 
 /* ---- CV downloads ---- */
 $('cvs').innerHTML = [['detailed', 'Detailed CV', '13 pages', 'The complete record: qualifications, appointments, grants, publications, presentations, innovation, teaching, supervision and service.', 3, 'cv/Dr-Amirul-Faiz-CV-detailed.pdf'], ['brief', 'Brief CV', '2 pages', 'The essentials for a speaker introduction, a grant file or a quick read.', 2, 'cv/Dr-Amirul-Faiz-CV-brief.pdf']]
-  .map(c => `<article class="card cvc"><a class="fan" href="${c[5]}" target="_blank" rel="noopener" aria-label="Open the ${c[1].toLowerCase()}">${Array.from({ length: c[4] }, (_, i) => `<img src="cv/${c[0]}-${c[4] - i}.webp" alt="" style="--i:${c[4] - 1 - i}" loading="lazy">`).join('')}</a><div><h3>${c[1]}</h3><p class="m">${c[2]}, PDF</p><p>${c[3]}</p><p class="row"><a class="btn" href="${c[5]}" download>Download</a><a class="btn line" href="${c[5]}" target="_blank" rel="noopener">Open</a></p></div></article>`).join('');
+  .map(c => `<article class="card cvc"><a class="fan" href="${c[5]}" target="_blank" rel="noopener" aria-label="Open the ${c[1].toLowerCase()}">${Array.from({ length: c[4] }, (_, i) => `<img src="cv/${c[0]}-${c[4] - i}.webp" alt="" style="--i:${c[4] - 1 - i}" loading="lazy">`).join('')}</a><div><h3>${c[1]}</h3><p class="m">${ic('paper')}${c[2]}, PDF</p><p>${c[3]}</p><p class="row"><a class="btn" href="${c[5]}" download>${ic('download')}Download</a><a class="btn line" href="${c[5]}" target="_blank" rel="noopener">${ic('eye')}Open</a></p></div></article>`).join('');
 
 /* ---- contact ---- */
 $('mail').href = 'mailto:' + CV.email; $('mail').textContent = CV.email;
-$('copy').onclick = async () => { try { await navigator.clipboard.writeText(CV.email); $('copy').textContent = 'Copied'; } catch { $('copy').textContent = 'Select the address to copy'; } setTimeout(() => { $('copy').textContent = 'Copy address'; }, 2500); };
-$('links').innerHTML = CV.links.map(l => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(CV.email); $('copy').lastChild.textContent = 'Copied'; } catch { $('copy').lastChild.textContent = 'Select the address to copy'; } setTimeout(() => { $('copy').lastChild.textContent = 'Copy address'; }, 2500); };
+$('links').innerHTML = CV.links.map((l, i) => `<a href="${esc(l[1])}" target="_blank" rel="noopener">${ic(['cv', 'teach', 'search', 'globe', 'share', 'brief', 'school', 'heart'][i] || 'link')}${l[0]}</a>`).join('');
+$('mail').insertAdjacentHTML('beforebegin', ic('mail')); $('copy').insertAdjacentHTML('afterbegin', ic('copy'));
 
 /* ---- ask my CV: a small on-device keyword search ---- */
 const docs = [

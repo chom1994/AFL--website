@@ -11,6 +11,7 @@ const F = [
   ['fluoride', 'Fluoride toothpaste', 0, 1, 1, 'yn', 'no fluoride', 'fluoride toothpaste'],
   ['visit', 'Regular dental visits', 0, 1, 1, 'yn', 'irregular dental visits', 'regular dental visits']
 ];
+const IC = ['candy', 'bug', 'drops', 'brush', 'shield', 'calendar'];
 const PRE = { 'Sweet tooth': [5, 65, 1.2, 1, 1, 0], 'Dry mouth': [2, 40, .3, 2, 1, 1], 'Well protected': [1, 15, 1.5, 2, 1, 1] };
 const risk = x => 1 / (1 + Math.exp(-(-1.15 + .27 * x[0] + .012 * x[1] + .0045 * x[0] * x[1] + 2.6 * Math.max(0, .9 - x[2]) - .5 * x[3] - .75 * x[4] - .35 * x[5])));
 const BG = Array.from({ length: 32 }, (_, i) => [i * 3 % 6, 10 + i * 37 % 75, .4 + (i * 7 % 15) / 10, [1, 2, 2, 3][i % 4], i % 5 ? 1 : 0, i % 3 ? 1 : 0]);
@@ -21,7 +22,7 @@ const explain = x => {
 };
 let x = [...PRE['Sweet tooth']];
 const show = (i, v) => F[i][5] === 'yn' ? (v ? 'Yes' : 'No') : i === 2 ? v.toFixed(1) : v + F[i][5];
-$('x-in').innerHTML = F.map((f, i) => f[5] === 'yn' ? `<label class="tog" for="x-${f[0]}">${f[1]}<input type="checkbox" id="x-${f[0]}" data-i="${i}"></label>` : `<div><label for="x-${f[0]}">${f[1]} <output id="xo-${f[0]}"></output></label><input type="range" id="x-${f[0]}" data-i="${i}" min="${f[2]}" max="${f[3]}" step="${f[4]}"></div>`).join('');
+$('x-in').innerHTML = F.map((f, i) => f[5] === 'yn' ? `<label class="tog" for="x-${f[0]}"><span>${ic(IC[i])}${f[1]}</span><input type="checkbox" id="x-${f[0]}" data-i="${i}"></label>` : `<div><label for="x-${f[0]}"><span>${ic(IC[i])}${f[1]}</span> <output id="xo-${f[0]}"></output></label><input type="range" id="x-${f[0]}" data-i="${i}" min="${f[2]}" max="${f[3]}" step="${f[4]}"></div>`).join('');
 $('x-pre').innerHTML = Object.keys(PRE).map(k => `<button type="button" class="line">${k}</button>`).join('');
 $('x-bars').innerHTML = F.map((f, i) => `<div class="xb" id="xb-${i}"><span></span><i><u></u></i><b></b></div>`).join('');
 const list = a => a.length > 1 ? a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1] : a[0];

@@ -11,9 +11,9 @@ const BOOKS = [
 const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = 0, leaf = 0;
 $('stand').innerHTML = BOOKS.map((b, i) => `<button type="button" class="vol" style="--d:${b.d}px;--s:${b.spine};--k:${b.ink}" aria-label="${b.t}: ${b.s}"><span class="box"><img src="books/${b.id}-1.webp" alt="" width="960" height="1358"><i class="spine"><em>${b.t}</em></i><i class="edge"></i><i class="back"></i></span></button>`).join('');
 const vols = [...$('stand').children];
-const pick = i => { cur = i; const b = BOOKS[i]; vols.forEach((v, k) => v.setAttribute('aria-pressed', k === i)); $('b-about').innerHTML = `<p class="g">${b.state}</p><h3>${b.t}</h3><p class="st">${b.s}</p><p class="m">${b.role}</p><p>${b.about}</p><ul class="does">${b.facts.map(f => `<li>${f}</li>`).join('')}</ul><p class="row"><button type="button" id="b-open">Open the preview</button></p>`; };
+const pick = i => { cur = i; const b = BOOKS[i]; vols.forEach((v, k) => v.setAttribute('aria-pressed', k === i)); $('b-about').innerHTML = `<p class="g">${b.state}</p><h3>${b.t}</h3><p class="st">${b.s}</p><p class="m">${b.role}</p><p>${b.about}</p><ul class="does">${b.facts.map((f, k) => `<li>${ic(['list', 'users', 'map'][k])}${f}</li>`).join('')}</ul><p class="row"><button type="button" id="b-open">${ic('book')}Open the preview</button></p>`; };
 $('stand').onclick = e => { const i = vols.indexOf(e.target.closest('.vol')); if (i < 0) return; if (i === cur) open(); else pick(i); };
-$('b-about').onclick = e => { if (e.target.id === 'b-open') open(); };
+$('b-about').onclick = e => { if (e.target.closest('#b-open')) open(); };
 if (!still) $('stand').onpointermove = e => { if (e.pointerType === 'touch') return; vols.forEach(v => { const b = v.getBoundingClientRect(); v.style.setProperty('--ry', `${Math.max(-30, Math.min(30, (e.clientX - b.left - b.width / 2) / 13)) - 14}deg`); v.style.setProperty('--rx', `${Math.max(-9, Math.min(9, (b.top + b.height / 2 - e.clientY) / 34))}deg`); }); };
 $('stand').onpointerleave = () => vols.forEach(v => { v.style.removeProperty('--ry'); v.style.removeProperty('--rx'); });
 pick(0);
