@@ -13,7 +13,7 @@ A new talk in a new city needs an entry in `HUB` in `js/map.js`.
 
 ## Credits
 
-Icons: Lucide (ISC licence). Fonts: IBM Plex Sans and IBM Plex Mono (SIL Open Font License). Earth colours: NASA Blue Marble (public domain).
+Icons: Lucide (ISC licence). Fonts: Oxanium (the name), IBM Plex Sans and IBM Plex Mono (SIL Open Font License). Earth colours: NASA Blue Marble (public domain).
 
 ## Publishing
 
