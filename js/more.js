@@ -61,9 +61,17 @@ window.MORE = {
    "Postgraduate",
    "ongoing",
    "main",
-   "2026 to 2030",
+   "2026 to 2027",
+   "Prebunking Interventions for Health Misinformation: A Scoping Review",
+   "Dr. Maizatin Fitrah, Master in Dental Public Health"
+  ],
+  [
+   "Postgraduate",
+   "upcoming",
+   "main",
+   "2027 to 2030",
    "ResiliDent: Prebunking against Online Oral Health Misinformation",
-   "Dr. Maizatin Fitrah, dental public health"
+   "Dr. Maizatin Fitrah, Doctor in Dental Public Health"
   ],
   [
    "Postgraduate",

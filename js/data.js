@@ -36,13 +36,13 @@ window.CV = {
     [2023, 'A qualitative exploration of perceived barriers to digital oral health promotion', "13th UiTM Dental Students' Scientific Symposium", 'Selangor, Malaysia', '3rd Place'],
     [2023, 'Exploring barriers to the implementation of digital technology in oral health promotion among dental public health specialists', '15th AGM and Scientific Conference of MADPHS', 'Selangor, Malaysia'],
     [2024, 'Navigating digital paradigms for innovative oral health education using metaverse: a pilot study of Meta-OHE', '9th International XR Metaverse Conference 2024', 'Busan, South Korea'],
-    [2024, "Let's stroll and learn: immersive experience in oral health education", '1st UiTM Dental Postgraduate Scientific Symposium', 'UiTM, Malaysia'],
+    [2024, "Let's stroll and learn: immersive experience in oral health education", '1st UiTM Dental Postgraduate Scientific Symposium', 'UiTM, Sungai Buloh, Selangor, Malaysia'],
     [2024, 'Impact evaluation of the Student Community Engagement Competition: a multi-national dental competition in Asia', '16th International Conference of the Asian Academy of Preventive Dentistry', 'Ho Chi Minh City, Vietnam'],
     [2024, "Exploring adolescents' perceptions on the use of metaverse for oral health education (Meta-OHE)", '35th SEAADE Annual Scientific Conference, and Joint 38th IADR SEA Division meeting', 'Kuala Lumpur and Melaka, Malaysia'],
     [2025, 'Can health promotion thrive in the metaverse? Barriers and challenges among experts', '16th AGM and Scientific Conference of MADPHS', 'Klang, Malaysia', 'Jury Award'],
     [2025, 'Can health promotion thrive in the metaverse? Barriers and challenges among experts', '5th ISOC and 22nd JSOC Joint Congress 2025', 'Niigata, Japan'],
     [2025, 'Can health promotion thrive in the metaverse? Barriers and challenges among experts', 'Digital VR and Haptic Thinkers Annual Meeting', 'Queen Mary University of London, UK'],
-    [2025, 'Effectiveness of metaverse for oral health education (Meta-OHE) among adolescents: a quasi-experimental study', '2nd UiTM Dental Postgraduate Scientific Symposium', 'UiTM, Malaysia', 'Best Presenter and 1st Place'],
+    [2025, 'Effectiveness of metaverse for oral health education (Meta-OHE) among adolescents: a quasi-experimental study', '2nd UiTM Dental Postgraduate Scientific Symposium', 'UiTM, Sungai Buloh, Selangor, Malaysia', 'Best Presenter and 1st Place'],
     [2025, 'Effectiveness of conventional, mHealth, and metaverse-based oral health education among Malaysian adolescents', '9th International Conference on Artificial Intelligence and Virtual Reality (AIVR 2025)', 'Osaka, Japan'],
     [2025, 'Immersive oral health promotion using Meta-OHE: a quasi-experimental study among adolescents', '17th International Conference of the Asian Academy of Preventive Dentistry', 'Bali, Indonesia'],
     [2025, 'Effectiveness of a metaverse-based oral health education (Meta-OHE) among Malaysian adolescents', 'Mini Symposium CO-CREATES 2025', 'UiTM, Malaysia', '2nd Place'],
@@ -71,11 +71,11 @@ window.CV = {
   exhibits: [
     [2020, 'Mouth Self Examination (MSE) Mirror', '2nd International Invention and Innovation in Dentistry Exhibition (IIIDentEx)', '', 'Silver Award'],
     [2021, 'Smoking Cessation Intervention for Dental Students (SCIDS) Workshop', '3rd IIIDentEx', '', 'Gold Award'],
-    [2022, 'Tooth Crush web-based game', '4th IIIDentEx', '', 'Gold Award'],
-    [2023, 'Smile 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition', '', '2nd Place'],
-    [2023, 'Oral health inclusivity, every smile counts: Orang Asli outreach in Kluang, Johor', 'MIDEC-MADPHS Community Engagement Competition', '', '1st Place'],
-    [2023, 'GiGi4U mobile app', '5th IIIDentEx', '', 'Silver Award'],
-    [2024, 'Meta-OHE: Metaverse for Oral Health Education', '6th IIIDentEx', '', 'Diamond Award and Gold Award'],
+    [2022, 'Tooth Crush web-based game', '4th IIIDentEx', 'Penang, Malaysia', 'Gold Award'],
+    [2023, 'Smile 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition', 'Kuala Lumpur, Malaysia', '2nd Place'],
+    [2023, 'Oral health inclusivity, every smile counts: Orang Asli outreach in Kluang, Johor', 'MIDEC-MADPHS Community Engagement Competition', 'Kuala Lumpur, Malaysia', '1st Place'],
+    [2023, 'GiGi4U mobile app', '5th IIIDentEx', 'Selangor, Malaysia', 'Silver Award'],
+    [2024, 'Meta-OHE: Metaverse for Oral Health Education', '6th IIIDentEx', 'Melaka, Malaysia', 'Diamond Award and Gold Award'],
     [2026, 'MyImplantID: Digital Dental Implant Passport', '7th IIIDentEx', 'Putrajaya, Malaysia', 'Silver Award']
   ],
 
@@ -193,7 +193,7 @@ window.CV = {
       ['Co-coordinator', 'Comprehensive Dental Care', 'DDS, from 2026/2027'],
       ['Co-coordinator', 'Health System Research', 'Doctor in Dental Public Health, 2025 to 2026'],
       ['Co-lecturer', 'Population Oral Health, Dental Public Health Research Project, and Selective in Dental Public Health', 'Master of Dental Public Health'],
-      ['Supervision', 'Ten projects ongoing and three completed', 'Postgraduate: four ongoing, three completed. Undergraduate: six ongoing']
+      ['Supervision', 'Ten projects ongoing, one upcoming and three completed', 'Postgraduate: four ongoing, one upcoming, three completed. Undergraduate: six ongoing']
     ]
   }
 };
