@@ -1,51 +1,61 @@
 /* Teaching lists, and analysis data for the papers map (same order as CV.papers in data.js).
-   cited and lands (co-author countries) come from OpenAlex, 27 December 2026; null means OpenAlex does not list the paper. */
+   cited and lands (co-author countries) come from OpenAlex, 27 December 2026; null means OpenAlex does not list the paper.
+   talkKinds: one letter per entry of CV.talks, same order. O oral, P poster, B both, T table clinic, ? not stated in the CV. */
 window.MORE = {
  "courses": [
   [
-   "Coordinator",
+   "Undergraduate",
+   "coord",
    "Undergraduate Research Project (DDDX4356, DDDX4348)",
-   "DDS programme. Coordinates the course for the whole cohort; projects are led by their own supervisors"
+   "Doctor of Dental Surgery. Coordinates the course for the whole cohort; projects are led by their own supervisors"
   ],
   [
-   "Coordinator",
+   "Undergraduate",
+   "coord",
    "Oral Health (DDDH2634)",
-   "DDS programme, from Semester 1, 2026/2027"
+   "Doctor of Dental Surgery, from Semester 1, 2026/2027"
   ],
   [
-   "Coordinator",
+   "Undergraduate",
+   "coord",
    "Dental Public Health (DDDH415X)",
-   "DDS programme, from Semester 1, 2026/2027"
+   "Doctor of Dental Surgery, from Semester 1, 2026/2027"
   ],
   [
-   "Co-coordinator",
+   "Undergraduate",
+   "cocoord",
    "Comprehensive Dental Care (DDDX385X)",
-   "DDS programme, from Semester 1, 2026/2027"
+   "Doctor of Dental Surgery, from Semester 1, 2026/2027"
   ],
   [
-   "Co-coordinator",
-   "Health System Research (DDDH8215)",
-   "DrDPH programme, 2025 to 2026"
-  ],
-  [
-   "Co-lecturer",
+   "Undergraduate",
+   "colect",
    "Dental Public Health (DDDH425X)",
-   "DDS programme"
+   "Doctor of Dental Surgery, 2025/2026"
   ],
   [
-   "Co-lecturer",
+   "Postgraduate",
+   "cocoord",
+   "Health System Research (DDDH8215)",
+   "Doctor in Dental Public Health, 2025 to 2026"
+  ],
+  [
+   "Postgraduate",
+   "colect",
    "Population Oral Health (DDDH7319)",
-   "MDPH programme"
+   "Master of Dental Public Health, 2025/2026 and 2026/2027"
   ],
   [
-   "Co-lecturer",
+   "Postgraduate",
+   "colect",
    "Dental Public Health Research Project (DDDH7415)",
-   "MDPH programme"
+   "Master of Dental Public Health, 2025/2026 and 2026/2027"
   ],
   [
-   "Co-lecturer",
+   "Postgraduate",
+   "colect",
    "Selective in Dental Public Health (DDDH7512)",
-   "MDPH programme"
+   "Master of Dental Public Health, 2025/2026 and 2026/2027"
   ]
  ],
  "supervision": [
@@ -323,5 +333,6 @@ window.MORE = {
    "lands": [],
    "n": 3
   }
- ]
+ ],
+ "talkKinds": "POOOOOOPBOOOOOOO?PO?OT??OOOPOPPOOOO"
 };

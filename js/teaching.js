@@ -18,14 +18,17 @@ const L = {
   Training: [['2026', 'Fellow, Faculty of Dental Trainers (FDTFEd)', 'Royal College of Surgeons of Edinburgh'], ['2026', 'Certificate of Competency in Effective Mentoring and Supervision', 'BAKAT-UKM'], ['2026', 'Google Certified Educator Level 1', 'Google for Education'], ['2026', 'Google Gemini Academy', 'Google for Education'], ['2026', 'AI Champion', 'Ministry of Higher Education Malaysia'], ['2024 to 2025', 'Young Ambassador, VR-Haptic Thinkers Global Consortium', 'International network on digital, VR and haptic dental education']]
 };
 const K = Object.keys(L); $('t-tabs').innerHTML = K.map(k => `<button type="button" role="tab" aria-controls="t-list">${ic({ Courses: 'book', Supervision: 'users', Assessing: 'check', Training: 'award' }[k])}${k}</button>`).join('');
-/* supervision: grouped by level, with status and role shown as coloured ovals; each entry is level, status, role, years, title, programme */
-let only = '';
-const sup = () => {
-  const A = L.Supervision, n = s => A.filter(r => !s || r[1] === s).length, R = A.filter(r => !only || r[1] === only);
-  $('t-list').innerHTML = `<li class="sf" role="group" aria-label="Filter by status">${[['', 'All'], ['ongoing', 'Ongoing'], ['upcoming', 'Upcoming'], ['completed', 'Completed']].map(([v, t]) => `<button type="button" class="oval ${v}" data-s="${v}" aria-pressed="${v === only}">${t} ${n(v)}</button>`).join('')}</li>` + ['Postgraduate', 'Undergraduate'].map(g => { const x = R.filter(r => r[0] === g); return x.length ? `<li class="sg">${ic(g === 'Undergraduate' ? 'book' : 'teach')}${g}<small>${x.length}</small></li>` + x.map(r => `<li class="sv"><p class="ovals"><span class="oval ${r[1]}">${r[1][0].toUpperCase() + r[1].slice(1)}</span><span class="oval ${r[2]}">${r[2] === 'main' ? 'Main supervisor' : 'Co-supervisor'}</span></p><b>${esc(r[4])}</b><p>${esc(r[5])}, ${r[3]}</p></li>`).join('') : ''; }).join('');
+/* courses and supervision: grouped by level, with coloured ovals that also filter the list.
+   course: level, role, title, detail. supervision: level, status, role, years, title, programme */
+const ROLE = { coord: 'Coordinator', cocoord: 'Co-coordinator', colect: 'Co-lecturer', ongoing: 'Ongoing', upcoming: 'Upcoming', completed: 'Completed', main: 'Main supervisor', co: 'Co-supervisor' };
+let only = '', tab = 'Courses';
+const coded = () => {
+  const A = L[tab], c = tab === 'Courses', R = A.filter(r => !only || r[1] === only);
+  $('t-list').innerHTML = ovalBar(c ? 'Filter by role' : 'Filter by status', [['', 'All', '', A.length], ...(c ? ['coord', 'cocoord', 'colect'] : ['ongoing', 'upcoming', 'completed']).map(v => [v, ROLE[v], v, A.filter(r => r[1] === v).length])], only)
+    + (c ? ['Undergraduate', 'Postgraduate'] : ['Postgraduate', 'Undergraduate']).map(g => { const x = R.filter(r => r[0] === g); return x.length ? `<li class="sg">${ic(g === 'Undergraduate' ? 'book' : 'teach')}${g}<small>${x.length}</small></li>` + x.map(r => `<li class="sv"><p class="ovals">${oval(r[1], ROLE[r[1]])}${c ? '' : oval(r[2], ROLE[r[2]])}</p><b>${esc(c ? r[2] : r[4])}</b><p>${c ? esc(r[3]) : `${esc(r[5])}, ${r[3]}`}</p></li>`).join('') : ''; }).join('');
 };
-$('t-list').onclick = e => { const b = e.target.closest('.sf button'); if (!b) return; only = b.dataset.s; sup(); $('t-list').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); $('t-list').scrollTop = 0; };
-const show = (i, f) => { [...$('t-tabs').children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; if (f && k === i) b.focus(); }); if (K[i] === 'Supervision') { sup(); $('t-list').scrollTop = 0; return; } $('t-list').innerHTML = L[K[i]].map(r => `<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b><p>${esc(r[2])}</p></li>`).join(''); $('t-list').scrollTop = 0; };
+$('t-list').onclick = e => { const b = e.target.closest('.sf button'); if (!b) return; only = b.dataset.s; coded(); $('t-list').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); $('t-list').scrollTop = 0; };
+const show = (i, f) => { [...$('t-tabs').children].forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; if (f && k === i) b.focus(); }); if (i < 2) { only = ''; tab = K[i]; coded(); $('t-list').scrollTop = 0; return; } $('t-list').innerHTML = L[K[i]].map(r => `<li><span>${esc(r[0])}</span><b>${esc(r[1])}</b><p>${esc(r[2])}</p></li>`).join(''); $('t-list').scrollTop = 0; };
 $('t-tabs').onclick = e => { const i = [...$('t-tabs').children].indexOf(e.target.closest('button')); if (i >= 0) show(i); };
 $('t-tabs').onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) show(([...$('t-tabs').children].indexOf(document.activeElement) + d + K.length) % K.length, true); };
 show(0);

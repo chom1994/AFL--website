@@ -14,7 +14,12 @@ const base = atob(EARTH), world = []; for (let i = 0; i < base.length; i += 7) i
 const text = (s, x, y, col = '#9da3b1', al = 'left', f = '400 13px Plex, sans-serif') => { c.font = f; c.fillStyle = col; c.textAlign = al; c.fillText(s, x, y); };
 const clip = (s, w) => { c.font = '400 13px Plex, sans-serif'; if (c.measureText(s).width <= w) return s; while (s.length > 3 && c.measureText(s + '…').width > w) s = s.slice(0, -1); return s.trim() + '…'; };
 const dotted = (x1, y1, x2, y2, col, gap = 7, r = .9) => { const n = Math.hypot(x2 - x1, y2 - y1) / gap; c.fillStyle = col; for (let i = 0; i <= n; i++) c.fillRect(x1 + (x2 - x1) * i / n - r, y1 + (y2 - y1) * i / n - r, r * 2, r * 2); };
-const lit = p => (topic < 0 || p.tp.includes(topic)) && (!node || node.p.includes(p.i)) && (sel < 0 && hot < 0 || p.i === (hot >= 0 ? hot : sel));
+/* role and indexing, as coloured ovals above the list; quartiles are Web of Science */
+let kind = '';
+const quart = p => (/Q([1-4])/.exec(p.ix) || [])[1], KIND = { first: p => p.first, coauth: p => !p.first, q1: p => quart(p) === '1', q2: p => quart(p) === '2', q34: p => quart(p) > 2, wos: p => /WoS/.test(p.ix) && !quart(p), scopus: p => p.ix === 'Scopus' };
+const KN = [['first', 'First author'], ['coauth', 'Co-author'], ['q1', 'Q1'], ['q2', 'Q2'], ['q34', 'Q3 and Q4'], ['wos', 'WoS, no quartile'], ['scopus', 'Scopus']], ixk = p => ['q1', 'q2', 'q34', 'wos', 'scopus'].find(k => KIND[k](p));
+const isKind = p => !kind || KIND[kind](p);
+const lit = p => isKind(p) && (topic < 0 || p.tp.includes(topic)) && (!node || node.p.includes(p.i)) && (sel < 0 && hot < 0 || p.i === (hot >= 0 ? hot : sel));
 const small = () => W < 560;
 
 /* each view: button, sentence, layout (sets sheet positions), backdrop */
@@ -52,20 +57,21 @@ const draw = now => {
   if (!still) raf = requestAnimationFrame(draw);
 };
 const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
-const list = () => { const q = $('q').value.trim().toLowerCase(), r = P.filter(p => (topic < 0 || p.tp.includes(topic)) && (!q || (p.t + p.j + p.y + p.with.join()).toLowerCase().includes(q)));
+const list = () => { const q = $('q').value.trim().toLowerCase(), base = P.filter(p => (topic < 0 || p.tp.includes(topic)) && (!q || (p.t + p.j + p.y + p.with.join()).toLowerCase().includes(q))), r = base.filter(isKind);
   $('topics').innerHTML = CV.topics.map((t, i) => `<button type="button" aria-pressed="${i === topic}"><u style="--k:${hex(HUE[i])}"></u>${t}</button>`).join('');
-  $('count').textContent = r.length ? `${r.length} of 22. Gold marks top-quartile journals.` : 'No papers match. Try a shorter word.';
-  $('list').innerHTML = r.map(p => `<li data-i="${p.i}" class="${/Q1/.test(p.ix) ? 'q1' : ''}${p.i === sel ? ' sel' : ''}"><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><p>${esc(p.j)}, ${p.y}</p><p><span class="ix">${p.ix}</span>${p.first ? ', first author' : ''}${p.cited ? `, ${p.cited} ${p.cited > 1 ? 'citations' : 'citation'}` : ''}</p></li>`).join(''); };
+  $('count').textContent = r.length ? `${r.length} of 22 papers` : 'No papers match. Try a shorter word.';
+  $('list').innerHTML = ovalBar('Filter by role and indexing', [['', 'All', '', base.length], ...KN.map(([k, t]) => [k, t, k, base.filter(KIND[k]).length])], kind) + r.map(p => `<li data-i="${p.i}" class="${/Q1/.test(p.ix) ? 'q1' : ''}${p.i === sel ? ' sel' : ''}"><p class="ovals">${oval(p.first ? 'first' : 'coauth', p.first ? 'First author' : 'Co-author')}${oval(ixk(p), p.ix)}${p.cited ? oval('cites', `${p.cited} ${p.cited > 1 ? 'citations' : 'citation'}`) : ''}</p><a href="https://doi.org/${esc(p.doi)}" target="_blank" rel="noopener">${esc(p.t)}</a><p>${esc(p.j)}, ${p.y}</p></li>`).join(''); };
 const go = i => { view = i; born = performance.now(); sel = hot = -1; [...$('views').children].forEach((b, k) => b.setAttribute('aria-pressed', k === i)); $('v-say').textContent = V[i][1](); list(); layout(); kick(); };
 $('views').innerHTML = V.map((v, i) => `<button type="button">${ic(['layers', 'news', 'users', 'globe', 'quote'][i])}${v[0]}</button>`).join('');
 $('views').onclick = e => { const i = [...$('views').children].indexOf(e.target.closest('button')); if (i >= 0) go(i); };
 $('topics').onclick = e => { const i = [...$('topics').children].indexOf(e.target.closest('button')); if (i < 0) return; topic = topic === i ? -1 : i; sel = -1; list(); kick(); $('topics').children[i].focus(); };
+$('list').onclick = e => { const b = e.target.closest('.sf button'); if (!b) return; kind = b.dataset.s; sel = -1; list(); $('list').scrollTop = 0; $('list').querySelector('[aria-pressed=true]').focus({ preventScroll: true }); kick(); };
 $('q').oninput = () => { sel = -1; list(); };
-$('list').onpointerover = e => { const l = e.target.closest('li'); hot = l ? +l.dataset.i : -1; kick(); }; $('list').onpointerleave = () => { hot = -1; kick(); };
+$('list').onpointerover = e => { const l = e.target.closest('li[data-i]'); hot = l ? +l.dataset.i : -1; kick(); }; $('list').onpointerleave = () => { hot = -1; kick(); };
 const near = () => { let b = -1, bd = 26; for (const p of P) { const d = Math.max(Math.abs(p.x - mx) * 1.2, Math.abs(p.py - my) * .85); if (d < bd) { bd = d; b = p.i; } } return b; };
 cv.onpointermove = e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; hot = near(); node = hot < 0 && nodes.length ? nodes.reduce((a, q) => { const d = Math.hypot(q.x - mx, q.y - my); return d < 34 && (!a || d < a.d) ? { q, d } : a; }, null)?.q || null : null; cv.style.cursor = hot >= 0 || node ? 'pointer' : 'default'; kick(); };
 cv.onpointerleave = () => { mx = my = -999; hot = -1; node = null; kick(); };
-cv.onclick = e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; const i = near(); sel = i === sel ? -1 : i; if (sel >= 0) { if (topic >= 0 && !P[sel].tp.includes(topic)) topic = -1; $('q').value = ''; } list(); const l = $('list').querySelector('.sel'); if (l) $('list').scrollTo({ top: l.offsetTop - $('list').offsetTop - 60, behavior: still ? 'auto' : 'smooth' }); kick(); };
+cv.onclick = e => { const b = cv.getBoundingClientRect(); mx = e.clientX - b.left; my = e.clientY - b.top; const i = near(); sel = i === sel ? -1 : i; if (sel >= 0) { if (topic >= 0 && !P[sel].tp.includes(topic)) topic = -1; if (!isKind(P[sel])) kind = ''; $('q').value = ''; } list(); const l = $('list').querySelector('.sel'); if (l) $('list').scrollTo({ top: l.offsetTop - $('list').offsetTop - 60, behavior: still ? 'auto' : 'smooth' }); kick(); };
 const ro = new ResizeObserver(() => { const f = !W; W = cv.clientWidth; H = cv.clientHeight; if (!W) return; const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); layout(); if (f) { for (let i = 0; i < D.length; i += 4) { D[i] = Math.random() * W; D[i + 1] = Math.random() * H; } born = performance.now(); } kick(); }); ro.observe(cv);
 /* live counts, when they arrive */
 LIVE.then(d => { if (!d) return; P.forEach(p => { const n = d.works[p.doi.toLowerCase()]; if (n !== undefined) p.cited = n; }); asOf = 'checked just now'; rank(); list(); if (V[view][0] === 'Citations') { $('v-say').textContent = V[view][1](); layout(); } });
