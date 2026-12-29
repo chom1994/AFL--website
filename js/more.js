@@ -50,44 +50,108 @@ window.MORE = {
  ],
  "supervision": [
   [
-   "Doctoral, 2026 to 2029",
+   "Postgraduate",
+   "ongoing",
+   "main",
+   "2026 to 2029",
    "Geospatial Analysis of Living Arrangements, Accessibility to Care and Tooth Loss among Older Adults in Terengganu",
-   "Main supervisor. Doctor in Dental Public Health"
+   "Doctor in Dental Public Health"
   ],
   [
-   "Doctoral, 2026 to 2029",
+   "Postgraduate",
+   "ongoing",
+   "main",
+   "2026 to 2030",
+   "ResiliDent: Prebunking against Online Oral Health Misinformation",
+   "Dr. Maizatin Fitrah, dental public health"
+  ],
+  [
+   "Postgraduate",
+   "ongoing",
+   "co",
+   "2026 to 2029",
    "Development of a Training Module for the Dental Team in Smoking Cessation at the Primary Dental Clinic",
-   "Co-supervisor. Doctor in Dental Public Health"
+   "Doctor in Dental Public Health"
   ],
   [
-   "Doctoral, 2026 to 2029",
-   "Prototype Teledentistry for Children's Oral Healthcare: Development, Validation, Usability and User Acceptance",
-   "Co-supervisor. Doctor of Paediatric Dentistry"
+   "Postgraduate",
+   "ongoing",
+   "co",
+   "2026 to 2029",
+   "Development, Validation, Usability, and User Acceptance Evaluation of Prototype Teledentistry for Children's Oral Healthcare",
+   "Doctor of Paediatric Dentistry"
   ],
   [
-   "Dr Maizatin Fitrah, cohort 2026/2030",
-   "Prebunking against online oral health misinformation",
-   "Main supervisor. Postgraduate, dental public health"
+   "Postgraduate",
+   "completed",
+   "co",
+   "2025 to 2026",
+   "Mapping the Role of the Dental Team in Smoking Cessation Practices within Primary Dental Care, and a Smoking Cessation Module for the Dental Team",
+   "Master of Dental Public Health"
   ],
   [
-   "Master, completed",
-   "Mapping the Role of the Dental Team in Smoking Cessation Practices within Primary Dental Care",
-   "Co-supervisor. Master of Dental Public Health"
-  ],
-  [
-   "Master, completed",
+   "Postgraduate",
+   "completed",
+   "co",
+   "2025 to 2026",
    "Living Arrangement as a Barrier to Oral Healthcare among the Older Population: A Scoping Review",
-   "Co-supervisor. Master of Dental Public Health"
+   "Master of Dental Public Health"
   ],
   [
-   "Master, completed",
-   "Prototype Teledentistry for Children's Oral Healthcare",
-   "Co-supervisor. Master of Paediatric Dentistry"
+   "Postgraduate",
+   "completed",
+   "co",
+   "2025 to 2026",
+   "Development, Validation, Usability, and User Acceptance Evaluation of Prototype Teledentistry for Children's Oral Healthcare",
+   "Master of Paediatric Dentistry"
   ],
   [
    "Undergraduate",
-   "Six Doctor of Dental Surgery research projects in progress",
-   "Main supervisor of one and co-supervisor of five, on implant documentation, mouth self-examination videos, generative AI, metaverse cariology education, OPMDs and plain language summaries"
+   "ongoing",
+   "main",
+   "2025 to 2027",
+   "Evaluating the Effectiveness of Metaverse-Based Cariology Education among Pre-clinical Undergraduate Dental Students: A Multi-institutional Study in Malaysia",
+   "Doctor of Dental Surgery"
+  ],
+  [
+   "Undergraduate",
+   "ongoing",
+   "co",
+   "2025 to 2027",
+   "Knowledge, Attitudes, and Practice among Malaysian Dentists toward the Early Detection and Management of Oral Potentially Malignant Disorders",
+   "Doctor of Dental Surgery"
+  ],
+  [
+   "Undergraduate",
+   "ongoing",
+   "co",
+   "2025 to 2027",
+   "Effect of Plain Language Summaries versus Technical Abstracts on Correcting the Orthodontic Extraction Myth",
+   "Doctor of Dental Surgery"
+  ],
+  [
+   "Undergraduate",
+   "ongoing",
+   "co",
+   "2026 to 2028",
+   "Knowledge, Attitudes and Practices on Implant Documentation among Implant-Practising Dental Professionals in Malaysia",
+   "Doctor of Dental Surgery"
+  ],
+  [
+   "Undergraduate",
+   "ongoing",
+   "co",
+   "2026 to 2028",
+   "Quality, Fidelity, and Methodological Accuracy of Online Videos Demonstrating Mouth Self-Examination of Oral Cancer: A Comparative Study Against Gold-Standard Clinical Guidelines",
+   "Doctor of Dental Surgery"
+  ],
+  [
+   "Undergraduate",
+   "ongoing",
+   "co",
+   "2026 to 2028",
+   "Factors Influencing the Use and Acceptance of Generative AI among Dental Students: An Investigation in Two Countries Using the UTAUT2 Model",
+   "Doctor of Dental Surgery"
   ]
  ],
  "papers": [
