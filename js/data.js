@@ -106,15 +106,29 @@ window.CV = {
   ],
 
   /* name, year, kind, description, recognition, url, link text */
+  /* awards: medal (dia, gold, sil), icon, award, event */
   builds: [
-    ['KAPeL', 2026, 'Clinical e-logbook', 'The AI-enabled clinical e-logbook I designed and built for dental public health at UKM. Patient visits, AI guidance and lecturer sign-off in one place, without paper.', '', 'https://ukm-kap-e-clinical-logbook.web.app/', 'Open KAPeL'],
-    ['Dentalox Universe', 2026, 'Roblox world', 'The secret to sparkling teeth: AI-supported oral health education in a proto-metaverse.', '1st Place, SEAADE 2026 (undergraduate category)', 'https://www.roblox.com/games/78520620946467/Dentalox-Universe-The-Secret-to-Sparkling-Teeth', 'Play on Roblox'],
-    ['MetaCarioBlox', 2026, 'Roblox world', 'A virtual dental faculty where students learn cariology with AI assistance.', '', 'https://www.roblox.com/games/106091607871303/MetaCarioBlox-Dental-Faculty', 'Play on Roblox'],
-    ['Meta-OHE', 2025, 'Metaverse platform', 'Metaverse for Oral Health Education, the platform built and evaluated in my doctorate.', 'Diamond and Gold Awards, IIIDentEx 2024', 'https://mitoworld.io/world/w/2808/meta-ohe', 'Enter the world'],
-    ['Research portal', 2026, 'Prototype', 'Research proposal and submission portal for the Faculty of Dentistry, UKM.', '', 'https://fgg-urp-portal.web.app/', 'Open the portal'],
-    ['MyImplantID', 2026, 'Copyright', 'A digital dental implant passport.', 'Silver Award, IIIDentEx 2026', '', ''],
-    ['GiGi4U', 2023, 'Mobile app', 'Oral health in a mobile app.', 'Silver Award, IIIDentEx 2023', '', ''],
-    ['Tooth Crush', 2022, 'Web game', 'A web-based oral health game.', 'Gold Award, IIIDentEx 2022', '', '']
+    ['KAPeL', 2026, 'Clinical e-logbook', 'The AI-enabled clinical e-logbook I designed and built for dental public health at UKM. Patient visits, AI guidance and lecturer sign-off in one place, without paper.', [], 'https://ukm-kap-e-clinical-logbook.web.app/', 'Open KAPeL'],
+    ['Dentalox Universe', 2026, 'Roblox world', 'The secret to sparkling teeth: AI-supported oral health education in a proto-metaverse.', [
+      ['gold', 'trophy', '1st Place, Undergraduate Category', 'SEAADE, Tokyo 2026'],
+      ['gold', 'image', 'Outstanding Poster Presentation', 'IOHS, Tokyo 2026'],
+      ['gold', 'crown', 'Best Overall Oral Presentation (Junior)', 'IADR, Bangi 2026'],
+      ['gold', 'trophy', '1st Place, Oral Presentation', 'IADR, Bangi 2026'],
+      ['gold', 'trophy', '1st Place, Oral Presentation', 'Symposium, UKM 2026'],
+      ['sil', 'medal', '2nd Place, Table Clinic', 'NDSSC, UiTM 2026']], 'https://www.roblox.com/games/78520620946467/Dentalox-Universe-The-Secret-to-Sparkling-Teeth', 'Play on Roblox'],
+    ['MetaCarioBlox', 2026, 'Roblox world', 'A virtual dental faculty where students learn cariology with AI assistance.', [], 'https://www.roblox.com/games/106091607871303/MetaCarioBlox-Dental-Faculty', 'Play on Roblox'],
+    ['Meta-OHE', 2025, 'Metaverse platform', 'Metaverse for Oral Health Education, the platform built and evaluated in my doctorate.', [
+      ['dia', 'gem', 'Diamond Award', 'IIIDentEx, Melaka 2024'],
+      ['gold', 'medal', 'Gold Award, Young Category', 'IIIDentEx, Melaka 2024'],
+      ['gold', 'trophy', '1st Place, Oral Presentation', 'UKM-Niigata, 2026'],
+      ['gold', 'trophy', '1st Place, Oral Presentation', 'UiTM Symposium, 2025'],
+      ['gold', 'mic', 'Best Presenter Award', 'UiTM Symposium, 2025'],
+      ['gold', 'gavel', 'Jury Award, expert study', 'MADPHS, Klang 2025'],
+      ['sil', 'medal', '2nd Place, Oral Presentation', 'CO-CREATES, UiTM 2025']], 'https://mitoworld.io/world/w/2808/meta-ohe', 'Enter the world'],
+    ['Research portal', 2026, 'Prototype', 'Proposals and submissions for the Faculty of Dentistry, UKM.', [], 'https://fgg-urp-portal.web.app/', 'Open the portal'],
+    ['MyImplantID', 2026, 'Copyright', 'A digital dental implant passport.', [['sil', 'medal', 'Silver Award', 'IIIDentEx 2026']], '', ''],
+    ['GiGi4U', 2023, 'Mobile app', 'Oral health in a mobile app.', [['sil', 'medal', 'Silver Award', 'IIIDentEx 2023']], '', ''],
+    ['Tooth Crush', 2022, 'Web game', 'A web-based oral health game.', [['gold', 'medal', 'Gold Award', 'IIIDentEx 2022']], '', '']
   ],
 
   record: {
