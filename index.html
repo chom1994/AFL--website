@@ -14,7 +14,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#08090c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%2308090c%22/%3E%3Cpath d=%22M10.200 4.200C6.300 4.200 4 7.300 4.300 11.400c.2 3 1.700 5 2.200 8 .5 3.200.7 8.400 3.600 8.400 2.800 0 2.300-7.800 5.900-7.800s3.100 7.800 5.900 7.800c2.900 0 3.100-5.200 3.600-8.400.5-3 2-5 2.200-8 .3-4.100-2-7.200-5.900-7.200-2.400 0-3.600 1.200-5.800 1.200s-3.400-1.200-5.800-1.200z%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%221.600%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 10.500 16 14.200 22 10.500M10 10.500 11 17M16 14.200 11 17M16 14.200 21 17M22 10.500 21 17%22 fill=%22none%22 stroke=%22%23fff%22 stroke-opacity=%22.55%22 stroke-width=%221%22/%3E%3Ccircle cx=%2210%22 cy=%2210.500%22 r=%221.900%22 fill=%22%235b9dff%22/%3E%3Ccircle cx=%2222%22 cy=%2210.500%22 r=%221.900%22 fill=%22%23a78bfa%22/%3E%3Ccircle cx=%2216%22 cy=%2214.200%22 r=%222.300%22 fill=%22%23ff7a66%22/%3E%3Ccircle cx=%2211%22 cy=%2217%22 r=%221.500%22 fill=%22%23ffc24b%22/%3E%3Ccircle cx=%2221%22 cy=%2217%22 r=%221.500%22 fill=%22%23f472b6%22/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/style.css?v=e4acd471">
+<link rel="stylesheet" href="css/style.css?v=0556e0cf">
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
@@ -131,24 +131,17 @@
   </div>
   <div id="evaluation" role="tabpanel" hidden>
     <h2 tabindex="-1">Why do good health policies stall?</h2>
-    <p class="sub">I study who supports a policy, who resists it, and how the public hears about it.</p>
+    <p class="sub">1Care for 1Malaysia was the 2010 plan to reform how Malaysia pays for health care. Choose a corner of the policy triangle to see what held it back.</p>
     <div class="lab">
+      <div class="card tricard"><div class="tri"><canvas id="e-tri" aria-hidden="true"></canvas><div id="e-nodes" role="group" aria-label="Policy triangle"></div></div></div>
       <div class="card">
-        <h3>1Care for 1Malaysia</h3>
-        <p class="m">The 2010 plan to reform how Malaysia pays for health care, read through the policy triangle. Choose a corner.</p>
-        <div class="tri"><canvas id="e-tri" aria-hidden="true"></canvas><div id="e-nodes" role="group" aria-label="Policy triangle"></div></div>
-        <p id="e-say" aria-live="polite"></p>
-        <p class="m"><a href="https://doi.org/10.47836/mjmhs.21.5.29" target="_blank" rel="noopener">Read the policy analysis</a></p>
-      </div>
-      <div class="card">
-        <h3>Tobacco Generation End Game</h3>
-        <p class="m">How 441 news articles framed Malaysia’s smoke-free generation policy, 2022 to 2024. Each dot is 1% of the articles from that moment.</p>
-        <div id="e-news"></div>
-        <p class="ekey"><span style="--k:#5b9dff">Positive</span><span style="--k:#ff7a66">Negative</span><span style="--k:var(--other)">Other</span></p>
-        <p>The news stayed more positive than negative throughout, yet the provision was still removed from the bill. Good coverage alone does not carry a policy.</p>
-        <p class="m"><a href="https://doi.org/10.1177/10105395261430804" target="_blank" rel="noopener">Read the media study</a></p>
+        <div id="e-say" aria-live="polite"></div>
+        <h3>What a reform like this needs</h3>
+        <ol class="steps"><li><b data-ic="policy">Commitment</b>Political will that lasts.</li><li><b data-ic="mega">Openness</b>Clear, honest communication with the public.</li><li><b data-ic="users">Involvement</b>Stakeholders at the table from the start.</li></ol>
+        <p class="row"><a class="btn line" href="https://doi.org/10.47836/mjmhs.21.5.29" target="_blank" rel="noopener" data-ic="paper">Read the paper</a></p>
       </div>
     </div>
+    <p class="note">Based on the published policy analysis in the Malaysian Journal of Medicine and Health Sciences, 2025.</p>
   </div>
   <div id="policy" role="tabpanel" hidden>
   <h2 tabindex="-1">Where should prevention money go?</h2>
@@ -260,20 +253,20 @@
 <script src="js/icons.js?v=b9722607"></script>
 <script src="js/name.js?v=9f468810"></script>
 <script src="js/data.js?v=5722cafb"></script>
-<script src="js/more.js?v=bb37c35f"></script>
+<script src="js/more.js?v=c8aa49e2"></script>
 <script src="js/earth.js?v=39904b22"></script>
 <script src="js/field.js?v=43115e89"></script>
 <script src="js/dots.js?v=6cca292d"></script>
 <script src="js/net.js?v=91ee47be"></script>
 <script src="js/lab.js?v=f04ee681"></script>
 <script src="js/xai.js?v=ddfec541"></script>
-<script src="js/research.js?v=70b128af"></script>
-<script src="js/team.js?v=860fd8c9"></script>
+<script src="js/research.js?v=43e5e4a4"></script>
+<script src="js/team.js?v=5c124ce8"></script>
 <script src="js/teaching.js?v=00c0c096"></script>
 <script src="js/map.js?v=83f1930b"></script>
 <script src="js/live.js?v=c15ca982"></script>
 <script src="js/papers.js?v=ae6b1cb8"></script>
 <script src="js/books.js?v=5e618ddd"></script>
-<script src="js/app.js?v=d14bf451"></script>
+<script src="js/app.js?v=34da1cf1"></script>
 </body>
 </html>

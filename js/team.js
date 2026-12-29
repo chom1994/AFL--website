@@ -1,6 +1,7 @@
 /* Research teams: names under each project, full details in a panel. Each entry: name, post, department, institution, short institution. */
 {
 const UKMD = ['Faculty of Dentistry', 'Universiti Kebangsaan Malaysia', 'UKM'];
+const POP = ['Centre of Population Oral Health and Clinical Prevention Studies, Faculty of Dentistry', 'Universiti Teknologi MARA', 'UiTM'], NAWWAL = ['Dr. Nawwal Alwani Mohd Radzi', '', ...POP], BUDI = ['Assoc. Prof. Dr. Budi Aslinie Md Sabri', '', ...POP];
 const TEAM = {
   xai: ['Explainable caries risk', [
     ['Assoc. Prof. Dr. Ahmad Shuhud Irfani Bin Zakaria', '', ...UKMD], ['Dr. Siti Nuramanina Abdul Shukor', '', ...UKMD],
@@ -15,10 +16,14 @@ const TEAM = {
     ['Dr. Lim Wern Han', '', 'School of Information Technology', 'Monash University Malaysia', 'Monash']]],
   critic: ['AI patients', [
     ['Dr. David Wei Dai', 'Associate Professor in Professional Communication', 'International Centre for Intercultural Studies, UCL Institute of Education', 'University College London, United Kingdom', 'UCL'],
-    ['Dr. Anwar Farhan bin Mohamad Marzaini', '', 'Department of Curriculum and Instructional Technology, Faculty of Education', 'Universiti Malaya', 'UM']]]
+    ['Dr. Anwar Farhan bin Mohamad Marzaini', '', 'Department of Curriculum and Instructional Technology, Faculty of Education', 'Universiti Malaya', 'UM']]],
+  /* authors and departments as printed in the paper */
+  evaluation: ['1Care for 1Malaysia', [
+    ['Fadhli Rusli', '', 'Department of Periodontology and Community Oral Health, Faculty of Dentistry', 'Universiti Sains Islam Malaysia', 'USIM'], NAWWAL, BUDI,
+    ['Jonathan Filippon', '', 'Centre for Public Health and Policy, Wolfson Institute of Population Health', 'Queen Mary University of London, United Kingdom', 'QMUL']]]
 };
 const $ = id => document.getElementById(id), title = /^(Assoc\. Prof\.|Prof\.|Ts\.|Dr\.)\s*/, bare = n => { while (title.test(n)) n = n.replace(title, ''); return n; };
-const initials = n => { const w = bare(n).split(' ').filter(x => !/^(bin|binti)$/i.test(x)); return w[0][0] + (w[1] ? w[1][0] : ''); }, tone = { UKM: '#5b9dff', UM: '#ffc24b', Cardiff: '#ff7a66', Monash: '#a78bfa', UCL: '#f472b6' };
+const initials = n => { const w = bare(n).split(' ').filter(x => !/^(bin|binti)$/i.test(x)); return w[0][0] + (w[1] ? w[1][0] : ''); }, tone = { UKM: '#5b9dff', UM: '#ffc24b', Cardiff: '#ff7a66', Monash: '#a78bfa', UCL: '#f472b6', UiTM: '#a78bfa', USIM: '#5fd0f3', QMUL: '#ff7a66' };
 const face = p => `<i class="face" style="--k:${tone[p[4]]}" aria-hidden="true">${initials(p[0])}</i>`;
 for (const [id, [name, people]] of Object.entries(TEAM)) {
   const note = $(id).querySelector(':scope>.note');
