@@ -54,7 +54,7 @@ function headset(o = [], k = 1) {
 
 /* ---- small dot figures for the innovation cards ---- */
 const FIG = {
-  orbit: () => { const o = tooth([], 1.55).map(p => [p[0] * .78, p[1] * .78 - .05, p[2] * .78, ...p.slice(3)]); for (let r = 0; r < 4; r++) for (let i = 0; i < 150; i++) { const a = i / 150 * TAU, q = 1.28 + r * .07; o.push([Math.cos(a) * q, Math.sin(a) * .28, Math.sin(a) * q, ...mix([1, .76, .3], [1, .45, .4], r / 3), .9, '', -1]); } return o; },
+  orbit: () => { const o = tooth([], 1.55).map(p => [p[0] * .78, p[1] * .78 - .05, p[2] * .78, ...p.slice(3)]); for (let r = 0; r < 4; r++) for (let i = 0; i < 150; i++) { const a = i / 150 * TAU, q = 1.16 + r * .06; o.push([Math.cos(a) * q, Math.sin(a) * .28, Math.sin(a) * q, ...mix([1, .76, .3], [1, .45, .4], r / 3), .9, '', -1]); } return o; },
   voxels: () => { const o = [], C = [[.36, .62, 1], [1, .6, .3], [.65, .55, .98], [.9, .92, .97], [1, .78, .3]], n = 7, on = [[0, 0, 0], [1, 0, 0], [0, 0, 1], [1, 0, 1], [0, 1, 0], [1, 1, 1], [0, 1, 1], [0, 2, 0]]; on.forEach((q, i) => { for (let a = 0; a < n; a++) for (let b = 0; b < n; b++) for (const f of [0, n - 1]) for (const [x, y, z] of [[a, b, f], [a, f, b], [f, a, b]]) o.push([(q[0] + x / (n - 1) * .9 - .95) * .8, (q[1] + y / (n - 1) * .9 - 1.4) * .8, (q[2] + z / (n - 1) * .9 - .95) * .8, ...C[i % 5], .9, '', -1]); }); return o; },
   headset: () => headset([], 1.5),
   /* a tablet with a full dental chart; flagged teeth feed a small network above the screen */
@@ -75,11 +75,13 @@ const FIG = {
     return o;
   }
 };
+/* how much of the card's width and height each figure may fill */
+const FIT = { kapel: [.29, .4], orbit: [.33, .44], voxels: [.33, .3], headset: [.36, .55] };
 window.dotCard = (cv, kind) => {
   const c = cv.getContext('2d'); let pts, sway = kind === 'headset' || kind === 'kapel', yaw = kind === 'voxels' ? .7 : kind === 'kapel' ? -.55 : -.5, tx = 0, ty = 0, ax = 0, ay = 0, W = 0, H = 0, raf = 0, last = 0;
   const draw = now => {
     raf = 0; if (!W) return; pts ||= FIG[kind](); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!still) yaw += dt * (sway ? 0 : .22);
-    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (sway && !still ? Math.sin(now * .0005) * .35 : 0), X = (kind === 'kapel' ? .55 : .28) + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), R = Math.min(W * (kind === 'kapel' ? .26 : .3), H * (kind === 'orbit' ? .46 : kind === 'voxels' ? .31 : kind === 'kapel' ? .37 : .52));
+    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (sway && !still ? Math.sin(now * .0005) * .35 : 0), X = (kind === 'kapel' ? .55 : .28) + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), [fw, fh] = FIT[kind], R = Math.min(W * fw, H * fh);
     c.clearRect(0, 0, W, H);
     for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w * Math.max(1, Math.min(1.5, R / 105)); c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); if (p.l !== light) { const q = 255 * deep(p[3], p[4], p[5]); p.f = `rgb(${p[3] * q | 0},${p[4] * q | 0},${p[5] * q | 0})`; p.l = light; } c.fillStyle = p.f; c.fillRect(W / 2 + x * w * R - s / 2, H * .52 - y * w * R - s / 2, s, s); }
     if (!still && seen) raf = requestAnimationFrame(draw);
