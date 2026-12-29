@@ -35,6 +35,8 @@ window.CV = {
     [2022, 'Identifying barriers to digitalisation in oral health promotion and dental education', '33rd Annual Scientific Conference of SEAADE', 'Siem Reap, Cambodia'],
     [2023, 'A qualitative exploration of perceived barriers to digital oral health promotion', "13th UiTM Dental Students' Scientific Symposium", 'Selangor, Malaysia', '3rd Place'],
     [2023, 'Exploring barriers to the implementation of digital technology in oral health promotion among dental public health specialists', '15th AGM and Scientific Conference of MADPHS', 'Selangor, Malaysia'],
+    [2023, 'SMILE 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition 2023', 'Kuala Lumpur, Malaysia', '2nd Place'],
+    [2023, 'SMILE 3.0 Community Project and Engagement: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition 2023', 'Kuala Lumpur, Malaysia', '1st Place'],
     [2024, 'Navigating digital paradigms for innovative oral health education using metaverse: a pilot study of Meta-OHE', '9th International XR Metaverse Conference 2024', 'Busan, South Korea'],
     [2024, "Let's stroll and learn: immersive experience in oral health education", '1st UiTM Dental Postgraduate Scientific Symposium', 'UiTM, Sungai Buloh, Selangor, Malaysia'],
     [2024, 'Impact evaluation of the Student Community Engagement Competition: a multi-national dental competition in Asia', '16th International Conference of the Asian Academy of Preventive Dentistry', 'Ho Chi Minh City, Vietnam'],
@@ -67,13 +69,11 @@ window.CV = {
     [2026, 'Dentalox Universe: development and evaluation of AI-supported metaverse for community engagement', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', '1st Place (Undergraduate Category)']
   ],
 
-  /* Innovation exhibitions and community competitions (not part of the 35 presentations): year, entry, event, place, award, and O if it was an oral presentation */
+  /* Innovation exhibitions (not part of the 37 presentations): year, entry, event, place, award */
   exhibits: [
     [2020, 'Mouth Self Examination (MSE) Mirror', '2nd International Invention and Innovation in Dentistry Exhibition (IIIDentEx)', '', 'Silver Award'],
     [2021, 'Smoking Cessation Intervention for Dental Students (SCIDS) Workshop', '3rd IIIDentEx', '', 'Gold Award'],
     [2022, 'Tooth Crush web-based game', '4th IIIDentEx', 'Penang, Malaysia', 'Gold Award'],
-    [2023, 'SMILE 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition 2023', 'Kuala Lumpur, Malaysia', '2nd Place', 'O'],
-    [2023, 'SMILE 3.0 Community Project and Engagement: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition 2023', 'Kuala Lumpur, Malaysia', '1st Place', 'O'],
     [2023, 'GiGi4U mobile app', '5th IIIDentEx', 'Selangor, Malaysia', 'Silver Award'],
     [2024, 'Meta-OHE: Metaverse for Oral Health Education', '6th IIIDentEx', 'Melaka, Malaysia', 'Diamond Award and Gold Award'],
     [2026, 'MyImplantID: Digital Dental Implant Passport', '7th IIIDentEx', 'Putrajaya, Malaysia', 'Silver Award']
