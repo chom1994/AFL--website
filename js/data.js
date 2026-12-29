@@ -67,13 +67,13 @@ window.CV = {
     [2026, 'Dentalox Universe: development and evaluation of AI-supported metaverse for community engagement', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', '1st Place (Undergraduate Category)']
   ],
 
-  /* Innovation exhibitions and community competitions (not part of the 35 presentations): year, entry, event, place, award */
+  /* Innovation exhibitions and community competitions (not part of the 35 presentations): year, entry, event, place, award, and O if it was an oral presentation */
   exhibits: [
     [2020, 'Mouth Self Examination (MSE) Mirror', '2nd International Invention and Innovation in Dentistry Exhibition (IIIDentEx)', '', 'Silver Award'],
     [2021, 'Smoking Cessation Intervention for Dental Students (SCIDS) Workshop', '3rd IIIDentEx', '', 'Gold Award'],
     [2022, 'Tooth Crush web-based game', '4th IIIDentEx', 'Penang, Malaysia', 'Gold Award'],
-    [2023, 'Smile 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition', 'Kuala Lumpur, Malaysia', '2nd Place'],
-    [2023, 'Oral health inclusivity, every smile counts: Orang Asli outreach in Kluang, Johor', 'MIDEC-MADPHS Community Engagement Competition', 'Kuala Lumpur, Malaysia', '1st Place'],
+    [2023, 'SMILE 3.0 Webinar Series: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition 2023', 'Kuala Lumpur, Malaysia', '2nd Place', 'O'],
+    [2023, 'SMILE 3.0 Community Project and Engagement: bridging the gap for oral health inclusivity', 'MIDEC-MADPHS Community Engagement Competition 2023', 'Kuala Lumpur, Malaysia', '1st Place', 'O'],
     [2023, 'GiGi4U mobile app', '5th IIIDentEx', 'Selangor, Malaysia', 'Silver Award'],
     [2024, 'Meta-OHE: Metaverse for Oral Health Education', '6th IIIDentEx', 'Melaka, Malaysia', 'Diamond Award and Gold Award'],
     [2026, 'MyImplantID: Digital Dental Implant Passport', '7th IIIDentEx', 'Putrajaya, Malaysia', 'Silver Award']
@@ -154,8 +154,8 @@ window.CV = {
       ['Oct 2024', 'Diamond Award and Gold Award (Young Category)', 'Meta-OHE. IIIDentEx 2024'],
       ['Oct 2024', '1st Place, Jawi Calligraphy Competition', 'Pertandingan Seni Khat Jawi UiTM 2.0'],
       ['Mar 2024', '2nd Place, Islamic Arts Competition', 'Festival Sentuhan Kasih Ramadan, UiTM'],
-      ['2023', '1st Place, Community Engagement Competition', 'Orang Asli community outreach, Kluang, Johor. MIDEC-MADPHS 2023'],
-      ['2023', '2nd Place, Community Engagement Competition', 'Smile 3.0 Webinar Series. MIDEC-MADPHS 2023'],
+      ['2023', '1st Place, Community Engagement Competition', 'SMILE 3.0 Community Project and Engagement (Orang Asli outreach, Kluang, Johor). MIDEC-MADPHS 2023'],
+      ['2023', '2nd Place, Community Engagement Competition', 'SMILE 3.0 Webinar Series. MIDEC-MADPHS 2023'],
       ['2023', 'Silver Award', 'GiGi4U mobile app. IIIDentEx 2023'],
       ['2023', '3rd Place', "13th UiTM Dental Students' Scientific Symposium"],
       ['2022', 'Gold Award', 'Tooth Crush web-based game. IIIDentEx 2022'],

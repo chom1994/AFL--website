@@ -3,7 +3,7 @@
 const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* name, test on the talk's place, lon, lat, label offset */
 const HUB = [['Kuala Lumpur and Selangor', /Kuala Lumpur|Selangor|UiTM|Klang/, 101.7, 3.1, -1, 8], ['Pahang', /Pahang/, 103.3, 3.9, 1, -6], ['Siem Reap', /Siem Reap/, 103.9, 13.4, -1, -8], ['Ho Chi Minh City', /Ho Chi Minh/, 106.7, 10.8, 1, 2], ['Bali', /Bali/, 115.2, -8.4, 1, 0], ['Taiwan', /^Taiwan/, 121.3, 24.6, 1, 4], ['Busan', /Busan/, 129, 35.2, -1, 0], ['Osaka', /Osaka/, 135.5, 34.7, 0, 22], ['Tokyo', /Tokyo/, 139.7, 35.7, 1, 0], ['Niigata', /Niigata/, 139, 37.9, 0, -22], ['London', /London/, -.1, 51.5, 1, 0], ['Putrajaya', /Putrajaya/, 101.7, 2.7, 1, 0], ['Melaka', /Melaka/, 102.2, 2.2, 1, 20], ['Penang', /Penang/, 100.3, 5.4, -1, -14]];
-const T = [...CV.talks.map((t, i) => [t, 0, MORE.talkKinds[i]]), ...CV.exhibits.map(t => [t, 1, 'X'])].map(([t, x, k], i) => ({ i, y: t[0], t: t[1], e: t[2], p: t[3], a: t[4], x, k, h: HUB.findIndex(h => h[1].test(t[3] || '')) })).reverse().sort((a, b) => b.y - a.y);
+const T = [...CV.talks.map((t, i) => [t, 0, MORE.talkKinds[i]]), ...CV.exhibits.map(t => [t, 1, 'X' + (t[5] || '')])].map(([t, x, k], i) => ({ i, y: t[0], t: t[1], e: t[2], p: t[3], a: t[4], x, k, h: HUB.findIndex(h => h[1].test(t[3] || '')) })).reverse().sort((a, b) => b.y - a.y);
 /* 0 all talks, 1 award winners of both kinds, 3 exhibitions, or a year of talks */
 const fits = t => year === 3 ? t.x : year === 1 ? t.a : !t.x && (!year || t.y === year);
 const hue = ['#5b9dff', '#a78bfa', '#ff7a66', '#ffc24b', '#f472b6'], cv = $('map'), c = cv.getContext('2d');
@@ -11,7 +11,7 @@ let year = 0, hub = -1, hot = -1, W = 0, H = 0, S = 1, X0 = 0, Y0 = 0, mx = -999
 const G = LANDGRID, bits = atob(G.bits), land = []; for (let r = 0; r < G.rows; r++) for (let k = 0; k < G.cols; k++) { const n = r * G.cols + k; if (bits.charCodeAt(n >> 3) >> (7 - n % 8) & 1) land.push([G.lon + k * G.step, G.lat - r * G.step]); }
 const px = (lon, lat) => [X0 + (lon - G.lon) * S, Y0 + (G.lat - lat) * S * 1.12];
 /* oral, poster and the rest, as coloured ovals above the list */
-let kind = ''; const KIND = { oral: t => 'OB'.includes(t.k), poster: t => 'PB'.includes(t.k), clinic: t => t.k === 'T', exhib: t => t.k === 'X' }, KN = [['oral', 'Oral'], ['poster', 'Poster'], ['clinic', 'Table clinic'], ['exhib', 'Exhibition or competition']], isKind = t => !kind || KIND[kind](t);
+let kind = ''; const KIND = { oral: t => /[OB]/.test(t.k), poster: t => /[PB]/.test(t.k), clinic: t => /T/.test(t.k), exhib: t => /X/.test(t.k) }, KN = [['oral', 'Oral'], ['poster', 'Poster'], ['clinic', 'Table clinic'], ['exhib', 'Exhibition or competition']], isKind = t => !kind || KIND[kind](t);
 const list = () => T.filter(t => fits(t) && isKind(t) && (hub < 0 || t.h === hub));
 const base = () => T.filter(t => fits(t) && isKind(t));
 
