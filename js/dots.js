@@ -75,15 +75,20 @@ const FIG = {
     return o;
   }
 };
-/* how much of the card's width and height each figure may fill */
-const FIT = { kapel: [.29, .4], orbit: [.33, .44], voxels: [.33, .3], headset: [.36, .55] };
+/* Each figure's outline over every angle it can reach (idle turn, sway and cursor), so the drawing always fits its card. */
+const TILT = { kapel: .4 }, START = { voxels: .7, kapel: -.42, headset: -.4 }, YAWC = .7, PITC = .36, SWAY = .28, fits = {};
+const fit = (kind, pts) => fits[kind] ||= (() => {
+  const sway = kind === 'headset' || kind === 'kapel', y0 = sway ? START[kind] : 0, dy = sway ? SWAY + YAWC / 2 : Math.PI, t0 = TILT[kind] || .28; let xm = 0, lo = 9, hi = -9;
+  for (let a = 0; a <= 16; a++) for (const X of [t0 - PITC / 2, t0, t0 + PITC / 2]) { const Y = y0 - dy + a / 16 * 2 * dy, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X); for (let i = 0; i < pts.length; i += 5) { const p = pts[i], z0 = cy * p[2] - sy * p[0], w = 4.4 / (4.4 - sx * p[1] - cx * z0), x = Math.abs(cy * p[0] + sy * p[2]) * w, y = (cx * p[1] - sx * z0) * w; if (x > xm) xm = x; if (y < lo) lo = y; if (y > hi) hi = y; } }
+  return { x: xm, h: hi - lo, mid: (hi + lo) / 2 };
+})();
 window.dotCard = (cv, kind) => {
-  const c = cv.getContext('2d'); let pts, sway = kind === 'headset' || kind === 'kapel', yaw = kind === 'voxels' ? .7 : kind === 'kapel' ? -.55 : -.5, tx = 0, ty = 0, ax = 0, ay = 0, W = 0, H = 0, raf = 0, last = 0;
+  const c = cv.getContext('2d'); let pts, sway = kind === 'headset' || kind === 'kapel', yaw = START[kind] ?? -.5, tx = 0, ty = 0, ax = 0, ay = 0, W = 0, H = 0, raf = 0, last = 0;
   const draw = now => {
     raf = 0; if (!W) return; pts ||= FIG[kind](); const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; if (!still) yaw += dt * (sway ? 0 : .22);
-    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * 1.1 + (sway && !still ? Math.sin(now * .0005) * .35 : 0), X = (kind === 'kapel' ? .55 : .28) + ay * .6, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), [fw, fh] = FIT[kind], R = Math.min(W * fw, H * fh);
+    ax += (tx - ax) * .1; ay += (ty - ay) * .1; const Y = yaw + ax * YAWC + (sway && !still ? Math.sin(now * .0005) * SWAY : 0), X = (TILT[kind] || .28) + ay * PITC, cy = Math.cos(Y), sy = Math.sin(Y), cx = Math.cos(X), sx = Math.sin(X), B = fit(kind, pts), R = Math.min(W * .47 / B.x, H * .94 / B.h);
     c.clearRect(0, 0, W, H);
-    for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w * Math.max(1, Math.min(1.5, R / 105)); c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); if (p.l !== light) { const q = 255 * deep(p[3], p[4], p[5]); p.f = `rgb(${p[3] * q | 0},${p[4] * q | 0},${p[5] * q | 0})`; p.l = light; } c.fillStyle = p.f; c.fillRect(W / 2 + x * w * R - s / 2, H * .52 - y * w * R - s / 2, s, s); }
+    for (const p of pts) { const x = cy * p[0] + sy * p[2], z0 = cy * p[2] - sy * p[0], y = cx * p[1] - sx * z0, z = sx * p[1] + cx * z0, w = 4.4 / (4.4 - z), s = p[6] * 1.7 * w * Math.max(1, Math.min(1.5, R / 105)); c.globalAlpha = Math.max(.1, Math.min(1, .5 + z * .55)); if (p.l !== light) { const q = 255 * deep(p[3], p[4], p[5]); p.f = `rgb(${p[3] * q | 0},${p[4] * q | 0},${p[5] * q | 0})`; p.l = light; } c.fillStyle = p.f; c.fillRect(W / 2 + x * w * R - s / 2, H / 2 + (B.mid - y * w) * R - s / 2, s, s); }
     if (!still && seen) raf = requestAnimationFrame(draw);
   };
   let seen = false; const kick = () => { if (!raf) raf = requestAnimationFrame(draw); };
