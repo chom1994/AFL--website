@@ -7,7 +7,7 @@ const keys = Object.keys(CV.record);
 const views = [...document.querySelectorAll('main>section')], nameOf = v => v.dataset.name;
 let at = -1;
 const go = first => {
-  const old = { lab: 'research', talks: 'presentations', build: 'cv' }, name = location.hash.slice(1), spot = name && document.getElementById(old[name] || name), i = Math.max(0, views.indexOf(spot && spot.closest('main>section')));
+  const old = { builds: 'innovations', lab: 'research', talks: 'presentations', build: 'cv' }, name = location.hash.slice(1), spot = name && document.getElementById(old[name] || name), i = Math.max(0, views.indexOf(spot && spot.closest('main>section')));
   const land = () => { if (spot && spot !== views[i]) { window.showResearch?.(spot.id); scrollTo(0, 0); } };
   if (i === at) { land(); return; } at = i;
   views.forEach((v, k) => { v.hidden = k !== i; });

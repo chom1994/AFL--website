@@ -5,10 +5,10 @@ const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"
 const T = [
   ['Dental Public Health, as coordinator', 'KAPeL, the clinical e-logbook students use at the chair', 'Explainable AI for caries risk', '#xai', 'Try the idea', '#5b9dff'],
   ['Chairside oral health education', 'Role-play with AI patients', 'CritIC: do students question the AI?', '#critic', 'Try a conversation', '#a78bfa'],
-  ['Cariology for pre-clinical students', 'MetaCarioBlox, a virtual dental faculty', 'A multi-institutional study in Malaysia', '#builds', 'See the platform', '#ff7a66'],
+  ['Cariology for pre-clinical students', 'MetaCarioBlox, a virtual dental faculty', 'A multi-institutional study in Malaysia', '#innovations', 'See the platform', '#ff7a66'],
   ['Community engagement', 'The SEAADE student competition, as secretariat since 2022', 'Its impact on learning, and a book of student projects from across Asia', '#books', 'Open the book', '#ffc24b'],
   ['Smoking cessation skills', 'A hands-on workshop, Gold Award 2021', 'The role of the dental team in helping patients quit', '#papers', 'Read the papers', '#f472b6'],
-  ['Undergraduate Research Project, as coordinator', 'An online portal for proposals and submissions', 'How students across the faculty learn to do research', '#builds', 'See the portal', '#5fd0f3']
+  ['Undergraduate Research Project, as coordinator', 'An online portal for proposals and submissions', 'How students across the faculty learn to do research', '#innovations', 'See the portal', '#5fd0f3']
 ];
 $('threads').innerHTML = T.map(t => `<a class="thread" href="${t[3]}" style="--k:${t[5]}"><span>${esc(t[0])}</span><i></i><span>${esc(t[1])}</span><i></i><span>${esc(t[2])}</span><em>${t[4]}</em></a>`).join('');
 const L = {
