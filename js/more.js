@@ -52,12 +52,12 @@ window.MORE = {
   [
    "Doctoral, 2026 to 2029",
    "Geospatial Analysis of Living Arrangements, Accessibility to Care and Tooth Loss among Older Adults in Terengganu",
-   "Main supervisor. Doctor of Dental Public Health"
+   "Main supervisor. Doctor in Dental Public Health"
   ],
   [
    "Doctoral, 2026 to 2029",
    "Development of a Training Module for the Dental Team in Smoking Cessation at the Primary Dental Clinic",
-   "Co-supervisor. Doctor of Dental Public Health"
+   "Co-supervisor. Doctor in Dental Public Health"
   ],
   [
    "Doctoral, 2026 to 2029",

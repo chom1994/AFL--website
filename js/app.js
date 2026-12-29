@@ -19,7 +19,7 @@ const go = first => {
 };
 addEventListener('hashchange', () => go()); go(true);
 addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || $('ask').open || $('reader').open || e.target.closest('input,select,textarea,[role=tablist],[tabindex="0"],#stand')) return;
+  if (e.ctrlKey || e.metaKey || e.altKey || $('ask').open || $('reader').open || $('team').open || e.target.closest('input,select,textarea,[role=tablist],[tabindex="0"],#stand')) return;
   const n = views[at + ({ ArrowRight: 1, ArrowLeft: -1 }[e.key] || 0)]; if (n && n !== views[at]) location.hash = n.id;
 });
 
@@ -76,7 +76,7 @@ $('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[
 document.querySelectorAll('[data-shape]').forEach(c => dotCard(c, c.dataset.shape));
 
 /* ---- CV downloads ---- */
-const CVV = '20261229'; /* change this date whenever the PDFs in cv/ change */
+const CVV = '20261229b'; /* change this date whenever the PDFs in cv/ change */
 $('cvs').innerHTML = [['detailed', 'Detailed CV', '14 pages', 'The complete record: qualifications, appointments, grants, publications, presentations, innovation, teaching, supervision and service.', 3, `cv/Dr-Amirul-Faiz-CV-detailed.pdf?v=${CVV}`], ['brief', 'Brief CV', '2 pages', 'The essentials for a speaker introduction, a grant file or a quick read.', 2, `cv/Dr-Amirul-Faiz-CV-brief.pdf?v=${CVV}`]]
   .map(c => `<article class="card cvc"><a class="fan" href="${c[5]}" target="_blank" rel="noopener" aria-label="Open the ${c[1].toLowerCase()}">${Array.from({ length: c[4] }, (_, i) => `<img src="cv/${c[0]}-${c[4] - i}.webp?v=${CVV}" alt="" style="--i:${c[4] - 1 - i}" loading="lazy">`).join('')}</a><div><h3>${c[1]}</h3><p class="m">${ic('paper')}${c[2]}, PDF</p><p>${c[3]}</p><p class="row"><a class="btn" href="${c[5]}" download>${ic('download')}Download</a><a class="btn line" href="${c[5]}" target="_blank" rel="noopener">${ic('eye')}Open</a></p></div></article>`).join('');
 
@@ -92,10 +92,10 @@ const docs = [
   ...CV.exhibits.map(p => ({ k: 'exhibition competition iiidentex innovation award medal', t: p[1], s: `Exhibition, ${p[2]}, ${p[0]}. ${p[4]}`, u: '#presentations' })),
   ...CV.talks.map(p => ({ k: 'talk presentation conference speaker', t: p[1], s: `Presentation, ${p[2]}, ${p[0]}${p[4] ? '. ' + p[4] : ''}` })),
   ...BOOKS.map(b => ({ k: 'book textbook guide editor writing', t: b.t, s: `${b.s}. ${b.role}. ${b.state}`, u: '#books' })),
-  { k: 'research project current prebunking misinformation student', t: 'ResiliDent: prebunking against online oral health misinformation', s: 'Current research with Dr Maizatin Fitrah, cohort 2026/2030', u: '#prebunk' },
-  { k: 'research project current ai chatbot patient critical interactional competence critic', t: 'AI patients and Critical Interactional Competence in oral health education', s: 'Current research', u: '#critic' },
+  { k: 'research project current prebunking misinformation student', t: 'ResiliDent: prebunking against online oral health misinformation', s: 'Research with Dr. Maizatin Fitrah, Assoc. Prof. Dr. Tanti Irawati Rosli, Dr. Hooi Min Lim and Dr. Lim Wern Han', u: '#prebunk' },
+  { k: 'research project current ai chatbot patient critical interactional competence critic', t: 'AI patients and Critical Interactional Competence in oral health education', s: 'Research with Dr. David Wei Dai and Dr. Anwar Farhan bin Mohamad Marzaini', u: '#critic' },
   { k: 'research project policy evaluation analysis health reform 1care tobacco generation end game', t: 'Policy evaluation: 1Care for 1Malaysia and the Tobacco Generation End Game', s: 'Research', u: '#evaluation' },
-  { k: 'research project current xai explainable ai caries risk kapel', t: 'Explainable AI for caries risk', s: 'Current research', u: '#xai' },
+  { k: 'research project current xai explainable ai caries risk kapel', t: 'Explainable AI for caries risk', s: 'Research with colleagues at UKM, Cardiff University and Universiti Malaya', u: '#xai' },
   ...CV.builds.map(b => ({ k: 'innovation app game world platform built build product', t: b[0] + ': ' + b[3], s: `${b[2]}, ${b[1]}${b[4] ? '. ' + b[4] : ''}`, u: b[5] })),
   ...keys.flatMap(k => CV.record[k].map(r => ({ k: { Career: 'career education degree job work study qualification', Awards: 'award prize honour win won', Research: 'grant project funding research', Leadership: 'leadership role position member', Teaching: 'teach teaching course supervise supervision student' }[k], t: r[1], s: `${r[2]}, ${r[0]}` })))
 ];

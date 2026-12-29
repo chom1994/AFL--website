@@ -191,7 +191,7 @@ window.CV = {
       ['Coordinator', 'Oral Health', 'DDS, from 2026/2027'],
       ['Coordinator', 'Dental Public Health', 'DDS, from 2026/2027'],
       ['Co-coordinator', 'Comprehensive Dental Care', 'DDS, from 2026/2027'],
-      ['Co-coordinator', 'Health System Research', 'Doctor of Dental Public Health, 2025 to 2026'],
+      ['Co-coordinator', 'Health System Research', 'Doctor in Dental Public Health, 2025 to 2026'],
       ['Co-lecturer', 'Population Oral Health, Dental Public Health Research Project, and Selective in Dental Public Health', 'Master of Dental Public Health'],
       ['Supervision', 'Three doctoral candidates in progress, three master’s students graduated and one in progress', 'Plus six undergraduate projects']
     ]
