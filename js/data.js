@@ -50,13 +50,15 @@ window.CV = {
     [2025, 'Impact of VR and haptic simulators in dental education and training: an umbrella review', '36th Annual Scientific Conference of SEAADE', 'Taiwan', 'Best Presentation Award'],
     [2026, 'Community-based oral health promotion programme in a peri-urban Malaysian setting', "18th National Dental Students' Scientific Conference 2026", 'Sungai Buloh, Selangor, Malaysia', '1st Place'],
     [2026, 'Oral health education module development using TikTok among youth', 'Research, Innovation and Entrepreneurship International Symposium 2026', 'UKM, Kuala Lumpur, Malaysia'],
-    [2026, 'Dentalox Universe: the secret to sparkling teeth', "Research, Innovation and Entrepreneurship International Symposium, and 18th National Dental Students' Scientific Conference 2026", 'Kuala Lumpur and Sungai Buloh, Selangor, Malaysia', '1st Place at the Symposium, UKM, and 2nd Place (Table Clinic Competition) at the Student Conference, UiTM'],
+    [2026, 'Dentalox Universe: the secret to sparkling teeth', "Research, Innovation and Entrepreneurship International Symposium, and 18th National Dental Students' Scientific Conference 2026", 'Kuala Lumpur and Sungai Buloh, Selangor, Malaysia', '1st Place (Symposium, UKM)'],
+    [2026, 'Dentalox Universe: the secret to sparkling teeth (table clinic)', "18th National Dental Students' Scientific Conference (NDSSC) 2026", 'UiTM, Sungai Buloh, Selangor, Malaysia', '2nd Place (Table Clinic Competition)'],
     [2026, 'Smoking cessation practices in primary dental care: understanding the role of the dental team', 'Konvensyen Kesihatan Oral Tanpa Asap Rokok (KOTAK) 2026', 'Kuantan, Pahang, Malaysia'],
     [2026, 'Tobacco dependence treatment in primary dental care: a scoping review of workforce roles, practices, and barriers', '17th AGM and Scientific Conference 2026 (MADPHS)', 'Kuala Lumpur, Malaysia'],
     [2026, 'The effectiveness of a metaverse-based oral health education (Meta-OHE) among Malaysian adolescents', 'UKM-Niigata International Collaborative Symposium 2026', 'Kuala Lumpur, Malaysia', '1st Place'],
     [2026, 'Co-producing oral health promotion in a peri-urban Malaysian community using community-participatory action research', '33rd SCATE-MADPHS Scientific Convention and Trade Exhibition 2026', 'Kuala Lumpur, Malaysia', '3rd Place'],
     [2026, 'Dentalox Universe: the secret to sparkling teeth', 'International Association for Dental Research (IADR), Malaysian Section, 18 July 2026', 'Bangi, Selangor, Malaysia', 'Best Overall Oral Presentation (Junior) and 1st Place'],
     [2026, 'Dentalox Universe: development, validation, and evaluation of immersive AI-supported proto-metaverse oral health education', 'International Oral Health Symposium (IOHS) 2026', 'Tokyo, Japan', 'Outstanding Poster Presentation'],
+    [2026, "Turning the Tide: a 'Phygital' oral health ecosystem in Kampung Bagan Nakhoda Omar (supervisor, UKM team)", 'SEAADE-Aidite Student Community Engagement Competition (SCEC) 2026, 37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', 'Finalist'],
     [2026, 'Linking preventive dentistry education to policy: selected countries in Asia', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan'],
     [2026, 'KAPeL: translational AI-enabled e-logbook for undergraduate dental public health education', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan'],
     [2026, 'Knowledge-confidence dynamic: a pre-workshop assessment of students in smoking cessation', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan'],
@@ -65,7 +67,7 @@ window.CV = {
     [2026, 'Dentalox Universe: development and evaluation of AI-supported metaverse for community engagement', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', '1st Place (Undergraduate Category)']
   ],
 
-  /* Innovation exhibitions and community competitions (not part of the 33 presentations): year, entry, event, place, award */
+  /* Innovation exhibitions and community competitions (not part of the 35 presentations): year, entry, event, place, award */
   exhibits: [
     [2020, 'Mouth Self Examination (MSE) Mirror', '2nd International Invention and Innovation in Dentistry Exhibition (IIIDentEx)', '', 'Silver Award'],
     [2021, 'Smoking Cessation Intervention for Dental Students (SCIDS) Workshop', '3rd IIIDentEx', '', 'Gold Award'],
@@ -74,8 +76,7 @@ window.CV = {
     [2023, 'Oral health inclusivity, every smile counts: Orang Asli outreach in Kluang, Johor', 'MIDEC-MADPHS Community Engagement Competition', '', '1st Place'],
     [2023, 'GiGi4U mobile app', '5th IIIDentEx', '', 'Silver Award'],
     [2024, 'Meta-OHE: Metaverse for Oral Health Education', '6th IIIDentEx', '', 'Diamond Award and Gold Award'],
-    [2026, 'MyImplantID: Digital Dental Implant Passport', '7th IIIDentEx', 'Putrajaya, Malaysia', 'Silver Award'],
-    [2026, "Turning the Tide: a 'Phygital' oral health ecosystem in Kampung Bagan Nakhoda Omar (supervisor, UKM team)", 'SEAADE-Aidite Student Community Engagement Competition (SCEC) 2026, 37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', 'Finalist']
+    [2026, 'MyImplantID: Digital Dental Implant Passport', '7th IIIDentEx', 'Putrajaya, Malaysia', 'Silver Award']
   ],
 
   topics: ['AI', 'Immersive tech', 'Digital health', 'Policy and equity', 'Community and clinical'],
@@ -139,7 +140,9 @@ window.CV = {
       ['Jul 2026', '1st Place, Oral Presentation', 'IADR Malaysian Section'],
       ['Jul 2026', "Royal Chancellor's Excellent Doctorate Award", 'Anugerah Kedoktoran Cemerlang Tuanku Canselor, UiTM'],
       ['May 2026', 'Silver Award, Professional Category', 'MyImplantID. IIIDentEx 2026'],
-      ['May 2026', '2nd Place, Table Clinic Competition', "National Dental Students' Scientific Conference 2026"],
+      ['May 2026', '1st Place, Oral Presentation, as supervisor and co-author', "Community-based oral health promotion programme. 18th National Dental Students' Scientific Conference 2026, UiTM"],
+      ['May 2026', '1st Place, Oral Presentation, as supervisor and co-author', 'Dentalox Universe. Research, Innovation and Entrepreneurship International Symposium 2026, UKM'],
+      ['May 2026', '2nd Place, Table Clinic Competition', "Dentalox Universe. 18th National Dental Students' Scientific Conference 2026, UiTM"],
       ['Feb 2026', 'Excellent Research Award', 'Anugerah Penyelidikan Cemerlang, UiTM'],
       ['Feb 2026', 'PhD Graduate on Time Award', 'Universiti Teknologi MARA'],
       ['Feb 2026', '1st Place, Oral Presentation', 'UKM-Niigata International Collaborative Symposium 2026'],

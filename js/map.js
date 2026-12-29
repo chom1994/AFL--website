@@ -32,7 +32,7 @@ const show = () => {
   $('years').innerHTML = [[0, 'All'], [2022, 2022], [2023, 2023], [2024, 2024], [2025, 2025], [2026, 2026], [3, 'Exhibitions'], [1, 'Award winners']].map(([v, t]) => `<button type="button" data-y="${v}" aria-pressed="${v === year}">${v === 3 ? ic('medal') : v === 1 ? ic('trophy') : ''}${t}</button>`).join('');
   $('hubs').innerHTML = HUB.map((h, i) => { const n = B.filter(t => t.h === i).length; return `<button type="button" data-h="${i}" aria-pressed="${hub === i}"${n ? '' : ' hidden'} class="${hub >= 0 && hub !== i ? 'off' : ''}">${h[0]}<small>${n}</small></button>`; }).join('');
   const ex = r.filter(t => t.x).length, pr = r.length - ex, say = [pr && `${pr} ${pr === 1 ? 'presentation' : 'presentations'}`, ex && `${ex} exhibition or competition ${ex === 1 ? 'entry' : 'entries'}`].filter(Boolean).join(' and ');
-  $('talk-n').textContent = year === 3 && hub < 0 ? `${ex} entries: 1 Diamond, 3 Gold, 3 Silver, a 1st Place, a 2nd Place and a Finalist` : `${say}${hub >= 0 ? ' in ' + HUB[hub][0] : ''}`;
+  $('talk-n').textContent = year === 3 && hub < 0 ? `${ex} entries: 1 Diamond, 3 Gold, 3 Silver, a 1st Place and a 2nd Place` : `${say}${hub >= 0 ? ' in ' + HUB[hub][0] : ''}`;
   $('talk-list').innerHTML = r.map(t => `<li data-h="${t.h}"><span>${t.y}</span><div>${esc(t.t)}<p>${esc(t.e)}</p>${t.p ? `<p>${ic('pin')}${esc(t.p)}</p>` : ''}${t.a ? `<p class="aw${/Diamond/.test(t.a) ? ' dia' : /^(Silver|2nd|Finalist)/.test(t.a) ? ' sil' : ''}">${esc(t.a)}</p>` : ''}</div></li>`).join('');
   $('talk-list').scrollTop = 0; place(); kick();
 };
