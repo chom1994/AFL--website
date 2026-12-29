@@ -51,7 +51,6 @@ window.CV = {
     [2025, 'Evaluation of SEAADE Student Community Engagement Competition (SCEC) as an effective teaching-learning experience', '36th Annual Scientific Conference of SEAADE', 'Taiwan'],
     [2025, 'Impact of VR and haptic simulators in dental education and training: an umbrella review', '36th Annual Scientific Conference of SEAADE', 'Taiwan', 'Best Presentation Award'],
     [2026, 'Community-based oral health promotion programme in a peri-urban Malaysian setting', "18th National Dental Students' Scientific Conference 2026", 'Sungai Buloh, Selangor, Malaysia', '1st Place'],
-    [2026, 'Oral health education module development using TikTok among youth', 'Research, Innovation and Entrepreneurship International Symposium 2026', 'UKM, Kuala Lumpur, Malaysia'],
     [2026, 'Dentalox Universe: the secret to sparkling teeth', "Research, Innovation and Entrepreneurship International Symposium, and 18th National Dental Students' Scientific Conference 2026", 'Kuala Lumpur and Sungai Buloh, Selangor, Malaysia', '1st Place (Symposium, UKM)'],
     [2026, 'Dentalox Universe: the secret to sparkling teeth (table clinic)', "18th National Dental Students' Scientific Conference (NDSSC) 2026", 'UiTM, Sungai Buloh, Selangor, Malaysia', '2nd Place (Table Clinic Competition)'],
     [2026, 'Smoking cessation practices in primary dental care: understanding the role of the dental team', 'Konvensyen Kesihatan Oral Tanpa Asap Rokok (KOTAK) 2026', 'Kuantan, Pahang, Malaysia'],
@@ -69,7 +68,7 @@ window.CV = {
     [2026, 'Dentalox Universe: development and evaluation of AI-supported metaverse for community engagement', '37th SEAADE Annual Scientific Meeting', 'Tokyo, Japan', '1st Place (Undergraduate Category)']
   ],
 
-  /* Innovation exhibitions (not part of the 37 presentations): year, entry, event, place, award */
+  /* Innovation exhibitions (not part of the 36 presentations): year, entry, event, place, award */
   exhibits: [
     [2020, 'Mouth Self Examination (MSE) Mirror', '2nd International Invention and Innovation in Dentistry Exhibition (IIIDentEx)', '', 'Silver Award'],
     [2021, 'Smoking Cessation Intervention for Dental Students (SCIDS) Workshop', '3rd IIIDentEx', '', 'Gold Award'],

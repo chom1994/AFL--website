@@ -334,5 +334,5 @@ window.MORE = {
    "n": 3
   }
  ],
- "talkKinds": "POOOOOOOOPBOOOOOOO?PO?OT??OOOPOPPOOOO"
+ "talkKinds": "POOOOOOOOPBOOOOOOOOPOOTP?OOOPOPPOOOO"
 };

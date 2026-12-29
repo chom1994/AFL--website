@@ -76,7 +76,7 @@ $('worlds').innerHTML = CV.builds.map(b => { const a = b[5] ? `<a href="${esc(b[
 document.querySelectorAll('[data-shape]').forEach(c => dotCard(c, c.dataset.shape));
 
 /* ---- CV downloads ---- */
-const CVV = '20261229f'; /* change this date whenever the PDFs in cv/ change */
+const CVV = '20261229g'; /* change this date whenever the PDFs in cv/ change */
 $('cvs').innerHTML = [['detailed', 'Detailed CV', '14 pages', 'The complete record: qualifications, appointments, grants, publications, presentations, innovation, teaching, supervision and service.', 3, `cv/Dr-Amirul-Faiz-CV-detailed.pdf?v=${CVV}`], ['brief', 'Brief CV', '2 pages', 'The essentials for a speaker introduction, a grant file or a quick read.', 2, `cv/Dr-Amirul-Faiz-CV-brief.pdf?v=${CVV}`]]
   .map(c => `<article class="card cvc"><a class="fan" href="${c[5]}" target="_blank" rel="noopener" aria-label="Open the ${c[1].toLowerCase()}">${Array.from({ length: c[4] }, (_, i) => `<img src="cv/${c[0]}-${c[4] - i}.webp?v=${CVV}" alt="" style="--i:${c[4] - 1 - i}" loading="lazy">`).join('')}</a><div><h3>${c[1]}</h3><p class="m">${ic('paper')}${c[2]}, PDF</p><p>${c[3]}</p><p class="row"><a class="btn" href="${c[5]}" download>${ic('download')}Download</a><a class="btn line" href="${c[5]}" target="_blank" rel="noopener">${ic('eye')}Open</a></p></div></article>`).join('');
 
